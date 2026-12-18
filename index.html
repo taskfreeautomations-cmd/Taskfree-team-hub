@@ -2,338 +2,1232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050711">
-<title>Taskfree | Automations & AI Studio</title>
-<meta name="description" content="Taskfree builds intelligent automations, AI agents and business technology solutions.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070a13">
 
-<style>
-:root {
-  --bg:#050711;
-  --panel:#0c1222;
-  --cyan:#52e7ff;
-  --purple:#a77bff;
-  --white:#f5f8ff;
-  --muted:#9baac2;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:Inter,Arial,sans-serif;
-  overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-#particles{
-  position:fixed;inset:0;width:100%;height:100%;
-  z-index:-2;pointer-events:none;
-}
-.ambient{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-  radial-gradient(ellipse at 15% 20%,#123d6240,transparent 40%),
-  radial-gradient(ellipse at 85% 40%,#572a7140,transparent 40%);
-}
-nav{
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:19px 7%;
-  background:#050711d9;
-  border-bottom:1px solid #ffffff13;
-  backdrop-filter:blur(18px);
-}
-.logo{
-  font-size:22px;font-weight:900;letter-spacing:2px;
-  background:linear-gradient(90deg,var(--cyan),var(--purple));
-  -webkit-background-clip:text;color:transparent;
-}
-.links{display:flex;gap:28px;align-items:center}
-.links a{font-size:13px;color:#c6d2e5;transition:.3s}
-.links a:hover{color:var(--cyan)}
-.team-link{
-  border:1px solid #52e7ff88;
-  padding:10px 17px;border-radius:8px;
-}
-.hero{
-  min-height:88vh;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;text-align:center;
-  padding:90px 20px 100px;position:relative;
-}
-.eyebrow{
-  color:var(--cyan);letter-spacing:4px;font-size:11px;
-  border:1px solid #52e7ff40;padding:10px 17px;
-  border-radius:40px;background:#52e7ff0c;
-  animation:glow 3s infinite alternate;
-}
-h1{
-  font-size:clamp(43px,8vw,88px);
-  line-height:1.08;max-width:1000px;
-  margin:30px 0 22px;font-weight:900;
-  letter-spacing:-3px;
-}
-.gradient{
-  background:linear-gradient(100deg,#fff 5%,#52e7ff 45%,#a77bff 85%);
-  -webkit-background-clip:text;color:transparent;
-}
-.hero p{
-  color:var(--muted);max-width:650px;
-  line-height:1.9;font-size:16px;
-}
-.actions{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:35px}
-.btn{
-  display:inline-block;padding:15px 25px;border-radius:8px;
-  font-weight:bold;font-size:13px;transition:.3s;
-}
-.primary{
-  color:#041018;background:linear-gradient(100deg,var(--cyan),#a5f4ff);
-  box-shadow:0 0 25px #52e7ff45;
-}
-.secondary{border:1px solid #52617c;color:white}
-.btn:hover{transform:translateY(-5px);box-shadow:0 0 30px #52e7ff55}
-.orbit{
-  width:180px;height:180px;margin-top:65px;
-  border:1px solid #52e7ff50;border-radius:50%;
-  position:relative;display:grid;place-items:center;
-  box-shadow:0 0 60px #52e7ff16,inset 0 0 40px #52e7ff13;
-  animation:rotate 16s linear infinite;
-}
-.orbit:before,.orbit:after{
-  content:"";position:absolute;border:1px solid #a77bff65;
-  border-radius:50%;width:130%;height:55%;transform:rotate(55deg);
-}
-.orbit:after{transform:rotate(-55deg)}
-.core{
-  width:65px;height:65px;border-radius:20px;
-  background:linear-gradient(135deg,var(--cyan),var(--purple));
-  box-shadow:0 0 50px #52e7ff80;
-}
-section{padding:100px 8%;scroll-margin-top:75px}
-.section-tag{color:var(--cyan);font-size:11px;letter-spacing:4px}
-h2{font-size:clamp(30px,5vw,48px);margin:14px 0}
-.section-desc{color:var(--muted);max-width:650px;line-height:1.8}
-.center{text-align:center}
-.center .section-desc{margin:auto}
-.cards{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
-  gap:20px;margin-top:45px;
-}
-.card{
-  background:linear-gradient(145deg,#111b30cc,#090e1acc);
-  border:1px solid #ffffff16;border-radius:15px;
-  padding:30px 25px;transition:.35s;position:relative;
-  overflow:hidden;
-}
-.card:before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(120deg,#52e7ff0c,transparent 60%);
-  pointer-events:none;
-}
-.card:hover{
-  transform:translateY(-9px);
-  border-color:#52e7ff88;
-  box-shadow:0 15px 45px #52e7ff12;
-}
-.symbol{font-size:30px;margin-bottom:20px}
-.card h3{font-size:19px;margin-bottom:12px}
-.card p{font-size:13px;line-height:1.8;color:var(--muted)}
-#about,#technology{background:#0a1020a6}
-.split{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:50px;align-items:center;
-}
-.visual{
-  border:1px solid #52e7ff38;border-radius:18px;
-  min-height:300px;display:grid;place-items:center;
-  background:radial-gradient(circle,#17416b55,#0c1222 65%);
-  box-shadow:inset 0 0 60px #52e7ff0d;
-}
-.visual span{
-  font-size:75px;filter:drop-shadow(0 0 25px #52e7ff);
-  animation:float 4s ease-in-out infinite;
-}
-.tech-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
-.tech-list span{
-  padding:10px 15px;border:1px solid #52e7ff45;
-  border-radius:7px;color:#c8eaff;font-size:12px;
-  background:#52e7ff0a;
-}
-.cta{
-  text-align:center;border:1px solid #52e7ff40;
-  border-radius:20px;padding:65px 20px;
-  background:radial-gradient(ellipse at center,#16345670,#0c1222);
-}
-footer{
-  padding:35px 8%;border-top:1px solid #ffffff15;
-  display:flex;justify-content:space-between;gap:20px;
-  flex-wrap:wrap;color:var(--muted);font-size:12px;
-}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@keyframes rotate{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-15px)}}
-@keyframes glow{to{box-shadow:0 0 22px #52e7ff25}}
-@media(max-width:700px){
- nav{padding:17px 5%;align-items:flex-start}
- .links{gap:12px;flex-wrap:wrap;justify-content:flex-end}
- .links a{font-size:11px}
- .logo{font-size:18px}
- .hero{min-height:80vh}
- h1{letter-spacing:-1.5px}
- section{padding:75px 6%}
- .split{grid-template-columns:1fr}
- .visual{min-height:220px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
- .reveal{opacity:1;transform:none}
-}
-</style>
+  <title>Taskfree | Automations & AI Studio</title>
+  <meta name="description" content="Taskfree Automations & AI Studio explores practical business automation, AI solutions, websites and digital technology. Your Growth Is Our Purpose.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #070a13;
+      --bg2: #0b1020;
+      --panel: #10182a;
+      --text: #f4f7ff;
+      --muted: #9ba8bf;
+      --cyan: #43e6ef;
+      --purple: #a58bff;
+      --border: rgba(255,255,255,.10);
+      --gradient: linear-gradient(110deg,#43e6ef,#a58bff);
+      --max: 1160px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(90%, var(--max));
+      margin: auto;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section {
+      padding: 105px 0;
+      scroll-margin-top: 85px;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    h2 {
+      font-size: clamp(32px,5vw,48px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .section-heading p,
+    .muted {
+      color: var(--muted);
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7,10,19,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #c4cde0;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-links .portal-link {
+      color: var(--cyan);
+      border: 1px solid rgba(67,230,239,.4);
+      padding: 9px 14px;
+      border-radius: 9px;
+    }
+
+    .menu-button {
+      display: none;
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: .25s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: #061016;
+      background: var(--gradient);
+      box-shadow: 0 8px 30px rgba(67,230,239,.12);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(67,230,239,.24);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.2);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 35%,rgba(110,82,220,.18),transparent 42%),
+        radial-gradient(ellipse at 15% 75%,rgba(40,200,220,.10),transparent 40%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 100px 0;
+    }
+
+    .hero-label {
+      display: inline-block;
+      color: var(--cyan);
+      background: rgba(67,230,239,.07);
+      border: 1px solid rgba(67,230,239,.25);
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px,7.5vw,78px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .hero-description {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-note {
+      margin-top: 28px;
+      color: #77869e;
+      font-size: 13px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .story p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .story strong {
+      color: white;
+    }
+
+    .philosophy-card {
+      background: linear-gradient(145deg,#111d31,#111225);
+      border: 1px solid rgba(67,230,239,.2);
+      border-radius: 20px;
+      padding: 35px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .philosophy-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -90px;
+      top: -90px;
+      border-radius: 50%;
+      background: rgba(67,230,239,.12);
+      filter: blur(35px);
+    }
+
+    .philosophy-card h3 {
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .philosophy-card p {
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .principle {
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 24px;
+    }
+
+    /* MISSION AND VISION */
+
+    .purpose-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 20px;
+      margin-top: 55px;
+    }
+
+    .purpose-card {
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .purpose-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .purpose-card p {
+      color: var(--muted);
+    }
+
+    /* VALUES */
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+    }
+
+    .value-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .value-card h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .value-number {
+      color: var(--cyan);
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* FOUNDER */
+
+    .founder-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+      gap: 35px;
+      padding: 35px;
+      background: linear-gradient(120deg,#101b2c,#121326);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .founder-symbol {
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(67,230,239,.45);
+      background: radial-gradient(circle,rgba(67,230,239,.17),rgba(165,139,255,.07));
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .founder-card h3 {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .founder-role {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .founder-card p {
+      color: var(--muted);
+    }
+
+    /* SERVICES */
+
+    .services-section {
+      background: var(--bg2);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 29px;
+      background: #10182a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(67,230,239,.4);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--cyan);
+      background: rgba(67,230,239,.09);
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* APPROACH */
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .approach-card {
+      padding: 28px;
+      border-left: 2px solid var(--cyan);
+      background: rgba(255,255,255,.025);
+    }
+
+    .approach-card h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .approach-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* TECHNOLOGY */
+
+    .technology-section {
+      background:
+        radial-gradient(ellipse at 80% 50%,rgba(165,139,255,.10),transparent 40%),
+        var(--bg2);
+    }
+
+    .technology-box {
+      padding: 45px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.025);
+      text-align: center;
+    }
+
+    .technology-box h3 {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .technology-box p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .tech-tags span {
+      padding: 9px 16px;
+      border: 1px solid rgba(67,230,239,.23);
+      background: rgba(67,230,239,.05);
+      color: #c5e9f0;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    /* FUTURE */
+
+    .future-card {
+      padding: 45px;
+      text-align: center;
+      border-radius: 20px;
+      background: linear-gradient(120deg,rgba(67,230,239,.08),rgba(165,139,255,.09));
+      border: 1px solid var(--border);
+    }
+
+    .future-card p {
+      max-width: 740px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: var(--bg2);
+    }
+
+    .contact-card {
+      padding: 45px;
+      border-radius: 20px;
+      border: 1px solid rgba(67,230,239,.22);
+      background: linear-gradient(120deg,#101d30,#151329);
+      text-align: center;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .contact-status {
+      display: inline-block;
+      color: var(--cyan);
+      border: 1px solid rgba(67,230,239,.3);
+      padding: 9px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      background: #050710;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-copy {
+      color: #8290a8;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #aab6c9;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 900px) {
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media(max-width: 760px) {
+      .navbar {
+        min-height: 68px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: #0b1020;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 0;
+        font-size: 14px;
+      }
+
+      .nav-links .portal-link {
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .hero {
+        min-height: 610px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.8px;
+      }
+
+      .about-grid,
+      .purpose-grid,
+      .founder-card {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .founder-symbol {
+        width: 110px;
+        height: 110px;
+        font-size: 36px;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .technology-box,
+      .future-card,
+      .contact-card {
+        padding: 30px 22px;
+      }
+    }
+
+    @media(max-width: 420px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<canvas id="particles"></canvas>
-<div class="ambient"></div>
 
-<nav>
-  <a class="logo" href="#home">TASKFREE.</a>
-  <div class="links">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#technology">Technology</a>
-    <a href="#contact">Contact</a>
-    <a class="team-link" href="team.html">Team Portal ↗</a>
-  </div>
-</nav>
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">TASKFREE<span>.</span></a>
 
-<main>
-<section class="hero" id="home">
-  <div class="eyebrow">AUTOMATIONS · INTELLIGENCE · INNOVATION</div>
-  <h1>THE FUTURE OF WORK IS <span class="gradient">AUTOMATED.</span></h1>
-  <p>We design intelligent digital systems that help businesses simplify operations, connect with customers and unlock new possibilities.</p>
-  <div class="actions">
-    <a class="btn primary" href="#services">EXPLORE OUR SOLUTIONS ↗</a>
-    <a class="btn secondary" href="#about">DISCOVER TASKFREE</a>
-  </div>
-  <div class="orbit"><div class="core"></div></div>
-</section>
+      <button class="menu-button" id="menuButton"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">☰</button>
 
-<section id="about">
- <div class="split reveal">
-  <div>
-   <div class="section-tag">01 / WHO WE ARE</div>
-   <h2>Technology with a <span class="gradient">purpose.</span></h2>
-   <p class="section-desc">Taskfree Automations & AI Studio is focused on building smarter business workflows through automation, intelligent assistants and modern digital technology.</p>
-   <br>
-   <p class="section-desc">Our vision is simple: reduce repetitive work and give businesses more time to focus on what matters.</p>
-  </div>
-  <div class="visual"><span>✧</span></div>
- </div>
-</section>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#technology">Technology</a>
+        <a href="#contact">Contact</a>
+        <a href="team.html" class="portal-link">Team Worker ↗</a>
+      </nav>
+    </div>
+  </header>
 
-<section id="services">
- <div class="center reveal">
-  <div class="section-tag">02 / WHAT WE BUILD</div>
-  <h2>Intelligence in <span class="gradient">action.</span></h2>
-  <p class="section-desc">Explore the technologies and solutions behind a more connected business.</p>
- </div>
- <div class="cards">
-  <article class="card reveal">
-   <div class="symbol">⌘</div>
-   <h3>AI Automation</h3>
-   <p>Connect business applications and automate repetitive workflows with intelligent systems.</p>
-  </article>
-  <article class="card reveal">
-   <div class="symbol">◈</div>
-   <h3>AI Agents</h3>
-   <p>Explore intelligent agents that can assist with structured business tasks and workflows.</p>
-  </article>
-  <article class="card reveal">
-   <div class="symbol">◎</div>
-   <h3>AI Chatbots</h3>
-   <p>Build helpful conversational experiences for customer questions and business communication.</p>
-  </article>
-  <article class="card reveal">
-   <div class="symbol">◉</div>
-   <h3>AI Voice Agents</h3>
-   <p>Explore voice-based assistants for modern customer interaction and support.</p>
-  </article>
- </div>
-</section>
+  <main>
 
-<section id="technology">
- <div class="split reveal">
-  <div class="visual"><span>⌬</span></div>
-  <div>
-   <div class="section-tag">03 / OUR TECHNOLOGY</div>
-   <h2>Built for the <span class="gradient">next era.</span></h2>
-   <p class="section-desc">We explore modern tools and technologies to create connected digital experiences and practical automation systems.</p>
-   <div class="tech-list">
-    <span>n8n</span><span>Supabase</span>
-    <span>JavaScript</span><span>APIs</span>
-    <span>AI Models</span><span>Cloud Technology</span>
-   </div>
-  </div>
- </div>
-</section>
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="hero-label">AUTOMATIONS & AI STUDIO</div>
 
-<section id="contact">
- <div class="cta reveal">
-  <div class="section-tag">04 / CONNECT WITH US</div>
-  <h2>Let's build something <span class="gradient">extraordinary.</span></h2>
-  <p class="section-desc">Have a business workflow in mind? Let's explore how technology could make it simpler.</p>
-  <div class="actions">
-   <a class="btn primary" href="mailto:hello@taskfreeautomations.com">CONTACT TASKFREE ↗</a>
-  </div>
- </div>
-</section>
-</main>
+          <h1>
+            Technology should work for
+            <span class="gradient-text">your business.</span>
+          </h1>
 
-<footer>
- <div><span class="logo">TASKFREE.</span><br>Automations & AI Studio</div>
- <div>Building smarter digital possibilities.<br>© 2026 Taskfree. All rights reserved.</div>
-</footer>
+          <p class="hero-description">
+            We explore practical technology solutions that help businesses
+            simplify repetitive work, improve processes and move forward
+            with greater clarity.
+          </p>
 
-<script>
-const canvas=document.getElementById("particles");
-const ctx=canvas.getContext("2d");
-let particles=[];
-function setup(){
- canvas.width=innerWidth*devicePixelRatio;
- canvas.height=innerHeight*devicePixelRatio;
- ctx.scale(devicePixelRatio,devicePixelRatio);
- particles=Array.from({length:Math.min(65,Math.floor(innerWidth/15))},()=>({
-  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-  vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
-  r:Math.random()*1.6+.5
- }));
-}
-function animate(){
- ctx.clearRect(0,0,innerWidth,innerHeight);
- for(const p of particles){
-  p.x+=p.vx;p.y+=p.vy;
-  if(p.x<0||p.x>innerWidth)p.vx*=-1;
-  if(p.y<0||p.y>innerHeight)p.vy*=-1;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-  ctx.fillStyle="#65dcff";ctx.fill();
- }
- requestAnimationFrame(animate);
-}
-setup();animate();
-addEventListener("resize",setup);
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Explore Our Services</a>
+            <a href="#about" class="btn btn-outline">Discover Taskfree</a>
+          </div>
 
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("visible");
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-</script>
+          <p class="hero-note">
+            Your Growth Is Our Purpose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">WHO WE ARE</div>
+          <h2>Technology with a <span class="gradient-text">purpose.</span></h2>
+          <p>
+            Taskfree is built around one simple idea:
+            technology should solve real problems, not create unnecessary complexity.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="story reveal">
+            <h3>Our Story</h3>
+
+            <p>
+              The idea behind Taskfree started with a simple experience.
+              During a visit to a crowded hotel, we noticed staff repeatedly
+              writing customer names and calling them while people waited
+              for their turn.
+            </p>
+
+            <p>
+              The process looked repetitive and time-consuming.
+              It raised a question: <strong>could technology make this process simpler?</strong>
+            </p>
+
+            <p>
+              That question led to exploring digital tools, automation,
+              workflows and business technology. Over time, the idea developed
+              into Taskfree Automations & AI Studio.
+            </p>
+
+            <p>
+              Taskfree began in 2025. After a pause, the project returned
+              with a clearer focus on understanding business problems
+              before choosing technology.
+            </p>
+
+            <p>
+              We are building our capabilities step by step, with a focus
+              on learning, responsible technology and practical solutions.
+            </p>
+          </div>
+
+          <div class="philosophy-card reveal">
+            <div class="eyebrow">OUR PHILOSOPHY</div>
+            <h3>We don't automate everything. We automate what actually matters.</h3>
+            <p>
+              Not every task needs artificial intelligence.
+              Some problems can be solved with a simple workflow,
+              a website, a form or a better process.
+              Sometimes, no technology change is needed at all.
+            </p>
+            <div class="principle">
+              BUSINESS FIRST. TECHNOLOGY SECOND.
+            </div>
+          </div>
+        </div>
+
+        <!-- MISSION AND VISION -->
+        <div class="purpose-grid">
+          <div class="purpose-card reveal">
+            <div class="eyebrow">OUR MISSION</div>
+            <h3>Make technology practical.</h3>
+            <p>
+              To understand everyday business challenges and explore
+              useful, reliable and responsible technology solutions
+              that can make work simpler.
+            </p>
+          </div>
+
+          <div class="purpose-card reveal">
+            <div class="eyebrow">OUR VISION</div>
+            <h3>Build meaningful technology.</h3>
+            <p>
+              To grow into a technology studio that develops useful
+              digital products, automation systems and intelligent
+              solutions for real-world needs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">WHAT GUIDES US</div>
+          <h2>Our <span class="gradient-text">values.</span></h2>
+          <p>
+            The principles that guide how we think, build and work.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card reveal">
+            <div class="value-number">01</div>
+            <h3>Honesty</h3>
+            <p>Clear communication, realistic expectations and no false promises.</p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-number">02</div>
+            <h3>Quality</h3>
+            <p>Careful thinking and attention to the details that matter.</p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-number">03</div>
+            <h3>Privacy</h3>
+            <p>Respect for information and responsible handling of data.</p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-number">04</div>
+            <h3>Purpose</h3>
+            <p>Choosing solutions based on real needs, not technology trends.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">THE PERSON BEHIND TASKFREE</div>
+          <h2>Meet the <span class="gradient-text">founder.</span></h2>
+        </div>
+
+        <div class="founder-card reveal">
+          <div class="founder-symbol">TS</div>
+
+          <div>
+            <h3>Mr. Sharven Shinde</h3>
+            <div class="founder-role">FOUNDER & CEO</div>
+            <p>
+              Taskfree is driven by curiosity about technology and
+              a desire to solve practical problems. The focus is on
+              understanding how businesses work, identifying where
+              improvements may be possible and exploring the right
+              technology for each situation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">WHAT WE EXPLORE</div>
+          <h2>Technology solutions for <span class="gradient-text">business needs.</span></h2>
+          <p>
+            Different businesses have different requirements.
+            The right solution depends on the problem, available systems
+            and project scope.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card reveal">
+            <div class="service-icon">⚙</div>
+            <h3>Business Workflow Automation</h3>
+            <p>
+              Connecting repetitive business processes and reducing
+              unnecessary manual steps.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">✦</div>
+            <h3>AI Automation</h3>
+            <p>
+              Exploring AI-powered workflows for tasks where
+              intelligent processing is useful.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">◈</div>
+            <h3>AI Agents</h3>
+            <p>
+              Developing concepts for systems that can handle
+              defined tasks with appropriate controls.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">▣</div>
+            <h3>AI Chatbots</h3>
+            <p>
+              Conversational interfaces that can help answer questions
+              and guide users through information.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">◉</div>
+            <h3>AI Voice Agents</h3>
+            <p>
+              Exploring voice-based systems for suitable
+              customer communication workflows.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">⌘</div>
+            <h3>Websites & Custom Software</h3>
+            <p>
+              Digital experiences and software concepts designed
+              around specific business requirements.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">↗</div>
+            <h3>WhatsApp Automation</h3>
+            <p>
+              Exploring messaging workflows for enquiries,
+              information and business communication.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">⌕</div>
+            <h3>Business Process Analysis</h3>
+            <p>
+              Understanding existing processes to identify
+              practical opportunities for improvement.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">＋</div>
+            <h3>Custom Technology Solutions</h3>
+            <p>
+              Exploring solutions based on individual project
+              needs rather than forcing a standard package.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">HOW WE THINK</div>
+          <h2>A better approach to <span class="gradient-text">technology.</span></h2>
+          <p>
+            Good technology begins with understanding the problem.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-card reveal">
+            <div class="eyebrow">STEP 01</div>
+            <h3>Understand</h3>
+            <p>
+              Understand the business, its current process,
+              challenges and actual requirements.
+            </p>
+          </div>
+
+          <div class="approach-card reveal">
+            <div class="eyebrow">STEP 02</div>
+            <h3>Evaluate</h3>
+            <p>
+              Explore whether a traditional workflow, automation,
+              AI or a non-technical change is appropriate.
+            </p>
+          </div>
+
+          <div class="approach-card reveal">
+            <div class="eyebrow">STEP 03</div>
+            <h3>Build & Improve</h3>
+            <p>
+              Develop and test an agreed solution, then improve
+              it based on feedback and project requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section class="section technology-section" id="technology">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">OUR TECHNOLOGY DIRECTION</div>
+          <h2>Using the right tools for the <span class="gradient-text">right purpose.</span></h2>
+        </div>
+
+        <div class="technology-box reveal">
+          <h3>Technology is a tool, not the goal.</h3>
+          <p>
+            Our technology exploration includes automation platforms,
+            AI models, APIs, databases, web development and digital
+            communication tools. Tool selection depends on the project,
+            reliability, privacy, cost and business requirements.
+          </p>
+
+          <div class="tech-tags">
+            <span>Workflow Automation</span>
+            <span>Artificial Intelligence</span>
+            <span>APIs & Integrations</span>
+            <span>Web Development</span>
+            <span>Databases</span>
+            <span>Business Systems</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTURE -->
+    <section class="section">
+      <div class="container">
+        <div class="future-card reveal">
+          <div class="eyebrow">LOOKING AHEAD</div>
+          <h2>Building beyond today's <span class="gradient-text">possibilities.</span></h2>
+          <p>
+            Our long-term direction is to develop useful digital products,
+            invest in research and development, build capable teams
+            and explore technology partnerships. These are ambitions
+            we aim to work towards step by step.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="eyebrow">LET'S CONNECT</div>
+          <h2>Every useful solution starts with <span class="gradient-text">a conversation.</span></h2>
+          <p>
+            Have a business process or technology idea you would like
+            to discuss? Taskfree is interested in understanding
+            practical problems and exploring suitable solutions.
+          </p>
+          <div class="contact-status">
+            Official contact details coming soon.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <a href="#home" class="logo">TASKFREE<span>.</span></a>
+        <p class="footer-copy">
+          Your Growth Is Our Purpose.
+        </p>
+        <p class="footer-copy">
+          © <span id="year"></span> Taskfree Automations & AI Studio.
+          All rights reserved.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#contact">Contact</a>
+        <a href="team.html">Team Worker ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE NAVIGATION
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // CLOSE MOBILE MENU AFTER CLICKING A LINK
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    // AUTOMATIC FOOTER YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // SCROLL REVEAL ANIMATION
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+  </script>
+
 </body>
 </html>
+
 
