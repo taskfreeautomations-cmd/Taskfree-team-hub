@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>About Us | Taskfree Automations & AI Studio</title>
+<meta name="description" content="Discover Taskfree's mission, vision and business-first approach to intelligent automation.">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#050711;
+  color:#f1f5ff;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(5,7,17,.96);
+  border-bottom:1px solid #222b40;
+  backdrop-filter:blur(16px);
+}
+.nav{
+  max-width:1200px;margin:auto;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:16px 24px;
+}
+.logo{
+  font-size:25px;font-weight:800;
+  letter-spacing:-1px;color:#fff;
+}
+.logo span{color:#36d9ff}
+.links{display:flex;gap:22px;align-items:center}
+.links a{font-size:14px;color:#b7c3d9}
+.links a:hover,.links .active{color:#38d9ff}
+.menu{
+  display:none;background:#111a30;color:white;
+  border:1px solid #35405a;border-radius:8px;
+  padding:8px 14px;font-size:20px;cursor:pointer;
+}
+.hero{
+  padding:100px 24px 80px;
+  background:
+  radial-gradient(ellipse at 15% 10%,#102d48 0%,transparent 45%),
+  radial-gradient(ellipse at 90% 35%,#251747 0%,transparent 40%);
+  border-bottom:1px solid #20283b;
+}
+.container{max-width:1120px;margin:auto}
+.eyebrow{
+  color:#40d9ff;font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:18px;
+}
+h1{
+  font-size:clamp(44px,7vw,86px);
+  line-height:1.08;letter-spacing:-3px;
+  max-width:900px;margin-bottom:24px;
+}
+.gradient{
+  background:linear-gradient(90deg,#37d9ff,#9b83ff);
+  -webkit-background-clip:text;
+  background-clip:text;color:transparent;
+}
+h2{
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.2;letter-spacing:-1.5px;
+  margin-bottom:20px;
+}
+h3{font-size:23px;line-height:1.3;margin-bottom:12px}
+p{color:#b5c1d7;font-size:17px;margin-bottom:14px}
+.hero p{max-width:740px;font-size:20px}
+section{padding:65px 24px}
+.section-label{
+  color:#41d6ff;font-size:12px;
+  letter-spacing:2.5px;font-weight:700;
+  margin-bottom:12px;text-transform:uppercase;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:22px;margin-top:28px;
+}
+.card{
+  background:linear-gradient(145deg,#10182a,#0a1020);
+  border:1px solid #26324b;border-radius:18px;
+  padding:28px;
+}
+.card:hover{border-color:#4c6c9b}
+.number{
+  color:#43d8ff;font-size:14px;font-weight:700;
+  letter-spacing:2px;margin-bottom:14px;
+}
+.quote{
+  border-left:3px solid #43d8ff;
+  background:linear-gradient(100deg,#10243a,#15152e);
+  border-radius:0 16px 16px 0;
+  padding:32px;margin-top:24px;
+  font-size:clamp(25px,4vw,42px);
+  font-weight:700;line-height:1.3;
+}
+.alt{background:#090e1b}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.btn{
+  display:inline-block;padding:13px 23px;
+  border-radius:9px;font-weight:700;
+  background:linear-gradient(100deg,#31d5ff,#7c8bff);
+  color:#06101f;
+}
+.outline{
+  background:transparent;border:1px solid #53617c;
+  color:#eef4ff;
+}
+.cta{
+  border:1px solid #334366;border-radius:22px;
+  padding:36px;background:linear-gradient(120deg,#10243b,#1d1736);
+}
+footer{
+  border-top:1px solid #26324b;
+  padding:30px 24px;text-align:center;
+}
+footer p{font-size:14px;margin:5px 0}
+@media(max-width:760px){
+  .menu{display:block}
+  .links{
+    display:none;position:absolute;
+    top:65px;left:0;right:0;
+    background:#0b1120;padding:20px 24px;
+    flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid #29334a;
+  }
+  .links.open{display:flex}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:65px 20px 55px}
+  section{padding:45px 20px}
+  h1{letter-spacing:-2px}
+  .card,.cta{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">Task<span>free</span></a>
+    <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <div class="links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a class="active" href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="founder.html">Founder</a>
+      <a href="contact.html">Contact</a>
+      <a href="team.html">Team Portal</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="container">
+    <div class="eyebrow">About Taskfree</div>
+    <h1>Technology with <span class="gradient">a purpose.</span></h1>
+    <p>
+      Taskfree Automations & AI Studio is a technology agency
+      focused on helping businesses grow through intelligent
+      automation, AI agents and practical digital solutions.
+    </p>
+    <div class="actions">
+      <a class="btn" href="services.html">Explore Services</a>
+      <a class="btn outline" href="founder.html">Meet the Founder</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-label">Who We Are</div>
+    <h2>Business first. Technology second.</h2>
+    <p>
+      We believe technology should solve real business problems,
+      reduce repetitive work and create meaningful opportunities
+      for growth.
+    </p>
+    <p>
+      At Taskfree, our approach starts with understanding the
+      business, its challenges and its goals before choosing
+      the right technology.
+    </p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-label">Our Direction</div>
+    <h2>Mission & Vision</h2>
+
+    <div class="grid">
+      <div class="card">
+        <div class="number">01 / MISSION</div>
+        <h3>Our Mission</h3>
+        <p>
+          To make intelligent automation accessible and useful
+          for businesses of every size, helping teams save time,
+          improve operations and focus on growth.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="number">02 / VISION</div>
+        <h3>Our Vision</h3>
+        <p>
+          To become a globally trusted technology agency,
+          recognised for practical innovation, reliable solutions
+          and a genuine commitment to business growth.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">Our Philosophy</div>
+    <h2>Meaningful automation.</h2>
+    <div class="quote">
+      We don't automate everything.
+      <span class="gradient">We automate what actually matters.</span>
+    </div>
+    <p style="margin-top:22px">
+      Not every task needs AI. Sometimes a simple process
+      improvement is the better solution. We believe in
+      recommending technology only when it creates real value.
+    </p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-label">Our Approach</div>
+    <h2>How we think about solutions</h2>
+
+    <div class="grid">
+      <div class="card">
+        <div class="number">01</div>
+        <h3>Understand</h3>
+        <p>Identify business challenges and understand existing workflows.</p>
+      </div>
+
+      <div class="card">
+        <div class="number">02</div>
+        <h3>Plan</h3>
+        <p>Choose a practical solution based on business needs and budget.</p>
+      </div>
+
+      <div class="card">
+        <div class="number">03</div>
+        <h3>Build</h3>
+        <p>Develop automation and digital solutions around the business.</p>
+      </div>
+
+      <div class="card">
+        <div class="number">04</div>
+        <h3>Improve</h3>
+        <p>Review performance and improve the solution as the business grows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">Our Commitment</div>
+    <h2>What matters to us</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Business Value</h3>
+        <p>Focus on useful results rather than unnecessary technology.</p>
+      </div>
+
+      <div class="card">
+        <h3>Transparency</h3>
+        <p>Clear communication about solutions, expectations and costs.</p>
+      </div>
+
+      <div class="card">
+        <h3>Practical Innovation</h3>
+        <p>Explore new technology while keeping business needs central.</p>
+      </div>
+
+      <div class="card">
+        <h3>Continuous Growth</h3>
+        <p>Keep learning, improving and building better solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-label">Our Ambition</div>
+    <h2>From local beginnings to global impact.</h2>
+    <p>
+      Starting from Nashik, Maharashtra, Taskfree aims to
+      build a globally recognised technology agency.
+      Our ambition is to support businesses across industries
+      and countries with intelligent, practical solutions.
+    </p>
+    <p>
+      We are building towards a future where technology
+      helps businesses operate more efficiently and grow
+      with confidence.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div class="section-label">Taskfree Automations & AI Studio</div>
+      <h2>Your Growth Is Our Purpose.</h2>
+      <p>Discover our solutions and the vision behind Taskfree.</p>
+      <div class="actions">
+        <a class="btn" href="services.html">Explore Services</a>
+        <a class="btn outline" href="founder.html">Founder Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Taskfree Automations & AI Studio</strong></p>
+  <p>Your Growth Is Our Purpose.</p>
+  <p>© 2026 Taskfree. All rights reserved.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+  const open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "✕" : "☰";
+});
+</script>
+
+</body>
+</html>
