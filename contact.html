@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>Contact Us | Taskfree Automations & AI Studio</title>
+<meta name="description" content="Contact Taskfree for business automation, AI agents and digital solutions.">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#050711;color:#f1f5ff;
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:100;
+  background:#050711;border-bottom:1px solid #26324b;
+}
+.nav{
+  max-width:1200px;margin:auto;padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#36d9ff}
+.links{display:flex;gap:22px;align-items:center}
+.links a{font-size:14px;color:#b7c3d9}
+.links a:hover,.links .active{color:#38d9ff}
+.menu{
+  display:none;background:#111a30;color:white;
+  border:1px solid #35405a;border-radius:8px;
+  padding:8px 14px;font-size:20px;cursor:pointer;
+}
+.container{max-width:1120px;margin:auto}
+.hero{
+  padding:85px 24px 65px;
+  background:
+  radial-gradient(ellipse at 15% 10%,#102d48,transparent 50%),
+  radial-gradient(ellipse at 90% 35%,#251747,transparent 45%);
+  border-bottom:1px solid #20283b;
+}
+.label{
+  color:#40d9ff;font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
+}
+h1{
+  font-size:clamp(44px,7vw,80px);
+  line-height:1.1;letter-spacing:-3px;margin-bottom:22px;
+}
+.gradient{
+  background:linear-gradient(90deg,#37d9ff,#9b83ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin-bottom:18px}
+h3{font-size:22px;margin-bottom:10px}
+p{color:#b5c1d7;font-size:17px;margin-bottom:16px}
+.hero p{max-width:720px;font-size:20px}
+section{padding:60px 24px}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1.5fr;
+  gap:28px;align-items:start;
+}
+.card{
+  background:linear-gradient(145deg,#10182a,#0a1020);
+  border:1px solid #26324b;border-radius:20px;padding:28px;
+}
+.email{
+  display:block;color:#42d8ff;
+  font-weight:700;overflow-wrap:anywhere;margin:12px 0 20px;
+}
+label{display:block;font-size:14px;font-weight:700;margin:16px 0 7px}
+input,select,textarea{
+  width:100%;padding:13px;
+  background:#080e1c;color:#f1f5ff;
+  border:1px solid #35405a;border-radius:8px;
+  font:inherit;font-size:16px;
+}
+textarea{resize:vertical;min-height:130px}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #36d9ff;outline-offset:1px;
+}
+.btn{
+  display:inline-block;padding:13px 23px;
+  border:0;border-radius:9px;font-size:16px;
+  font-weight:700;cursor:pointer;
+  background:linear-gradient(100deg,#31d5ff,#7c8bff);
+  color:#06101f;
+}
+form .btn{margin-top:20px;width:100%}
+.note{font-size:13px;color:#a8b5cd;margin-top:12px}
+footer{
+  border-top:1px solid #26324b;
+  padding:30px 24px;text-align:center;
+}
+footer p{font-size:14px;margin:5px 0}
+@media(max-width:760px){
+  .menu{display:block}
+  .links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:#0b1120;padding:20px 24px;
+    flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid #29334a;
+  }
+  .links.open{display:flex}
+  .contact-grid{grid-template-columns:1fr}
+  .hero{padding:60px 20px 45px}
+  section{padding:35px 20px}
+  .card{padding:22px}
+  h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">Task<span>free</span></a>
+    <button class="menu" id="menuBtn"
+      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="founder.html">Founder</a>
+      <a class="active" href="contact.html">Contact</a>
+      <a href="team.html">Team Portal</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container">
+      <div class="label">Contact Taskfree</div>
+      <h1>Let's build <span class="gradient">together.</span></h1>
+      <p>
+        Have a business challenge or an automation idea?
+        Tell us about your project and explore how Taskfree
+        can help your business grow.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container contact-grid">
+
+      <div class="card">
+        <div class="label">Get in Touch</div>
+        <h2>Business enquiries</h2>
+        <p>Contact our team for service enquiries, project discussions and business opportunities.</p>
+
+        <h3>Business Email</h3>
+        <a class="email" href="mailto:taskfreeautomations@gmail.com">
+          taskfreeautomations@gmail.com
+        </a>
+
+        <h3>Location</h3>
+        <p>Nashik, Maharashtra, India</p>
+
+        <h3>Our Philosophy</h3>
+        <p>We don't automate everything. We automate what actually matters.</p>
+      </div>
+
+      <div class="card">
+        <div class="label">Project Enquiry</div>
+        <h2>Tell us about your business</h2>
+
+        <form id="enquiryForm">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" required placeholder="Enter your name">
+
+          <label for="business">Business Name</label>
+          <input id="business" type="text" required placeholder="Enter your business name">
+
+          <label for="email">Business Email</label>
+          <input id="email" type="email" required placeholder="Enter your email">
+
+          <label for="service">Service Required</label>
+          <select id="service" required>
+            <option value="">Select a service</option>
+            <option>Business Process Automation</option>
+            <option>AI Automation</option>
+            <option>AI Agents</option>
+            <option>AI Chatbots</option>
+            <option>AI Voice Agents</option>
+            <option>WhatsApp Automation</option>
+            <option>Website Development</option>
+            <option>Custom Software & Business Solutions</option>
+            <option>Other / Not Sure</option>
+          </select>
+
+          <label for="message">Project Requirements</label>
+          <textarea id="message" required
+            placeholder="Describe your business problem and what you want to achieve."></textarea>
+
+          <button class="btn" type="submit">Prepare Enquiry Email</button>
+          <p class="note">
+            This opens your email app with the enquiry prepared.
+            Review and send it from your email account.
+          </p>
+          <p id="status" class="note" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Taskfree Automations & AI Studio</strong></p>
+  <p>Your Growth Is Our Purpose.</p>
+  <p>© 2026 Taskfree. All rights reserved.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+  const open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "✕" : "☰";
+});
+
+document.getElementById("enquiryForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const business = document.getElementById("business").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  const subject = "Business Enquiry - " + service;
+
+  const body =
+    "Hello Taskfree Team,\n\n" +
+    "Name: " + name + "\n" +
+    "Business: " + business + "\n" +
+    "Email: " + email + "\n" +
+    "Service: " + service + "\n\n" +
+    "Project Requirements:\n" + message;
+
+  const mailLink = "mailto:taskfreeautomations@gmail.com" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  document.getElementById("status").textContent =
+    "Open your email app to review and send the enquiry. " +
+    "If it does not open, email us directly at taskfreeautomations@gmail.com.";
+
+  window.location.href = mailLink;
+});
+</script>
+
+</body>
+</html>
