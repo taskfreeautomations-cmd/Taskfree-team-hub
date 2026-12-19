@@ -1,1 +1,71 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskfree | Team Login</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#080d18;color:#f4f7ff;
+  min-height:100vh;display:flex;
+  align-items:center;justify-content:center;
+  padding:20px;
+}
+.login-box{
+  width:100%;max-width:420px;
+  background:#101a2c;border:1px solid #263b58;
+  border-radius:18px;padding:35px;
+  box-shadow:0 15px 50px #0008;
+}
+.logo{color:#43d9ff;font-size:27px;font-weight:bold}
+.subtitle{color:#9aacc5;margin:10px 0 30px}
+h2{font-size:23px;margin-bottom:8px}
+label{display:block;margin:18px 0 8px;color:#cbd7e8}
+input{
+  width:100%;padding:14px;
+  background:#080f1e;border:1px solid #344968;
+  border-radius:9px;color:white;font-size:15px;
+}
+button{
+  width:100%;padding:14px;margin-top:24px;
+  border:0;border-radius:9px;
+  background:linear-gradient(90deg,#16bce9,#7772ff);
+  color:white;font-size:16px;font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.6}
+#message{margin-top:18px;color:#ffb6b6;font-size:14px}
+.footer{margin-top:28px;text-align:center;color:#8293aa;font-size:12px}
+</style>
+</head>
+<body>
+<div class="login-box">
+  <div class="logo">TASKFREE</div>
+  <div class="subtitle">AUTOMATIONS & AI STUDIO</div>
+
+  <h2>Team Portal Login</h2>
+  <p style="color:#9aacc5">Sign in to access your workspace.</p>
+
+  <form id="loginForm">
+    <label for="email">Email address</label>
+    <input id="email" type="email" placeholder="Enter your email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Enter your password" required>
+
+    <button id="loginButton" type="submit">Sign In</button>
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <div class="footer">
+    Your Growth Is Our Purpose.<br><br>
+    © Taskfree Automations & AI Studio
+  </div>
+</div>
+</body>
+</html>
+
