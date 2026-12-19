@@ -4,68 +4,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
 <title>Taskfree | Team Login</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#080d18;color:#f4f7ff;
-  min-height:100vh;display:flex;
-  align-items:center;justify-content:center;
-  padding:20px;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.login-box{
-  width:100%;max-width:420px;
-  background:#101a2c;border:1px solid #263b58;
-  border-radius:18px;padding:35px;
-  box-shadow:0 15px 50px #0008;
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d18;
+  color: #f4f7ff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-.logo{color:#43d9ff;font-size:27px;font-weight:bold}
-.subtitle{color:#9aacc5;margin:10px 0 30px}
-h2{font-size:23px;margin-bottom:8px}
-label{display:block;margin:18px 0 8px;color:#cbd7e8}
-input{
-  width:100%;padding:14px;
-  background:#080f1e;border:1px solid #344968;
-  border-radius:9px;color:white;font-size:15px;
+
+.login-box {
+  width: 100%;
+  max-width: 430px;
+  background: #101a2c;
+  border: 1px solid #263b58;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 15px 50px #0008;
 }
-button{
-  width:100%;padding:14px;margin-top:24px;
-  border:0;border-radius:9px;
-  background:linear-gradient(90deg,#16bce9,#7772ff);
-  color:white;font-size:16px;font-weight:bold;
-  cursor:pointer;
+
+.logo {
+  color: #43d9ff;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
-button:disabled{opacity:.6}
-#message{margin-top:18px;color:#ffb6b6;font-size:14px}
-.footer{margin-top:28px;text-align:center;color:#8293aa;font-size:12px}
+
+.subtitle {
+  color: #9aacc5;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  margin-bottom: 35px;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #9aacc5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin: 20px 0 9px;
+  font-size: 14px;
+  color: #d5e1f2;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  background: #080f1e;
+  border: 1px solid #344968;
+  border-radius: 9px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #43d9ff;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #16bce9, #7772ff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#message {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #8293aa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
 </style>
 </head>
+
 <body>
+
 <div class="login-box">
+
   <div class="logo">TASKFREE</div>
-  <div class="subtitle">AUTOMATIONS & AI STUDIO</div>
+
+  <div class="subtitle">
+    AUTOMATIONS & AI STUDIO
+  </div>
 
   <h2>Team Portal Login</h2>
-  <p style="color:#9aacc5">Sign in to access your workspace.</p>
+
+  <p class="description">
+    Sign in securely to access your Taskfree workspace.
+  </p>
 
   <form id="loginForm">
-    <label for="email">Email address</label>
-    <input id="email" type="email" placeholder="Enter your email" required>
+
+    <label for="email">Email Address</label>
+
+    <input
+      id="email"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="username"
+      required
+    >
 
     <label for="password">Password</label>
-    <input id="password" type="password" placeholder="Enter your password" required>
 
-    <button id="loginButton" type="submit">Sign In</button>
+    <input
+      id="password"
+      type="password"
+      placeholder="Enter your password"
+      autocomplete="current-password"
+      required
+    >
+
+    <button id="loginButton" type="submit">
+      Sign In
+    </button>
+
   </form>
 
-  <p id="message" role="status"></p>
+  <p id="message" role="status" aria-live="polite"></p>
 
   <div class="footer">
-    Your Growth Is Our Purpose.<br><br>
+    Your Growth Is Our Purpose.<br>
     © Taskfree Automations & AI Studio
   </div>
+
 </div>
+
+<script type="module">
+
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// SUPABASE CONNECTION
+const SUPABASE_URL = '';
+
+const SUPABASE_KEY = 'PASTE_YOUR_PUBLISHABLE_KEY_HERE';
+
+// CONNECT TO SUPABASE
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// PAGE ELEMENTS
+const form = document.getElementById('loginForm');
+const button = document.getElementById('loginButton');
+const message = document.getElementById('message');
+
+// LOGIN FUNCTION
+form.addEventListener('submit', async (event) => {
+
+  event.preventDefault();
+
+  button.disabled = true;
+  message.style.color = '#43d9ff';
+  message.textContent = 'Checking your account...';
+
+  const email = document
+    .getElementById('email')
+    .value
+    .trim();
+
+  const password = document
+    .getElementById('password')
+    .value;
+
+  try {
+
+    // STEP 1: AUTHENTICATE USER
+
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    // STEP 2: GET USER PROFILE
+
+    const { data: profile, error: profileError } =
+      await supabase
+        .from('profiles')
+        .select('id, full_name, role')
+        .eq('id', data.user.id)
+        .single();
+
+    if (profileError) {
+      throw new Error(
+        'Login succeeded, but your team profile could not be loaded. Contact the administrator.'
+      );
+    }
+
+    // STEP 3: CHECK USER ROLE
+
+    if (
+      profile.role !== 'admin' &&
+      profile.role !== 'member'
+    ) {
+      await supabase.auth.signOut();
+
+      throw new Error(
+        'Your account does not have an approved team role.'
+      );
+    }
+
+    // LOGIN SUCCESS
+
+    message.style.color = '#43d9ff';
+
+    message.textContent =
+      'Welcome, ' +
+      (profile.full_name || email) +
+      '! Your role is ' +
+      profile.role +
+      '. Login successful.';
+
+  } catch (error) {
+
+    message.style.color = '#ff8585';
+    message.textContent = error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+</script>
+
 </body>
 </html>
-
