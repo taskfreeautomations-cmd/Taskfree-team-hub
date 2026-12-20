@@ -7,15 +7,12 @@
 <meta name="theme-color" content="#050711">
 
 <title>Taskfree | Automations & AI Studio</title>
-
 <meta name="description" content="Taskfree Automations & AI Studio builds practical automation, AI and technology solutions for businesses.">
 
+<link rel="stylesheet" href="language.css">
+
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 :root{
   --bg:#050711;
@@ -27,9 +24,7 @@
   --border:rgba(255,255,255,.1);
 }
 
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
   font-family:Arial,Helvetica,sans-serif;
@@ -38,539 +33,237 @@ body{
   line-height:1.6;
 }
 
-a{
-  color:inherit;
-  text-decoration:none;
-}
+a{color:inherit;text-decoration:none}
 
-.container{
-  width:90%;
-  max-width:1200px;
-  margin:auto;
-}
-
-/* NAVIGATION */
+.container{width:90%;max-width:1200px;margin:auto}
 
 header{
-  position:sticky;
-  top:0;
-  z-index:1000;
+  position:sticky;top:0;z-index:1000;
   background:rgba(5,7,17,.95);
   border-bottom:1px solid var(--border);
   backdrop-filter:blur(15px);
 }
 
 .nav{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  min-height:78px;
-  gap:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:78px;gap:20px;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.brand{display:flex;align-items:center;gap:12px}
 
 .logo{
-  width:45px;
-  height:45px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width:45px;height:45px;display:flex;
+  align-items:center;justify-content:center;
   border-radius:13px;
   background:linear-gradient(135deg,var(--cyan),var(--purple));
-  color:#050711;
-  font-size:29px;
-  font-weight:900;
+  color:#050711;font-size:29px;font-weight:900;
 }
 
-.brand-name{
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:2px;
-}
+.brand-name{font-size:23px;font-weight:800;letter-spacing:2px}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1px}
 
-.brand-sub{
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:1px;
-}
+nav{display:flex;align-items:center;gap:24px}
 
-nav{
-  display:flex;
-  align-items:center;
-  gap:24px;
-}
-
-nav a{
-  font-size:14px;
-  color:var(--muted);
-  transition:.2s;
-}
-
-nav a:hover,
-nav a.active{
-  color:var(--cyan);
-}
+nav a{font-size:14px;color:var(--muted);transition:.2s}
+nav a:hover,nav a.active{color:var(--cyan)}
 
 .menu-btn{
-  display:none;
-  background:transparent;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:8px 14px;
-  font-size:22px;
-  cursor:pointer;
+  display:none;background:transparent;color:white;
+  border:1px solid var(--border);border-radius:8px;
+  padding:8px 14px;font-size:22px;cursor:pointer;
 }
 
-/* BUTTONS */
-
 .btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:13px 24px;
-  border-radius:10px;
-  font-size:15px;
-  font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 24px;border-radius:10px;
+  font-size:15px;font-weight:700;
   transition:transform .2s,box-shadow .2s;
 }
 
-.btn:hover{
-  transform:translateY(-3px);
-}
+.btn:hover{transform:translateY(-3px)}
 
 .primary{
   background:linear-gradient(110deg,var(--cyan),#7184ff);
-  color:#050711;
-  box-shadow:0 8px 30px rgba(50,216,255,.15);
+  color:#050711;box-shadow:0 8px 30px rgba(50,216,255,.15);
 }
 
 .secondary{
   border:1px solid var(--border);
-  background:rgba(255,255,255,.03);
-  color:var(--white);
+  background:rgba(255,255,255,.03);color:var(--white);
 }
 
 .nav-contact{
   background:linear-gradient(110deg,var(--cyan),#7184ff);
-  color:#050711;
-  padding:10px 17px;
-  border-radius:8px;
-  font-weight:700;
+  color:#050711;padding:10px 17px;border-radius:8px;font-weight:700;
 }
 
-/* HERO */
-
 .hero{
-  position:relative;
-  overflow:hidden;
-  padding:110px 0 100px;
+  position:relative;overflow:hidden;padding:110px 0 100px;
   background:
-  radial-gradient(ellipse at 80% 30%,
-  rgba(105,63,255,.19),transparent 40%),
-  radial-gradient(ellipse at 15% 40%,
-  rgba(0,195,255,.10),transparent 45%);
+  radial-gradient(ellipse at 80% 30%,rgba(105,63,255,.19),transparent 40%),
+  radial-gradient(ellipse at 15% 40%,rgba(0,195,255,.10),transparent 45%);
 }
 
 .hero-layout{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  align-items:center;
-  gap:35px;
+  display:grid;grid-template-columns:1.2fr .8fr;
+  align-items:center;gap:35px;
 }
 
 .eyebrow{
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:20px;
+  color:var(--cyan);font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;
 }
 
 .hero h1{
   font-size:clamp(48px,6.8vw,88px);
-  line-height:1.05;
-  letter-spacing:-3px;
-  margin-bottom:24px;
+  line-height:1.05;letter-spacing:-3px;margin-bottom:24px;
 }
 
 .gradient{
   background:linear-gradient(100deg,var(--cyan),#a583ff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
-.hero p{
-  color:var(--muted);
-  font-size:18px;
-  max-width:590px;
-}
+.hero p{color:var(--muted);font-size:18px;max-width:590px}
 
-.hero-buttons{
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px;
-  margin-top:32px;
-}
-
-/* HERO TECHNOLOGY GRAPHIC */
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 
 .tech-visual{
-  position:relative;
-  width:100%;
-  aspect-ratio:1;
-  max-width:430px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  position:relative;width:100%;aspect-ratio:1;max-width:430px;
+  margin:auto;display:flex;align-items:center;justify-content:center;
 }
 
-.orbit{
-  position:absolute;
-  border:1px solid rgba(76,183,255,.22);
-  border-radius:50%;
-}
-
-.orbit-one{
-  width:95%;
-  height:95%;
-  border-style:dashed;
-  animation:rotate 45s linear infinite;
-}
-
-.orbit-two{
-  width:73%;
-  height:73%;
-  border-color:rgba(155,99,255,.4);
-}
-
-.orbit-three{
-  width:50%;
-  height:50%;
-  box-shadow:0 0 60px rgba(50,216,255,.12);
-}
+.orbit{position:absolute;border:1px solid rgba(76,183,255,.22);border-radius:50%}
+.orbit-one{width:95%;height:95%;border-style:dashed;animation:rotate 45s linear infinite}
+.orbit-two{width:73%;height:73%;border-color:rgba(155,99,255,.4)}
+.orbit-three{width:50%;height:50%;box-shadow:0 0 60px rgba(50,216,255,.12)}
 
 .core{
-  width:33%;
-  aspect-ratio:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:25%;
+  width:33%;aspect-ratio:1;display:flex;align-items:center;
+  justify-content:center;border-radius:25%;
   background:linear-gradient(135deg,#133d5c,#382167);
   border:1px solid rgba(90,210,255,.6);
   box-shadow:0 0 65px rgba(75,115,255,.35);
-  font-size:clamp(40px,6vw,75px);
-  font-weight:900;
-  color:var(--cyan);
+  font-size:clamp(40px,6vw,75px);font-weight:900;color:var(--cyan);
 }
 
 .node{
-  position:absolute;
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:var(--cyan);
-  box-shadow:0 0 20px var(--cyan);
+  position:absolute;width:13px;height:13px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 20px var(--cyan);
 }
 
-.node-a{top:9%;left:32%;}
-.node-b{right:9%;top:39%;background:var(--purple);}
-.node-c{bottom:10%;left:40%;}
+.node-a{top:9%;left:32%}
+.node-b{right:9%;top:39%;background:var(--purple)}
+.node-c{bottom:10%;left:40%}
 
-@keyframes rotate{
-  to{transform:rotate(360deg);}
-}
+@keyframes rotate{to{transform:rotate(360deg)}}
 
-/* SECTIONS */
-
-section{
-  padding:80px 0;
-}
-
-.section-heading{
-  margin-bottom:36px;
-}
-
+section{padding:80px 0}
+.section-heading{margin-bottom:36px}
 .section-heading h2{
   font-size:clamp(30px,4vw,48px);
-  line-height:1.2;
-  letter-spacing:-1.5px;
-  margin-bottom:12px;
+  line-height:1.2;letter-spacing:-1.5px;margin-bottom:12px;
 }
-
-.section-heading p{
-  color:var(--muted);
-  max-width:700px;
-}
+.section-heading p{color:var(--muted);max-width:700px}
 
 .services{
-  background:#080c18;
-  border-top:1px solid var(--border);
+  background:#080c18;border-top:1px solid var(--border);
   border-bottom:1px solid var(--border);
 }
 
-.service-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 
 .service-card{
-  padding:25px;
-  border:1px solid var(--border);
-  border-radius:16px;
+  padding:25px;border:1px solid var(--border);border-radius:16px;
   background:linear-gradient(145deg,#111a2c,#0b1020);
   transition:transform .25s,border-color .25s;
 }
 
-.service-card:hover{
-  transform:translateY(-5px);
-  border-color:rgba(50,216,255,.5);
-}
+.service-card:hover{transform:translateY(-5px);border-color:rgba(50,216,255,.5)}
 
 .service-icon{
-  width:46px;
-  height:46px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:12px;
-  background:rgba(50,216,255,.09);
-  color:var(--cyan);
-  font-size:22px;
-  font-weight:700;
-  margin-bottom:18px;
+  width:46px;height:46px;display:flex;align-items:center;
+  justify-content:center;border-radius:12px;
+  background:rgba(50,216,255,.09);color:var(--cyan);
+  font-size:22px;font-weight:700;margin-bottom:18px;
 }
 
-.service-card h3{
-  font-size:19px;
-  line-height:1.3;
-  margin-bottom:10px;
-}
+.service-card h3{font-size:19px;line-height:1.3;margin-bottom:10px}
+.service-card p{font-size:14px;color:var(--muted)}
+.section-action{margin-top:30px}
 
-.service-card p{
-  font-size:14px;
-  color:var(--muted);
-}
+.approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 
-.section-action{
-  margin-top:30px;
-}
-
-/* OUR APPROACH */
-
-.approach-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-
-.approach-card{
-  border-top:2px solid var(--cyan);
-  padding:22px 8px;
-}
-
-.approach-card:nth-child(2){
-  border-color:#7385ff;
-}
-
-.approach-card:nth-child(3){
-  border-color:var(--purple);
-}
-
-.number{
-  color:var(--cyan);
-  font-size:14px;
-  letter-spacing:2px;
-  margin-bottom:10px;
-}
-
-.approach-card h3{
-  font-size:22px;
-  margin-bottom:10px;
-}
-
-.approach-card p{
-  color:var(--muted);
-}
-
-/* CONTACT */
+.approach-card{border-top:2px solid var(--cyan);padding:22px 8px}
+.approach-card:nth-child(2){border-color:#7385ff}
+.approach-card:nth-child(3){border-color:var(--purple)}
+.number{color:var(--cyan);font-size:14px;letter-spacing:2px;margin-bottom:10px}
+.approach-card h3{font-size:22px;margin-bottom:10px}
+.approach-card p{color:var(--muted)}
 
 .contact-box{
-  padding:48px;
-  border:1px solid rgba(115,133,255,.3);
+  padding:48px;border:1px solid rgba(115,133,255,.3);
   border-radius:22px;
-  background:
-  radial-gradient(circle at top right,
-  rgba(155,99,255,.18),transparent 55%),
-  #0c1427;
+  background:radial-gradient(circle at top right,rgba(155,99,255,.18),transparent 55%),#0c1427;
 }
 
-.contact-box h2{
-  font-size:clamp(30px,4vw,48px);
-  line-height:1.2;
-  margin-bottom:15px;
-}
+.contact-box h2{font-size:clamp(30px,4vw,48px);line-height:1.2;margin-bottom:15px}
+.contact-box p{color:var(--muted);max-width:650px;margin-bottom:25px}
 
-.contact-box p{
-  color:var(--muted);
-  max-width:650px;
-  margin-bottom:25px;
-}
-
-/* FOOTER */
-
-footer{
-  border-top:1px solid var(--border);
-  background:#070a13;
-  padding:45px 0 20px;
-}
-
-.footer-grid{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:30px;
-}
-
-footer h3{
-  font-size:16px;
-  margin-bottom:14px;
-}
-
-footer p,
-footer a{
-  color:var(--muted);
-  font-size:14px;
-}
-
-footer a{
-  display:block;
-  margin-bottom:8px;
-}
-
-footer a:hover{
-  color:var(--cyan);
-}
-
-.footer-bottom{
-  border-top:1px solid var(--border);
-  margin-top:30px;
-  padding-top:18px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* MOBILE */
+footer{border-top:1px solid var(--border);background:#070a13;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{font-size:16px;margin-bottom:14px}
+footer p,footer a{color:var(--muted);font-size:14px}
+footer a{display:block;margin-bottom:8px}
+footer a:hover{color:var(--cyan)}
+.footer-bottom{border-top:1px solid var(--border);margin-top:30px;padding-top:18px;color:var(--muted);font-size:12px}
 
 @media(max-width:1000px){
-
-  .menu-btn{
-    display:block;
-  }
-
+  .menu-btn{display:block}
   nav{
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:12px 5% 20px;
-    background:#080c18;
+    display:none;position:absolute;top:100%;left:0;width:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:12px 5% 20px;background:#080c18;
     border-bottom:1px solid var(--border);
   }
-
-  nav.open{
-    display:flex;
-  }
-
-  nav a{
-    padding:12px;
-  }
-
-  .service-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .hero-layout{
-    grid-template-columns:1fr 1fr;
-  }
+  nav.open{display:flex}
+  nav a{padding:12px}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-layout{grid-template-columns:1fr 1fr}
 }
 
 @media(max-width:700px){
-
-  .hero{
-    padding:65px 0 45px;
-  }
-
-  .hero-layout{
-    grid-template-columns:1fr;
-  }
-
-  .hero h1{
-    letter-spacing:-2px;
-  }
-
-  .hero p{
-    font-size:16px;
-  }
-
-  .tech-visual{
-    max-width:260px;
-    margin-top:15px;
-  }
-
-  section{
-    padding:50px 0;
-  }
-
-  .service-grid{
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-
-  .service-card{
-    padding:20px;
-  }
-
-  .approach-grid,
-  .footer-grid{
-    grid-template-columns:1fr;
-  }
-
-  .contact-box{
-    padding:25px;
-  }
-
-  .brand-name{
-    font-size:20px;
-  }
+  .hero{padding:65px 0 45px}
+  .hero-layout{grid-template-columns:1fr}
+  .hero h1{letter-spacing:-2px}
+  .hero p{font-size:16px}
+  .tech-visual{max-width:260px;margin-top:15px}
+  section{padding:50px 0}
+  .service-grid{grid-template-columns:1fr;gap:12px}
+  .service-card{padding:20px}
+  .approach-grid,.footer-grid{grid-template-columns:1fr}
+  .contact-box{padding:25px}
+  .brand-name{font-size:20px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,
-  *::before,
-  *::after{
-    animation:none!important;
-    scroll-behavior:auto!important;
-    transition:none!important;
+  *,*::before,*::after{
+    animation:none!important;scroll-behavior:auto!important;transition:none!important;
   }
 }
 </style>
 </head>
 
 <body>
+
+<!-- LANGUAGE SELECTOR -->
+<div class="language-overlay hidden" id="languageOverlay">
+  <div class="language-panel">
+    <h2>Select Your Language</h2>
+    <p>Choose your preferred language to continue.</p>
+    <div class="language-grid" id="languageGrid"></div>
+  </div>
+</div>
 
 <header>
 <div class="container nav">
@@ -583,12 +276,7 @@ footer a:hover{
     </div>
   </a>
 
-  <button class="menu-btn"
-    id="menuBtn"
-    aria-label="Open navigation"
-    aria-expanded="false">
-    ☰
-  </button>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 
   <nav id="mainNav">
     <a href="index.html" class="active">Home</a>
@@ -603,20 +291,13 @@ footer a:hover{
 
 <main>
 
-<!-- HERO SECTION -->
-
 <div class="hero">
 <div class="container hero-layout">
 
   <div>
-    <div class="eyebrow">
-      Automations & AI Studio
-    </div>
+    <div class="eyebrow">Automations & AI Studio</div>
 
-    <h1>
-      Your Growth<br>
-      <span class="gradient">Is Our Purpose.</span>
-    </h1>
+    <h1>Your Growth<br><span class="gradient">Is Our Purpose.</span></h1>
 
     <p>
       Taskfree develops practical automation,
@@ -626,13 +307,8 @@ footer a:hover{
     </p>
 
     <div class="hero-buttons">
-      <a href="services.html" class="btn primary">
-        Explore Services →
-      </a>
-
-      <a href="contact.html" class="btn secondary">
-        Discuss Your Project
-      </a>
+      <a href="services.html" class="btn primary">Explore Services →</a>
+      <a href="contact.html" class="btn secondary">Discuss Your Project</a>
     </div>
   </div>
 
@@ -640,9 +316,7 @@ footer a:hover{
     <div class="orbit orbit-one"></div>
     <div class="orbit orbit-two"></div>
     <div class="orbit orbit-three"></div>
-
     <div class="core">T</div>
-
     <div class="node node-a"></div>
     <div class="node node-b"></div>
     <div class="node node-c"></div>
@@ -651,132 +325,81 @@ footer a:hover{
 </div>
 </div>
 
-<!-- SERVICES PREVIEW -->
-
 <section class="services" id="services">
 <div class="container">
 
   <div class="section-heading">
     <div class="eyebrow">Our Expertise</div>
-
     <h2>Our Services</h2>
-
-    <p>
-      Explore technology solutions developed
-      around real business needs.
-    </p>
+    <p>Explore technology solutions developed around real business needs.</p>
   </div>
 
   <div class="service-grid">
 
-    <a href="services.html#business-automation"
-       class="service-card">
+    <a href="services.html#business-automation" class="service-card">
       <div class="service-icon">↻</div>
       <h3>Business Process Automation</h3>
-      <p>
-        Reduce repetitive work and connect
-        business workflows.
-      </p>
+      <p>Reduce repetitive work and connect business workflows.</p>
     </a>
 
-    <a href="services.html#ai-automation"
-       class="service-card">
+    <a href="services.html#ai-automation" class="service-card">
       <div class="service-icon">✦</div>
       <h3>AI Automation</h3>
-      <p>
-        Apply intelligent automation where
-        it creates real business value.
-      </p>
+      <p>Apply intelligent automation where it creates real business value.</p>
     </a>
 
-    <a href="services.html#ai-agents"
-       class="service-card">
+    <a href="services.html#ai-agents" class="service-card">
       <div class="service-icon">◎</div>
       <h3>AI Agents</h3>
-      <p>
-        Business-specific digital agents
-        for defined tasks and workflows.
-      </p>
+      <p>Business-specific digital agents for defined tasks and workflows.</p>
     </a>
 
-    <a href="services.html#ai-chatbots"
-       class="service-card">
+    <a href="services.html#ai-chatbots" class="service-card">
       <div class="service-icon">▤</div>
       <h3>AI Chatbots</h3>
-      <p>
-        Intelligent customer support
-        and enquiry assistance.
-      </p>
+      <p>Intelligent customer support and enquiry assistance.</p>
     </a>
 
-    <a href="services.html#voice-agents"
-       class="service-card">
+    <a href="services.html#voice-agents" class="service-card">
       <div class="service-icon">≋</div>
       <h3>AI Voice Agents</h3>
-      <p>
-        Voice-based assistance for
-        calls and customer enquiries.
-      </p>
+      <p>Voice-based assistance for calls and customer enquiries.</p>
     </a>
 
-    <a href="services.html#whatsapp"
-       class="service-card">
+    <a href="services.html#whatsapp" class="service-card">
       <div class="service-icon">◉</div>
       <h3>WhatsApp Automation</h3>
-      <p>
-        Streamline bookings, reminders
-        and customer communication.
-      </p>
+      <p>Streamline bookings, reminders and customer communication.</p>
     </a>
 
-    <a href="services.html#websites"
-       class="service-card">
+    <a href="services.html#websites" class="service-card">
       <div class="service-icon">&lt;/&gt;</div>
       <h3>Website Development</h3>
-      <p>
-        Professional websites and
-        digital business experiences.
-      </p>
+      <p>Professional websites and digital business experiences.</p>
     </a>
 
-    <a href="services.html#custom-software"
-       class="service-card">
+    <a href="services.html#custom-software" class="service-card">
       <div class="service-icon">▦</div>
       <h3>Custom Software</h3>
-      <p>
-        Business-specific software,
-        dashboards and integrations.
-      </p>
+      <p>Business-specific software, dashboards and integrations.</p>
     </a>
 
   </div>
 
   <div class="section-action">
-    <a href="services.html" class="btn secondary">
-      View All Services →
-    </a>
+    <a href="services.html" class="btn secondary">View All Services →</a>
   </div>
 
 </div>
 </section>
-
-<!-- BUSINESS APPROACH -->
 
 <section>
 <div class="container">
 
   <div class="section-heading">
     <div class="eyebrow">Our Approach</div>
-
-    <h2>
-      Business First.<br>
-      <span class="gradient">Technology Second.</span>
-    </h2>
-
-    <p>
-      We don't automate everything.
-      We automate what actually matters.
-    </p>
+    <h2>Business First.<br><span class="gradient">Technology Second.</span></h2>
+    <p>We don't automate everything. We automate what actually matters.</p>
   </div>
 
   <div class="approach-grid">
@@ -784,28 +407,19 @@ footer a:hover{
     <div class="approach-card">
       <div class="number">01</div>
       <h3>Understand</h3>
-      <p>
-        We start by understanding your
-        business, challenges and goals.
-      </p>
+      <p>We start by understanding your business, challenges and goals.</p>
     </div>
 
     <div class="approach-card">
       <div class="number">02</div>
       <h3>Design</h3>
-      <p>
-        We identify practical solutions
-        that match your actual needs.
-      </p>
+      <p>We identify practical solutions that match your actual needs.</p>
     </div>
 
     <div class="approach-card">
       <div class="number">03</div>
       <h3>Build</h3>
-      <p>
-        We work towards creating reliable,
-        useful and scalable solutions.
-      </p>
+      <p>We work towards creating reliable, useful and scalable solutions.</p>
     </div>
 
   </div>
@@ -813,35 +427,21 @@ footer a:hover{
 </div>
 </section>
 
-<!-- CONTACT -->
-
 <section>
 <div class="container">
-
   <div class="contact-box">
-
     <div class="eyebrow">Start a Conversation</div>
-
     <h2>Let's Build Your Next Solution.</h2>
-
     <p>
-      Have a business challenge or a
-      technology idea? Explore how Taskfree
-      can help you find the right solution.
+      Have a business challenge or a technology idea?
+      Explore how Taskfree can help you find the right solution.
     </p>
-
-    <a href="contact.html" class="btn primary">
-      Discuss Your Project →
-    </a>
-
+    <a href="contact.html" class="btn primary">Discuss Your Project →</a>
   </div>
-
 </div>
 </section>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer>
 <div class="container">
@@ -850,13 +450,8 @@ footer a:hover{
 
     <div>
       <h3>TASKFREE</h3>
-
       <p>Automations & AI Studio</p>
-
-      <p class="gradient">
-        Your Growth Is Our Purpose.
-      </p>
-
+      <p class="gradient">Your Growth Is Our Purpose.</p>
       <p>Nashik, Maharashtra, India</p>
     </div>
 
@@ -877,8 +472,7 @@ footer a:hover{
 
   <div class="footer-bottom">
     © <span id="year"></span>
-    Taskfree Automations & AI Studio.
-    All rights reserved.
+    Taskfree Automations & AI Studio. All rights reserved.
   </div>
 
 </div>
@@ -889,18 +483,15 @@ const menuBtn = document.getElementById("menuBtn");
 const mainNav = document.getElementById("mainNav");
 
 menuBtn.addEventListener("click", function(){
-
   const isOpen = mainNav.classList.toggle("open");
-
   menuBtn.setAttribute("aria-expanded", isOpen);
-
   menuBtn.textContent = isOpen ? "✕" : "☰";
-
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
+<script src="language.js" defer></script>
 
 </body>
 </html>
