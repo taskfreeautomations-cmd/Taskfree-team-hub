@@ -15,30 +15,85 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
 body{
-  background:#050711;color:#f1f5ff;
-  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+  background:#050711;
+  color:#f1f5ff;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
 }
+
 a{color:inherit;text-decoration:none}
+
 header{
-  position:sticky;top:0;z-index:100;
-  background:#050711;border-bottom:1px solid #26324b;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#050711;
+  border-bottom:1px solid #26324b;
 }
+
 .nav{
-  max-width:1200px;margin:auto;padding:16px 24px;
-  display:flex;align-items:center;justify-content:space-between;
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
 .logo span{color:#36d9ff}
-.links{display:flex;gap:22px;align-items:center}
-.links a{font-size:14px;color:#b7c3d9}
-.links a:hover,.links .active{color:#38d9ff}
-.menu{
-  display:none;background:#111a30;color:white;
-  border:1px solid #35405a;border-radius:8px;
-  padding:8px 14px;font-size:20px;cursor:pointer;
+
+.links{
+  display:flex;
+  gap:22px;
+  align-items:center;
 }
-.container{max-width:1120px;margin:auto}
+
+.links a,
+.links button{
+  font-size:14px;
+  color:#b7c3d9;
+}
+
+.links a:hover,
+.links .active,
+.links button:hover{
+  color:#38d9ff;
+}
+
+.language-trigger{
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
+  padding:0;
+}
+
+.menu{
+  display:none;
+  background:#111a30;
+  color:white;
+  border:1px solid #35405a;
+  border-radius:8px;
+  padding:8px 14px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.container{
+  max-width:1120px;
+  margin:auto;
+}
+
 .hero{
   padding:85px 24px 65px;
   background:
@@ -46,74 +101,176 @@ header{
   radial-gradient(ellipse at 90% 35%,#251747,transparent 45%);
   border-bottom:1px solid #20283b;
 }
+
 .label{
-  color:#40d9ff;font-size:12px;font-weight:700;
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
+  color:#40d9ff;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:16px;
 }
+
 h1{
   font-size:clamp(44px,7vw,80px);
-  line-height:1.1;letter-spacing:-3px;margin-bottom:22px;
+  line-height:1.1;
+  letter-spacing:-3px;
+  margin-bottom:22px;
 }
+
 .gradient{
   background:linear-gradient(90deg,#37d9ff,#9b83ff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin-bottom:18px}
-h3{font-size:22px;margin-bottom:10px}
-p{color:#b5c1d7;font-size:17px;margin-bottom:16px}
-.hero p{max-width:720px;font-size:20px}
+
+h2{
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.2;
+  margin-bottom:18px;
+}
+
+h3{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+p{
+  color:#b5c1d7;
+  font-size:17px;
+  margin-bottom:16px;
+}
+
+.hero p{
+  max-width:720px;
+  font-size:20px;
+}
+
 section{padding:60px 24px}
+
 .contact-grid{
-  display:grid;grid-template-columns:1fr 1.5fr;
-  gap:28px;align-items:start;
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:28px;
+  align-items:start;
 }
+
 .card{
   background:linear-gradient(145deg,#10182a,#0a1020);
-  border:1px solid #26324b;border-radius:20px;padding:28px;
+  border:1px solid #26324b;
+  border-radius:20px;
+  padding:28px;
 }
+
 .email{
-  display:block;color:#42d8ff;
-  font-weight:700;overflow-wrap:anywhere;margin:12px 0 20px;
+  display:block;
+  color:#42d8ff;
+  font-weight:700;
+  overflow-wrap:anywhere;
+  margin:12px 0 20px;
 }
-label{display:block;font-size:14px;font-weight:700;margin:16px 0 7px}
+
+label{
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  margin:16px 0 7px;
+}
+
 input,select,textarea{
-  width:100%;padding:13px;
-  background:#080e1c;color:#f1f5ff;
-  border:1px solid #35405a;border-radius:8px;
-  font:inherit;font-size:16px;
+  width:100%;
+  padding:13px;
+  background:#080e1c;
+  color:#f1f5ff;
+  border:1px solid #35405a;
+  border-radius:8px;
+  font:inherit;
+  font-size:16px;
 }
-textarea{resize:vertical;min-height:130px}
+
+textarea{
+  resize:vertical;
+  min-height:130px;
+}
+
 input:focus,select:focus,textarea:focus{
-  outline:2px solid #36d9ff;outline-offset:1px;
+  outline:2px solid #36d9ff;
+  outline-offset:1px;
 }
+
 .btn{
-  display:inline-block;padding:13px 23px;
-  border:0;border-radius:9px;font-size:16px;
-  font-weight:700;cursor:pointer;
+  display:inline-block;
+  padding:13px 23px;
+  border:0;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
   background:linear-gradient(100deg,#31d5ff,#7c8bff);
   color:#06101f;
 }
-form .btn{margin-top:20px;width:100%}
-.note{font-size:13px;color:#a8b5cd;margin-top:12px}
+
+form .btn{
+  margin-top:20px;
+  width:100%;
+}
+
+.note{
+  font-size:13px;
+  color:#a8b5cd;
+  margin-top:12px;
+}
+
 footer{
   border-top:1px solid #26324b;
-  padding:30px 24px;text-align:center;
+  padding:30px 24px;
+  text-align:center;
 }
-footer p{font-size:14px;margin:5px 0}
+
+footer p{
+  font-size:14px;
+  margin:5px 0;
+}
+
 @media(max-width:760px){
   .menu{display:block}
+
   .links{
-    display:none;position:absolute;top:100%;left:0;right:0;
-    background:#0b1120;padding:20px 24px;
-    flex-direction:column;align-items:flex-start;
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:#0b1120;
+    padding:20px 24px;
+    flex-direction:column;
+    align-items:flex-start;
     border-bottom:1px solid #29334a;
   }
+
   .links.open{display:flex}
+
   .contact-grid{grid-template-columns:1fr}
+
   .hero{padding:60px 20px 45px}
+
   section{padding:35px 20px}
+
   .card{padding:22px}
+
   h1{letter-spacing:-2px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
@@ -122,20 +279,33 @@ footer p{font-size:14px;margin:5px 0}
 
 <header>
   <nav class="nav">
-    <a class="logo" href="index.html">Task<span>free</span></a>
+
+    <a class="logo" href="index.html">
+      Task<span>free</span>
+    </a>
 
     <button class="menu" id="menuBtn"
       aria-label="Toggle navigation"
       data-i18n-aria-label="toggleNavigation"
-      aria-expanded="false">☰</button>
+      aria-expanded="false"
+      aria-controls="navLinks">☰</button>
 
     <div class="links" id="navLinks">
+
       <a href="index.html" data-i18n="navHome">Home</a>
+
       <a href="about.html" data-i18n="navAbout">About</a>
+
       <a href="services.html" data-i18n="navServices">Services</a>
+
       <a href="founder.html" data-i18n="navFounder">Founder</a>
+
       <a class="active" href="contact.html" data-i18n="navContact">Contact</a>
-      <a href="#" class="language-trigger" data-i18n="selectLanguage">🌐 Select Language</a>
+
+      <button type="button" class="language-trigger" data-i18n="selectLanguage">
+        🌐 Select Language
+      </button>
+
     </div>
   </nav>
 </header>
@@ -145,7 +315,9 @@ footer p{font-size:14px;margin:5px 0}
   <div class="hero">
     <div class="container">
 
-      <div class="label" data-i18n="contactHeroLabel">Contact Taskfree</div>
+      <div class="label" data-i18n="contactHeroLabel">
+        Contact Taskfree
+      </div>
 
       <h1>
         <span data-i18n="contactHeroFirst">Let's build</span>
@@ -166,9 +338,13 @@ footer p{font-size:14px;margin:5px 0}
 
       <div class="card">
 
-        <div class="label" data-i18n="contactGetInTouch">Get in Touch</div>
+        <div class="label" data-i18n="contactGetInTouch">
+          Get in Touch
+        </div>
 
-        <h2 data-i18n="contactBusinessEnquiries">Business enquiries</h2>
+        <h2 data-i18n="contactBusinessEnquiries">
+          Business enquiries
+        </h2>
 
         <p data-i18n="contactBusinessDescription">
           Contact our team for service enquiries, project discussions and business opportunities.
@@ -176,13 +352,17 @@ footer p{font-size:14px;margin:5px 0}
 
         <h3 data-i18n="contactBusinessEmail">Business Email</h3>
 
-        <a class="email" href="mailto:taskfreeautomations@gmail.com" dir="ltr">
+        <a class="email"
+          href="mailto:taskfreeautomations@gmail.com"
+          dir="ltr">
           taskfreeautomations@gmail.com
         </a>
 
         <h3 data-i18n="contactLocation">Location</h3>
 
-        <p data-i18n="contactAddress">Nashik, Maharashtra, India</p>
+        <p data-i18n="contactAddress">
+          Nashik, Maharashtra, India
+        </p>
 
         <h3 data-i18n="contactPhilosophy">Our Philosophy</h3>
 
@@ -194,58 +374,110 @@ footer p{font-size:14px;margin:5px 0}
 
       <div class="card">
 
-        <div class="label" data-i18n="contactProjectEnquiry">Project Enquiry</div>
+        <div class="label" data-i18n="contactProjectEnquiry">
+          Project Enquiry
+        </div>
 
-        <h2 data-i18n="contactTellUs">Tell us about your business</h2>
+        <h2 data-i18n="contactTellUs">
+          Tell us about your business
+        </h2>
 
         <form id="enquiryForm">
 
-          <label for="name" data-i18n="contactFullName">Full Name</label>
+          <label for="name" data-i18n="contactFullName">
+            Full Name
+          </label>
 
           <input
             id="name"
+            name="name"
             type="text"
+            autocomplete="name"
             required
             placeholder="Enter your name"
             data-i18n-placeholder="contactNamePlaceholder">
 
-          <label for="business" data-i18n="contactBusinessName">Business Name</label>
+          <label for="business" data-i18n="contactBusinessName">
+            Business Name
+          </label>
 
           <input
             id="business"
+            name="business"
             type="text"
+            autocomplete="organization"
             required
             placeholder="Enter your business name"
             data-i18n-placeholder="contactBusinessPlaceholder">
 
-          <label for="email" data-i18n="contactEmail">Business Email</label>
+          <label for="email" data-i18n="contactEmail">
+            Business Email
+          </label>
 
           <input
             id="email"
+            name="email"
             type="email"
+            autocomplete="email"
             required
             placeholder="Enter your email"
             data-i18n-placeholder="contactEmailPlaceholder">
 
-          <label for="service" data-i18n="contactServiceRequired">Service Required</label>
+          <label for="service" data-i18n="contactServiceRequired">
+            Service Required
+          </label>
 
-          <select id="service" required>
-            <option value="" data-i18n="contactSelectService">Select a service</option>
-            <option value="Business Process Automation" data-i18n="contactServiceBusiness">Business Process Automation</option>
-            <option value="AI Automation" data-i18n="contactServiceAI">AI Automation</option>
-            <option value="AI Agents" data-i18n="contactServiceAgents">AI Agents</option>
-            <option value="AI Chatbots" data-i18n="contactServiceChatbots">AI Chatbots</option>
-            <option value="AI Voice Agents" data-i18n="contactServiceVoice">AI Voice Agents</option>
-            <option value="WhatsApp Automation" data-i18n="contactServiceWhatsApp">WhatsApp Automation</option>
-            <option value="Website Development" data-i18n="contactServiceWebsite">Website Development</option>
-            <option value="Custom Software & Business Solutions" data-i18n="contactServiceSoftware">Custom Software & Business Solutions</option>
-            <option value="Other / Not Sure" data-i18n="contactServiceOther">Other / Not Sure</option>
+          <select id="service" name="service" required>
+
+            <option value="" data-i18n="contactSelectService">
+              Select a service
+            </option>
+
+            <option value="Business Process Automation" data-i18n="contactServiceBusiness">
+              Business Process Automation
+            </option>
+
+            <option value="AI Automation" data-i18n="contactServiceAI">
+              AI Automation
+            </option>
+
+            <option value="AI Agents" data-i18n="contactServiceAgents">
+              AI Agents
+            </option>
+
+            <option value="AI Chatbots" data-i18n="contactServiceChatbots">
+              AI Chatbots
+            </option>
+
+            <option value="AI Voice Agents" data-i18n="contactServiceVoice">
+              AI Voice Agents
+            </option>
+
+            <option value="WhatsApp Automation" data-i18n="contactServiceWhatsApp">
+              WhatsApp Automation
+            </option>
+
+            <option value="Website Development" data-i18n="contactServiceWebsite">
+              Website Development
+            </option>
+
+            <option value="Custom Software & Business Solutions" data-i18n="contactServiceSoftware">
+              Custom Software & Business Solutions
+            </option>
+
+            <option value="Other / Not Sure" data-i18n="contactServiceOther">
+              Other / Not Sure
+            </option>
+
           </select>
 
-          <label for="message" data-i18n="contactRequirements">Project Requirements</label>
+          <label for="message" data-i18n="contactRequirements">
+            Project Requirements
+          </label>
 
           <textarea
             id="message"
+            name="message"
             required
             placeholder="Describe your business problem and what you want to achieve."
             data-i18n-placeholder="contactMessagePlaceholder"></textarea>
@@ -262,6 +494,7 @@ footer p{font-size:14px;margin:5px 0}
           <p
             id="status"
             class="note"
+            role="status"
             aria-live="polite"
             data-i18n="contactEnquiryStatus"></p>
 
@@ -275,9 +508,20 @@ footer p{font-size:14px;margin:5px 0}
 </main>
 
 <footer>
-  <p><strong>Taskfree Automations & AI Studio</strong></p>
-  <p data-i18n="footerTagline">Your Growth Is Our Purpose.</p>
-  <p data-i18n="allRightsReserved">© 2026 Taskfree. All rights reserved.</p>
+
+  <p>
+    <strong>Taskfree Automations & AI Studio</strong>
+  </p>
+
+  <p data-i18n="footerTagline">
+    Your Growth Is Our Purpose.
+  </p>
+
+  <p>
+    © <span id="year">2026</span> Taskfree.
+    <span data-i18n="allRightsReserved">All rights reserved.</span>
+  </p>
+
 </footer>
 
 <script>
@@ -285,19 +529,30 @@ const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", function(){
+
   const open = navLinks.classList.toggle("open");
+
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.textContent = open ? "✕" : "☰";
+
 });
 
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
 document.getElementById("enquiryForm").addEventListener("submit", function(e){
+
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
   const business = document.getElementById("business").value.trim();
   const email = document.getElementById("email").value.trim();
-  const service = document.getElementById("service").value;
+  const serviceSelect = document.getElementById("service");
+  const service = serviceSelect.value;
   const message = document.getElementById("message").value.trim();
+
+  const status = document.getElementById("status");
 
   const subject = "Business Enquiry - " + service;
 
@@ -309,17 +564,22 @@ document.getElementById("enquiryForm").addEventListener("submit", function(e){
     "Service: " + service + "\n\n" +
     "Project Requirements:\n" + message;
 
-  const mailLink = "mailto:taskfreeautomations@gmail.com" +
+  const mailLink =
+    "mailto:taskfreeautomations@gmail.com" +
     "?subject=" + encodeURIComponent(subject) +
     "&body=" + encodeURIComponent(body);
 
-  const status = document.getElementById("status");
+  status.setAttribute("data-i18n", "contactEmailOpenStatus");
 
-  status.textContent =
-    "Open your email app to review and send the enquiry. " +
-    "If it does not open, email us directly at taskfreeautomations@gmail.com.";
+  if(typeof window.taskfreeTranslate === "function"){
+    status.textContent = window.taskfreeTranslate("contactEmailOpenStatus");
+  }else{
+    status.textContent =
+      "Open your email app to review and send the enquiry.";
+  }
 
   window.location.href = mailLink;
+
 });
 </script>
 
