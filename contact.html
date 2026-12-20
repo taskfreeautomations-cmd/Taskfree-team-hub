@@ -5,8 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050711">
-<title>Contact Us | Taskfree Automations & AI Studio</title>
-<meta name="description" content="Contact Taskfree for business automation, AI agents and digital solutions.">
+
+<title data-i18n-title="contactPageTitle">Contact Us | Taskfree Automations & AI Studio</title>
+<meta name="description"
+  content="Contact Taskfree for business automation, AI agents and digital solutions."
+  data-i18n-content="contactPageDescription">
 
 <link rel="stylesheet" href="language.css">
 
@@ -114,34 +117,47 @@ footer p{font-size:14px;margin:5px 0}
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <nav class="nav">
     <a class="logo" href="index.html">Task<span>free</span></a>
+
     <button class="menu" id="menuBtn"
-      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      aria-label="Toggle navigation"
+      data-i18n-aria-label="toggleNavigation"
+      aria-expanded="false">☰</button>
+
     <div class="links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="founder.html">Founder</a>
-      <a class="active" href="contact.html">Contact</a>
-      <a href="#" class="language-trigger">🌐 Select Language</a>
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="services.html" data-i18n="navServices">Services</a>
+      <a href="founder.html" data-i18n="navFounder">Founder</a>
+      <a class="active" href="contact.html" data-i18n="navContact">Contact</a>
+      <a href="#" class="language-trigger" data-i18n="selectLanguage">🌐 Select Language</a>
     </div>
   </nav>
 </header>
 
 <main>
+
   <div class="hero">
     <div class="container">
-      <div class="label">Contact Taskfree</div>
-      <h1>Let's build <span class="gradient">together.</span></h1>
-      <p>
+
+      <div class="label" data-i18n="contactHeroLabel">Contact Taskfree</div>
+
+      <h1>
+        <span data-i18n="contactHeroFirst">Let's build</span>
+        <span class="gradient" data-i18n="contactHeroSecond">together.</span>
+      </h1>
+
+      <p data-i18n="contactHeroDescription">
         Have a business challenge or an automation idea?
         Tell us about your project and explore how Taskfree
         can help your business grow.
       </p>
+
     </div>
   </div>
 
@@ -149,71 +165,119 @@ footer p{font-size:14px;margin:5px 0}
     <div class="container contact-grid">
 
       <div class="card">
-        <div class="label">Get in Touch</div>
-        <h2>Business enquiries</h2>
-        <p>Contact our team for service enquiries, project discussions and business opportunities.</p>
 
-        <h3>Business Email</h3>
-        <a class="email" href="mailto:taskfreeautomations@gmail.com">
+        <div class="label" data-i18n="contactGetInTouch">Get in Touch</div>
+
+        <h2 data-i18n="contactBusinessEnquiries">Business enquiries</h2>
+
+        <p data-i18n="contactBusinessDescription">
+          Contact our team for service enquiries, project discussions and business opportunities.
+        </p>
+
+        <h3 data-i18n="contactBusinessEmail">Business Email</h3>
+
+        <a class="email" href="mailto:taskfreeautomations@gmail.com" dir="ltr">
           taskfreeautomations@gmail.com
         </a>
 
-        <h3>Location</h3>
-        <p>Nashik, Maharashtra, India</p>
+        <h3 data-i18n="contactLocation">Location</h3>
 
-        <h3>Our Philosophy</h3>
-        <p>We don't automate everything. We automate what actually matters.</p>
+        <p data-i18n="contactAddress">Nashik, Maharashtra, India</p>
+
+        <h3 data-i18n="contactPhilosophy">Our Philosophy</h3>
+
+        <p data-i18n="contactPhilosophyDescription">
+          We don't automate everything. We automate what actually matters.
+        </p>
+
       </div>
 
       <div class="card">
-        <div class="label">Project Enquiry</div>
-        <h2>Tell us about your business</h2>
+
+        <div class="label" data-i18n="contactProjectEnquiry">Project Enquiry</div>
+
+        <h2 data-i18n="contactTellUs">Tell us about your business</h2>
 
         <form id="enquiryForm">
-          <label for="name">Full Name</label>
-          <input id="name" type="text" required placeholder="Enter your name">
 
-          <label for="business">Business Name</label>
-          <input id="business" type="text" required placeholder="Enter your business name">
+          <label for="name" data-i18n="contactFullName">Full Name</label>
 
-          <label for="email">Business Email</label>
-          <input id="email" type="email" required placeholder="Enter your email">
+          <input
+            id="name"
+            type="text"
+            required
+            placeholder="Enter your name"
+            data-i18n-placeholder="contactNamePlaceholder">
 
-          <label for="service">Service Required</label>
+          <label for="business" data-i18n="contactBusinessName">Business Name</label>
+
+          <input
+            id="business"
+            type="text"
+            required
+            placeholder="Enter your business name"
+            data-i18n-placeholder="contactBusinessPlaceholder">
+
+          <label for="email" data-i18n="contactEmail">Business Email</label>
+
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="Enter your email"
+            data-i18n-placeholder="contactEmailPlaceholder">
+
+          <label for="service" data-i18n="contactServiceRequired">Service Required</label>
+
           <select id="service" required>
-            <option value="">Select a service</option>
-            <option>Business Process Automation</option>
-            <option>AI Automation</option>
-            <option>AI Agents</option>
-            <option>AI Chatbots</option>
-            <option>AI Voice Agents</option>
-            <option>WhatsApp Automation</option>
-            <option>Website Development</option>
-            <option>Custom Software & Business Solutions</option>
-            <option>Other / Not Sure</option>
+            <option value="" data-i18n="contactSelectService">Select a service</option>
+            <option value="Business Process Automation" data-i18n="contactServiceBusiness">Business Process Automation</option>
+            <option value="AI Automation" data-i18n="contactServiceAI">AI Automation</option>
+            <option value="AI Agents" data-i18n="contactServiceAgents">AI Agents</option>
+            <option value="AI Chatbots" data-i18n="contactServiceChatbots">AI Chatbots</option>
+            <option value="AI Voice Agents" data-i18n="contactServiceVoice">AI Voice Agents</option>
+            <option value="WhatsApp Automation" data-i18n="contactServiceWhatsApp">WhatsApp Automation</option>
+            <option value="Website Development" data-i18n="contactServiceWebsite">Website Development</option>
+            <option value="Custom Software & Business Solutions" data-i18n="contactServiceSoftware">Custom Software & Business Solutions</option>
+            <option value="Other / Not Sure" data-i18n="contactServiceOther">Other / Not Sure</option>
           </select>
 
-          <label for="message">Project Requirements</label>
-          <textarea id="message" required
-            placeholder="Describe your business problem and what you want to achieve."></textarea>
+          <label for="message" data-i18n="contactRequirements">Project Requirements</label>
 
-          <button class="btn" type="submit">Prepare Enquiry Email</button>
-          <p class="note">
+          <textarea
+            id="message"
+            required
+            placeholder="Describe your business problem and what you want to achieve."
+            data-i18n-placeholder="contactMessagePlaceholder"></textarea>
+
+          <button class="btn" type="submit" data-i18n="contactPrepareEmail">
+            Prepare Enquiry Email
+          </button>
+
+          <p class="note" data-i18n="contactEmailNote">
             This opens your email app with the enquiry prepared.
             Review and send it from your email account.
           </p>
-          <p id="status" class="note" aria-live="polite"></p>
+
+          <p
+            id="status"
+            class="note"
+            aria-live="polite"
+            data-i18n="contactEnquiryStatus"></p>
+
         </form>
+
       </div>
 
     </div>
   </section>
+
 </main>
 
 <footer>
   <p><strong>Taskfree Automations & AI Studio</strong></p>
-  <p>Your Growth Is Our Purpose.</p>
-  <p>© 2026 Taskfree. All rights reserved.</p>
+  <p data-i18n="footerTagline">Your Growth Is Our Purpose.</p>
+  <p data-i18n="allRightsReserved">© 2026 Taskfree. All rights reserved.</p>
 </footer>
 
 <script>
@@ -249,7 +313,9 @@ document.getElementById("enquiryForm").addEventListener("submit", function(e){
     "?subject=" + encodeURIComponent(subject) +
     "&body=" + encodeURIComponent(body);
 
-  document.getElementById("status").textContent =
+  const status = document.getElementById("status");
+
+  status.textContent =
     "Open your email app to review and send the enquiry. " +
     "If it does not open, email us directly at taskfreeautomations@gmail.com.";
 
