@@ -1,1024 +1,1168 @@
 
-/* =========================================
-   TASKFREE - 12 LANGUAGE SYSTEM
-   Offline translation engine
-========================================= */
+/* =========================================================
+   TASKFREE AUTOMATIONS & AI STUDIO
+   LANGUAGE SYSTEM — ENGLISH / HINDI / MARATHI
+   ========================================================= */
 
-const TASKFREE_LANGUAGES = [
-  { code: "en", native: "English", direction: "ltr" },
-  { code: "mr", native: "मराठी", direction: "ltr" },
-  { code: "hi", native: "हिन्दी", direction: "ltr" },
-  { code: "ja", native: "日本語", direction: "ltr" },
-  { code: "ur", native: "اردو", direction: "rtl" },
-  { code: "fr", native: "Français", direction: "ltr" },
-  { code: "es", native: "Español", direction: "ltr" },
-  { code: "de", native: "Deutsch", direction: "ltr" },
-  { code: "zh", native: "中文", direction: "ltr" },
-  { code: "bn", native: "বাংলা", direction: "ltr" },
-  { code: "ta", native: "தமிழ்", direction: "ltr" },
-  { code: "te", native: "తెలుగు", direction: "ltr" }
-];
+(function () {
+  "use strict";
 
-const TASKFREE_LANGUAGE_KEY = "taskfree_language_session";
+  const STORAGE_KEY = "taskfree_language_session";
 
-/* =========================================
-   TRANSLATIONS
-========================================= */
+  const languages = {
+    en: { name: "English", native: "English" },
+    hi: { name: "Hindi", native: "हिन्दी" },
+    mr: { name: "Marathi", native: "मराठी" }
+  };
 
-const TASKFREE_TRANSLATIONS = {
-  en: {
-    languageHeading: "Select Your Language",
-    languageDescription: "Choose your preferred language to continue.",
-    selectLanguage: "🌐 Select Language",
-    navHome: "Home",
-    navAbout: "About",
-    navServices: "Services",
-    navFounder: "Founder",
-    navContact: "Contact",
-    navAboutShort: "About",
-    navFounderShort: "Founder",
-    navContactShort: "Contact",
-    toggleNavigation: "Toggle navigation",
-    exploreServices: "Explore Services",
-    discussProject: "Discuss Your Project",
-    meetFounder: "Meet the Founder",
-    getInTouch: "Get in Touch",
-    contactHeroLabel: "Contact Taskfree",
-    contactHeroFirst: "Let's build",
-    contactHeroSecond: "together.",
-    contactHeroDescription: "Have a business challenge or an automation idea? Tell us about your project and explore how Taskfree can help your business grow.",
-    contactGetInTouch: "Get in Touch",
-    contactBusinessEnquiries: "Business enquiries",
-    contactBusinessDescription: "Contact our team for service enquiries, project discussions and business opportunities.",
-    contactBusinessEmail: "Business Email",
-    contactLocation: "Location",
-    contactAddress: "Nashik, Maharashtra, India",
-    contactPhilosophy: "Our Philosophy",
-    contactPhilosophyDescription: "We don't automate everything. We automate what actually matters.",
-    contactProjectEnquiry: "Project Enquiry",
-    contactTellUs: "Tell us about your business",
-    contactFullName: "Full Name",
-    contactNamePlaceholder: "Enter your name",
-    contactBusinessName: "Business Name",
-    contactBusinessPlaceholder: "Enter your business name",
-    contactEmail: "Business Email",
-    contactEmailPlaceholder: "Enter your email",
-    contactServiceRequired: "Service Required",
-    contactSelectService: "Select a service",
-    contactServiceBusiness: "Business Process Automation",
-    contactServiceAI: "AI Automation",
-    contactServiceAgents: "AI Agents",
-    contactServiceChatbots: "AI Chatbots",
-    contactServiceVoice: "AI Voice Agents",
-    contactServiceWhatsApp: "WhatsApp Automation",
-    contactServiceWebsite: "Website Development",
-    contactServiceSoftware: "Custom Software & Business Solutions",
-    contactServiceOther: "Other / Not Sure",
-    contactRequirements: "Project Requirements",
-    contactMessagePlaceholder: "Describe your business problem and what you want to achieve.",
-    contactPrepareEmail: "Prepare Enquiry Email",
-    contactEmailNote: "This opens your email app with the enquiry prepared. Review and send it from your email account.",
-    contactEnquiryStatus: "",
-    footerTagline: "Your Growth Is Our Purpose.",
-    allRightsReserved: "© 2026 Taskfree. All rights reserved."
-  },
+  /*
+    Each entry contains:
+    [English, Hindi, Marathi]
+  */
 
-  mr: {
-    languageHeading: "तुमची भाषा निवडा",
-    languageDescription: "पुढे जाण्यासाठी तुमची आवडती भाषा निवडा.",
-    selectLanguage: "🌐 भाषा निवडा",
-    navHome: "मुख्यपृष्ठ",
-    navAbout: "आमच्याबद्दल",
-    navServices: "सेवा",
-    navFounder: "संस्थापक",
-    navContact: "संपर्क",
-    navAboutShort: "आमच्याबद्दल",
-    navFounderShort: "संस्थापक",
-    navContactShort: "संपर्क",
-    toggleNavigation: "नेव्हिगेशन उघडा किंवा बंद करा",
-    exploreServices: "आमच्या सेवा पाहा",
-    discussProject: "तुमच्या प्रकल्पाबद्दल चर्चा करा",
-    meetFounder: "संस्थापकांना भेटा",
-    getInTouch: "संपर्क साधा",
-    contactHeroLabel: "Taskfree शी संपर्क साधा",
-    contactHeroFirst: "चला, एकत्र",
-    contactHeroSecond: "निर्माण करूया.",
-    contactHeroDescription: "तुमच्या व्यवसायातील समस्या किंवा ऑटोमेशनची कल्पना आहे का? तुमच्या प्रकल्पाबद्दल आम्हाला सांगा.",
-    contactGetInTouch: "संपर्क साधा",
-    contactBusinessEnquiries: "व्यावसायिक चौकशी",
-    contactBusinessDescription: "सेवा, प्रकल्प आणि व्यावसायिक संधींबद्दल आमच्याशी संपर्क साधा.",
-    contactBusinessEmail: "व्यावसायिक ईमेल",
-    contactLocation: "ठिकाण",
-    contactAddress: "नाशिक, महाराष्ट्र, भारत",
-    contactPhilosophy: "आमचे तत्त्वज्ञान",
-    contactPhilosophyDescription: "आम्ही प्रत्येक गोष्ट स्वयंचलित करत नाही. आम्ही महत्त्वाच्या गोष्टी स्वयंचलित करतो.",
-    contactProjectEnquiry: "प्रकल्प चौकशी",
-    contactTellUs: "तुमच्या व्यवसायाबद्दल सांगा",
-    contactFullName: "पूर्ण नाव",
-    contactNamePlaceholder: "तुमचे नाव लिहा",
-    contactBusinessName: "व्यवसायाचे नाव",
-    contactBusinessPlaceholder: "व्यवसायाचे नाव लिहा",
-    contactEmail: "व्यावसायिक ईमेल",
-    contactEmailPlaceholder: "तुमचा ईमेल लिहा",
-    contactServiceRequired: "आवश्यक सेवा",
-    contactSelectService: "सेवा निवडा",
-    contactServiceBusiness: "व्यवसाय प्रक्रिया ऑटोमेशन",
-    contactServiceAI: "AI ऑटोमेशन",
-    contactServiceAgents: "AI एजंट्स",
-    contactServiceChatbots: "AI चॅटबॉट्स",
-    contactServiceVoice: "AI व्हॉइस एजंट्स",
-    contactServiceWhatsApp: "WhatsApp ऑटोमेशन",
-    contactServiceWebsite: "वेबसाइट विकास",
-    contactServiceSoftware: "कस्टम सॉफ्टवेअर आणि व्यावसायिक उपाय",
-    contactServiceOther: "इतर / निश्चित नाही",
-    contactRequirements: "प्रकल्पाच्या गरजा",
-    contactMessagePlaceholder: "तुमच्या व्यवसायातील समस्या आणि अपेक्षा सांगा.",
-    contactPrepareEmail: "चौकशी ईमेल तयार करा",
-    contactEmailNote: "यामुळे तुमच्या ईमेल अॅपमध्ये तयार ईमेल उघडेल. तपासून पाठवा.",
-    contactEnquiryStatus: "",
-    footerTagline: "तुमची प्रगती हेच आमचे ध्येय.",
-    allRightsReserved: "© 2026 Taskfree. सर्व हक्क राखीव."
-  },
+  const words = {
+    languageHeading: [
+      "Select Your Language",
+      "अपनी भाषा चुनें",
+      "तुमची भाषा निवडा"
+    ],
+    languageSelectorTitle: [
+      "Select Your Language",
+      "अपनी भाषा चुनें",
+      "तुमची भाषा निवडा"
+    ],
+    languageDescription: [
+      "Choose your preferred language to continue.",
+      "आगे बढ़ने के लिए अपनी पसंदीदा भाषा चुनें।",
+      "पुढे जाण्यासाठी तुमची पसंतीची भाषा निवडा."
+    ],
+    languageSelectorDescription: [
+      "Choose your preferred language to continue.",
+      "आगे बढ़ने के लिए अपनी पसंदीदा भाषा चुनें।",
+      "पुढे जाण्यासाठी तुमची पसंतीची भाषा निवडा."
+    ],
 
-  hi: {
-    languageHeading: "अपनी भाषा चुनें",
-    languageDescription: "आगे बढ़ने के लिए अपनी पसंदीदा भाषा चुनें।",
-    selectLanguage: "🌐 भाषा चुनें",
-    navHome: "होम",
-    navAbout: "हमारे बारे में",
-    navServices: "सेवाएँ",
-    navFounder: "संस्थापक",
-    navContact: "संपर्क",
-    navAboutShort: "हमारे बारे में",
-    navFounderShort: "संस्थापक",
-    navContactShort: "संपर्क",
-    toggleNavigation: "नेविगेशन खोलें या बंद करें",
-    exploreServices: "सेवाएँ देखें",
-    discussProject: "अपने प्रोजेक्ट पर चर्चा करें",
-    meetFounder: "संस्थापक से मिलें",
-    getInTouch: "संपर्क करें",
-    contactHeroLabel: "Taskfree से संपर्क करें",
-    contactHeroFirst: "आइए, मिलकर",
-    contactHeroSecond: "बनाएँ।",
-    contactHeroDescription: "क्या आपके व्यवसाय में कोई समस्या है या ऑटोमेशन का विचार है? हमें अपने प्रोजेक्ट के बारे में बताएँ।",
-    contactGetInTouch: "संपर्क करें",
-    contactBusinessEnquiries: "व्यावसायिक पूछताछ",
-    contactBusinessDescription: "सेवाओं, प्रोजेक्ट और व्यावसायिक अवसरों के लिए हमारी टीम से संपर्क करें।",
-    contactBusinessEmail: "व्यावसायिक ईमेल",
-    contactLocation: "स्थान",
-    contactAddress: "नाशिक, महाराष्ट्र, भारत",
-    contactPhilosophy: "हमारा सिद्धांत",
-    contactPhilosophyDescription: "हम हर चीज़ को ऑटोमेट नहीं करते। हम केवल ज़रूरी चीज़ों को ऑटोमेट करते हैं।",
-    contactProjectEnquiry: "प्रोजेक्ट पूछताछ",
-    contactTellUs: "अपने व्यवसाय के बारे में बताएँ",
-    contactFullName: "पूरा नाम",
-    contactNamePlaceholder: "अपना नाम लिखें",
-    contactBusinessName: "व्यवसाय का नाम",
-    contactBusinessPlaceholder: "अपने व्यवसाय का नाम लिखें",
-    contactEmail: "व्यावसायिक ईमेल",
-    contactEmailPlaceholder: "अपना ईमेल लिखें",
-    contactServiceRequired: "आवश्यक सेवा",
-    contactSelectService: "सेवा चुनें",
-    contactServiceBusiness: "व्यवसाय प्रक्रिया ऑटोमेशन",
-    contactServiceAI: "AI ऑटोमेशन",
-    contactServiceAgents: "AI एजेंट",
-    contactServiceChatbots: "AI चैटबॉट",
-    contactServiceVoice: "AI वॉइस एजेंट",
-    contactServiceWhatsApp: "WhatsApp ऑटोमेशन",
-    contactServiceWebsite: "वेबसाइट विकास",
-    contactServiceSoftware: "कस्टम सॉफ्टवेयर और व्यावसायिक समाधान",
-    contactServiceOther: "अन्य / निश्चित नहीं",
-    contactRequirements: "प्रोजेक्ट की आवश्यकताएँ",
-    contactMessagePlaceholder: "अपने व्यवसाय की समस्या और लक्ष्य बताएँ।",
-    contactPrepareEmail: "पूछताछ ईमेल तैयार करें",
-    contactEmailNote: "इससे आपका ईमेल ऐप तैयार संदेश के साथ खुलेगा। जाँचकर भेजें।",
-    contactEnquiryStatus: "",
-    footerTagline: "आपकी प्रगति ही हमारा उद्देश्य है।",
-    allRightsReserved: "© 2026 Taskfree. सर्वाधिकार सुरक्षित।"
-  },
+    toggleNavigation: [
+      "Toggle navigation",
+      "नेविगेशन खोलें या बंद करें",
+      "नेव्हिगेशन उघडा किंवा बंद करा"
+    ],
+    openNavigation: [
+      "Open navigation",
+      "नेविगेशन खोलें",
+      "नेव्हिगेशन उघडा"
+    ],
+    selectLanguage: [
+      "🌐 Select Language",
+      "🌐 भाषा चुनें",
+      "🌐 भाषा निवडा"
+    ],
 
-  ja: {
-    languageHeading: "言語を選択",
-    languageDescription: "続行するには、お好みの言語を選択してください。",
-    selectLanguage: "🌐 言語を選択",
-    navHome: "ホーム",
-    navAbout: "会社概要",
-    navServices: "サービス",
-    navFounder: "創業者",
-    navContact: "お問い合わせ",
-    navAboutShort: "会社概要",
-    navFounderShort: "創業者",
-    navContactShort: "お問い合わせ",
-    toggleNavigation: "ナビゲーションを切り替える",
-    exploreServices: "サービスを見る",
-    discussProject: "プロジェクトについて相談",
-    meetFounder: "創業者について",
-    getInTouch: "お問い合わせ",
-    contactHeroLabel: "Taskfreeへのお問い合わせ",
-    contactHeroFirst: "一緒に",
-    contactHeroSecond: "作りましょう。",
-    contactHeroDescription: "ビジネスの課題や自動化のアイデアがありますか？プロジェクトについてお聞かせください。",
-    contactGetInTouch: "お問い合わせ",
-    contactBusinessEnquiries: "ビジネスに関するお問い合わせ",
-    contactBusinessDescription: "サービスやプロジェクトについては、チームまでお問い合わせください。",
-    contactBusinessEmail: "ビジネスメール",
-    contactLocation: "所在地",
-    contactAddress: "インド、マハラシュトラ州ナシク",
-    contactPhilosophy: "私たちの理念",
-    contactPhilosophyDescription: "すべてを自動化するのではなく、本当に重要なことを自動化します。",
-    contactProjectEnquiry: "プロジェクトのお問い合わせ",
-    contactTellUs: "ビジネスについて教えてください",
-    contactFullName: "氏名",
-    contactNamePlaceholder: "名前を入力してください",
-    contactBusinessName: "会社名",
-    contactBusinessPlaceholder: "会社名を入力してください",
-    contactEmail: "ビジネスメール",
-    contactEmailPlaceholder: "メールアドレスを入力してください",
-    contactServiceRequired: "ご希望のサービス",
-    contactSelectService: "サービスを選択",
-    contactServiceBusiness: "業務プロセス自動化",
-    contactServiceAI: "AI自動化",
-    contactServiceAgents: "AIエージェント",
-    contactServiceChatbots: "AIチャットボット",
-    contactServiceVoice: "AI音声エージェント",
-    contactServiceWhatsApp: "WhatsApp自動化",
-    contactServiceWebsite: "ウェブサイト開発",
-    contactServiceSoftware: "カスタムソフトウェアとビジネスソリューション",
-    contactServiceOther: "その他 / 未定",
-    contactRequirements: "プロジェクトの要件",
-    contactMessagePlaceholder: "ビジネスの課題と目標を説明してください。",
-    contactPrepareEmail: "問い合わせメールを作成",
-    contactEmailNote: "メールアプリが開きます。内容を確認して送信してください。",
-    contactEnquiryStatus: "",
-    footerTagline: "お客様の成長が私たちの目的です。",
-    allRightsReserved: "© 2026 Taskfree. All rights reserved."
-  },
+    navHome: ["Home", "होम", "मुख्यपृष्ठ"],
+    navAbout: ["About Us", "हमारे बारे में", "आमच्याबद्दल"],
+    navAboutShort: ["About", "परिचय", "परिचय"],
+    navServices: ["Services", "सेवाएँ", "सेवा"],
+    navFounder: ["Founder & CEO", "संस्थापक और CEO", "संस्थापक आणि CEO"],
+    navFounderShort: ["Founder", "संस्थापक", "संस्थापक"],
+    navContact: ["Contact Us", "संपर्क करें", "संपर्क साधा"],
+    navContactShort: ["Contact", "संपर्क", "संपर्क"],
 
-  ur: {
-    languageHeading: "اپنی زبان منتخب کریں",
-    languageDescription: "آگے بڑھنے کے لیے اپنی پسندیدہ زبان منتخب کریں۔",
-    selectLanguage: "🌐 زبان منتخب کریں",
-    navHome: "ہوم",
-    navAbout: "ہمارے بارے میں",
-    navServices: "خدمات",
-    navFounder: "بانی",
-    navContact: "رابطہ",
-    navAboutShort: "ہمارے بارے میں",
-    navFounderShort: "بانی",
-    navContactShort: "رابطہ",
-    toggleNavigation: "نیویگیشن کھولیں یا بند کریں",
-    exploreServices: "خدمات دیکھیں",
-    discussProject: "اپنے منصوبے پر بات کریں",
-    meetFounder: "بانی سے ملیں",
-    getInTouch: "رابطہ کریں",
-    contactHeroLabel: "Taskfree سے رابطہ کریں",
-    contactHeroFirst: "آئیے مل کر",
-    contactHeroSecond: "بنائیں۔",
-    contactHeroDescription: "کیا آپ کے کاروبار میں کوئی مسئلہ ہے یا آٹومیشن کا خیال ہے؟ ہمیں اپنے منصوبے کے بارے میں بتائیں۔",
-    contactGetInTouch: "رابطہ کریں",
-    contactBusinessEnquiries: "کاروباری پوچھ گچھ",
-    contactBusinessDescription: "خدمات اور منصوبوں کے بارے میں ہماری ٹیم سے رابطہ کریں۔",
-    contactBusinessEmail: "کاروباری ای میل",
-    contactLocation: "مقام",
-    contactAddress: "ناسک، مہاراشٹر، بھارت",
-    contactPhilosophy: "ہمارا فلسفہ",
-    contactPhilosophyDescription: "ہم ہر چیز کو خودکار نہیں بناتے۔ ہم صرف اہم کاموں کو خودکار بناتے ہیں۔",
-    contactProjectEnquiry: "منصوبے کے بارے میں پوچھ گچھ",
-    contactTellUs: "اپنے کاروبار کے بارے میں بتائیں",
-    contactFullName: "پورا نام",
-    contactNamePlaceholder: "اپنا نام درج کریں",
-    contactBusinessName: "کاروبار کا نام",
-    contactBusinessPlaceholder: "کاروبار کا نام درج کریں",
-    contactEmail: "کاروباری ای میل",
-    contactEmailPlaceholder: "اپنی ای میل درج کریں",
-    contactServiceRequired: "درکار خدمت",
-    contactSelectService: "خدمت منتخب کریں",
-    contactServiceBusiness: "کاروباری عمل کی آٹومیشن",
-    contactServiceAI: "AI آٹومیشن",
-    contactServiceAgents: "AI ایجنٹس",
-    contactServiceChatbots: "AI چیٹ بوٹس",
-    contactServiceVoice: "AI وائس ایجنٹس",
-    contactServiceWhatsApp: "WhatsApp آٹومیشن",
-    contactServiceWebsite: "ویب سائٹ کی تیاری",
-    contactServiceSoftware: "کسٹم سافٹ ویئر اور کاروباری حل",
-    contactServiceOther: "دیگر / یقین نہیں",
-    contactRequirements: "منصوبے کی ضروریات",
-    contactMessagePlaceholder: "اپنے کاروبار کے مسئلے اور مقصد کی وضاحت کریں۔",
-    contactPrepareEmail: "پوچھ گچھ کی ای میل تیار کریں",
-    contactEmailNote: "آپ کی ای میل ایپ تیار پیغام کے ساتھ کھلے گی۔ جائزہ لے کر بھیجیں۔",
-    contactEnquiryStatus: "",
-    footerTagline: "آپ کی ترقی ہمارا مقصد ہے۔",
-    allRightsReserved: "© 2026 Taskfree. جملہ حقوق محفوظ ہیں۔"
-  },
+    exploreServices: [
+      "Explore Services",
+      "सेवाएँ देखें",
+      "सेवा पहा"
+    ],
+    discussProject: [
+      "Discuss Your Project",
+      "अपने प्रोजेक्ट पर चर्चा करें",
+      "तुमच्या प्रोजेक्टबद्दल चर्चा करा"
+    ],
+    meetFounder: [
+      "Meet the Founder",
+      "संस्थापक से मिलें",
+      "संस्थापकांना भेटा"
+    ],
+    aboutTaskfree: [
+      "About Taskfree",
+      "Taskfree के बारे में",
+      "Taskfree बद्दल"
+    ],
+    readJourney: [
+      "Read the Journey",
+      "सफ़र के बारे में पढ़ें",
+      "प्रवासाबद्दल वाचा"
+    ],
+    getInTouch: [
+      "Get in Touch",
+      "संपर्क करें",
+      "संपर्क साधा"
+    ],
+    allRightsReserved: [
+      "All rights reserved.",
+      "सर्वाधिकार सुरक्षित।",
+      "सर्व हक्क राखीव."
+    ],
 
-  fr: {
-    languageHeading: "Choisissez votre langue",
-    languageDescription: "Choisissez votre langue préférée pour continuer.",
-    selectLanguage: "🌐 Choisir la langue",
-    navHome: "Accueil",
-    navAbout: "À propos",
-    navServices: "Services",
-    navFounder: "Fondateur",
-    navContact: "Contact",
-    navAboutShort: "À propos",
-    navFounderShort: "Fondateur",
-    navContactShort: "Contact",
-    toggleNavigation: "Afficher ou masquer la navigation",
-    exploreServices: "Découvrir les services",
-    discussProject: "Parler de votre projet",
-    meetFounder: "Rencontrer le fondateur",
-    getInTouch: "Nous contacter",
-    contactHeroLabel: "Contacter Taskfree",
-    contactHeroFirst: "Construisons",
-    contactHeroSecond: "ensemble.",
-    contactHeroDescription: "Vous avez un défi commercial ou une idée d'automatisation ? Parlez-nous de votre projet.",
-    contactGetInTouch: "Nous contacter",
-    contactBusinessEnquiries: "Demandes professionnelles",
-    contactBusinessDescription: "Contactez notre équipe pour vos demandes de services et vos projets.",
-    contactBusinessEmail: "E-mail professionnel",
-    contactLocation: "Emplacement",
-    contactAddress: "Nashik, Maharashtra, Inde",
-    contactPhilosophy: "Notre philosophie",
-    contactPhilosophyDescription: "Nous n'automatisons pas tout. Nous automatisons ce qui compte vraiment.",
-    contactProjectEnquiry: "Demande de projet",
-    contactTellUs: "Parlez-nous de votre entreprise",
-    contactFullName: "Nom complet",
-    contactNamePlaceholder: "Saisissez votre nom",
-    contactBusinessName: "Nom de l'entreprise",
-    contactBusinessPlaceholder: "Saisissez le nom de votre entreprise",
-    contactEmail: "E-mail professionnel",
-    contactEmailPlaceholder: "Saisissez votre e-mail",
-    contactServiceRequired: "Service souhaité",
-    contactSelectService: "Choisir un service",
-    contactServiceBusiness: "Automatisation des processus métier",
-    contactServiceAI: "Automatisation IA",
-    contactServiceAgents: "Agents IA",
-    contactServiceChatbots: "Chatbots IA",
-    contactServiceVoice: "Agents vocaux IA",
-    contactServiceWhatsApp: "Automatisation WhatsApp",
-    contactServiceWebsite: "Développement de sites web",
-    contactServiceSoftware: "Logiciels personnalisés et solutions métier",
-    contactServiceOther: "Autre / Je ne sais pas",
-    contactRequirements: "Besoins du projet",
-    contactMessagePlaceholder: "Décrivez votre problème commercial et vos objectifs.",
-    contactPrepareEmail: "Préparer l'e-mail de demande",
-    contactEmailNote: "Votre application de messagerie s'ouvrira avec le message préparé.",
-    contactEnquiryStatus: "",
-    footerTagline: "Votre croissance est notre objectif.",
-    allRightsReserved: "© 2026 Taskfree. Tous droits réservés."
-  },
+    /* HOME PAGE */
 
-  es: {
-    languageHeading: "Selecciona tu idioma",
-    languageDescription: "Elige tu idioma preferido para continuar.",
-    selectLanguage: "🌐 Seleccionar idioma",
-    navHome: "Inicio",
-    navAbout: "Acerca de",
-    navServices: "Servicios",
-    navFounder: "Fundador",
-    navContact: "Contacto",
-    navAboutShort: "Acerca de",
-    navFounderShort: "Fundador",
-    navContactShort: "Contacto",
-    toggleNavigation: "Mostrar u ocultar navegación",
-    exploreServices: "Explorar servicios",
-    discussProject: "Hablar sobre tu proyecto",
-    meetFounder: "Conocer al fundador",
-    getInTouch: "Contáctanos",
-    contactHeroLabel: "Contacta con Taskfree",
-    contactHeroFirst: "Construyamos",
-    contactHeroSecond: "juntos.",
-    contactHeroDescription: "¿Tienes un desafío empresarial o una idea de automatización? Cuéntanos tu proyecto.",
-    contactGetInTouch: "Contáctanos",
-    contactBusinessEnquiries: "Consultas empresariales",
-    contactBusinessDescription: "Contacta con nuestro equipo para consultas sobre servicios y proyectos.",
-    contactBusinessEmail: "Correo empresarial",
-    contactLocation: "Ubicación",
-    contactAddress: "Nashik, Maharashtra, India",
-    contactPhilosophy: "Nuestra filosofía",
-    contactPhilosophyDescription: "No automatizamos todo. Automatizamos lo que realmente importa.",
-    contactProjectEnquiry: "Consulta sobre proyectos",
-    contactTellUs: "Cuéntanos sobre tu negocio",
-    contactFullName: "Nombre completo",
-    contactNamePlaceholder: "Introduce tu nombre",
-    contactBusinessName: "Nombre del negocio",
-    contactBusinessPlaceholder: "Introduce el nombre de tu negocio",
-    contactEmail: "Correo empresarial",
-    contactEmailPlaceholder: "Introduce tu correo",
-    contactServiceRequired: "Servicio requerido",
-    contactSelectService: "Selecciona un servicio",
-    contactServiceBusiness: "Automatización de procesos empresariales",
-    contactServiceAI: "Automatización de IA",
-    contactServiceAgents: "Agentes de IA",
-    contactServiceChatbots: "Chatbots de IA",
-    contactServiceVoice: "Agentes de voz de IA",
-    contactServiceWhatsApp: "Automatización de WhatsApp",
-    contactServiceWebsite: "Desarrollo web",
-    contactServiceSoftware: "Software personalizado y soluciones empresariales",
-    contactServiceOther: "Otro / No estoy seguro",
-    contactRequirements: "Requisitos del proyecto",
-    contactMessagePlaceholder: "Describe el problema de tu negocio y tus objetivos.",
-    contactPrepareEmail: "Preparar correo de consulta",
-    contactEmailNote: "Tu aplicación de correo se abrirá con el mensaje preparado.",
-    contactEnquiryStatus: "",
-    footerTagline: "Tu crecimiento es nuestro propósito.",
-    allRightsReserved: "© 2026 Taskfree. Todos los derechos reservados."
-  },
+    pageTitle: [
+      "Taskfree | Automations & AI Studio",
+      "Taskfree | ऑटोमेशन और AI स्टूडियो",
+      "Taskfree | ऑटोमेशन आणि AI स्टुडिओ"
+    ],
+    pageDescription: [
+      "Taskfree Automations & AI Studio builds practical automation, AI and technology solutions for businesses.",
+      "Taskfree Automations & AI Studio व्यवसायों के लिए उपयोगी ऑटोमेशन, AI और टेक्नोलॉजी समाधान बनाता है।",
+      "Taskfree Automations & AI Studio व्यवसायांसाठी उपयुक्त ऑटोमेशन, AI आणि तंत्रज्ञान उपाय तयार करते."
+    ],
+    heroEyebrow: [
+      "AUTOMATION • AI • TECHNOLOGY",
+      "ऑटोमेशन • AI • तकनीक",
+      "ऑटोमेशन • AI • तंत्रज्ञान"
+    ],
+    heroTitleFirst: [
+      "Your Growth",
+      "आपकी प्रगति",
+      "तुमची प्रगती"
+    ],
+    heroTitleSecond: [
+      "Is Our Purpose.",
+      "हमारा उद्देश्य है।",
+      "हेच आमचे ध्येय आहे."
+    ],
+    heroDescription: [
+      "Taskfree develops practical automation, AI and digital solutions designed to simplify business operations and support sustainable growth.",
+      "Taskfree ऐसे उपयोगी ऑटोमेशन, AI और डिजिटल समाधान बनाता है जो व्यावसायिक काम को आसान बनाते हैं और विकास में मदद करते हैं।",
+      "Taskfree व्यवसायाचे काम सोपे करण्यासाठी आणि सातत्यपूर्ण प्रगतीसाठी उपयुक्त ऑटोमेशन, AI आणि डिजिटल उपाय तयार करते."
+    ],
+    whatWeDo: [
+      "WHAT WE DO",
+      "हम क्या करते हैं",
+      "आम्ही काय करतो"
+    ],
+    servicesHeading: [
+      "Solutions That Move Your Business Forward",
+      "आपके व्यवसाय को आगे बढ़ाने वाले समाधान",
+      "तुमच्या व्यवसायाला पुढे नेणारे उपाय"
+    ],
+    servicesDescription: [
+      "We combine technology and practical thinking to create solutions that help businesses work smarter.",
+      "हम तकनीक और व्यावहारिक सोच को मिलाकर ऐसे समाधान बनाते हैं जो व्यवसायों को बेहतर तरीके से काम करने में मदद करते हैं।",
+      "तंत्रज्ञान आणि व्यावहारिक विचार एकत्र करून आम्ही व्यवसायांना अधिक चांगल्या पद्धतीने काम करण्यास मदत करणारे उपाय तयार करतो."
+    ],
 
-  de: {
-    languageHeading: "Sprache auswählen",
-    languageDescription: "Wählen Sie Ihre bevorzugte Sprache, um fortzufahren.",
-    selectLanguage: "🌐 Sprache auswählen",
-    navHome: "Startseite",
-    navAbout: "Über uns",
-    navServices: "Dienstleistungen",
-    navFounder: "Gründer",
-    navContact: "Kontakt",
-    navAboutShort: "Über uns",
-    navFounderShort: "Gründer",
-    navContactShort: "Kontakt",
-    toggleNavigation: "Navigation öffnen oder schließen",
-    exploreServices: "Dienstleistungen entdecken",
-    discussProject: "Projekt besprechen",
-    meetFounder: "Gründer kennenlernen",
-    getInTouch: "Kontakt aufnehmen",
-    contactHeroLabel: "Taskfree kontaktieren",
-    contactHeroFirst: "Lassen Sie uns",
-    contactHeroSecond: "gemeinsam bauen.",
-    contactHeroDescription: "Haben Sie eine geschäftliche Herausforderung oder eine Automatisierungsidee? Erzählen Sie uns von Ihrem Projekt.",
-    contactGetInTouch: "Kontakt aufnehmen",
-    contactBusinessEnquiries: "Geschäftliche Anfragen",
-    contactBusinessDescription: "Kontaktieren Sie unser Team für Serviceanfragen und Projektgespräche.",
-    contactBusinessEmail: "Geschäftliche E-Mail",
-    contactLocation: "Standort",
-    contactAddress: "Nashik, Maharashtra, Indien",
-    contactPhilosophy: "Unsere Philosophie",
-    contactPhilosophyDescription: "Wir automatisieren nicht alles. Wir automatisieren, was wirklich wichtig ist.",
-    contactProjectEnquiry: "Projektanfrage",
-    contactTellUs: "Erzählen Sie uns von Ihrem Unternehmen",
-    contactFullName: "Vollständiger Name",
-    contactNamePlaceholder: "Geben Sie Ihren Namen ein",
-    contactBusinessName: "Unternehmensname",
-    contactBusinessPlaceholder: "Geben Sie Ihren Unternehmensnamen ein",
-    contactEmail: "Geschäftliche E-Mail",
-    contactEmailPlaceholder: "Geben Sie Ihre E-Mail ein",
-    contactServiceRequired: "Gewünschter Service",
-    contactSelectService: "Service auswählen",
-    contactServiceBusiness: "Automatisierung von Geschäftsprozessen",
-    contactServiceAI: "KI-Automatisierung",
-    contactServiceAgents: "KI-Agenten",
-    contactServiceChatbots: "KI-Chatbots",
-    contactServiceVoice: "KI-Sprachagenten",
-    contactServiceWhatsApp: "WhatsApp-Automatisierung",
-    contactServiceWebsite: "Webentwicklung",
-    contactServiceSoftware: "Individuelle Software und Geschäftslösungen",
-    contactServiceOther: "Andere / Noch unsicher",
-    contactRequirements: "Projektanforderungen",
-    contactMessagePlaceholder: "Beschreiben Sie Ihr Geschäftsproblem und Ihre Ziele.",
-    contactPrepareEmail: "Anfrage-E-Mail vorbereiten",
-    contactEmailNote: "Ihre E-Mail-App wird mit der vorbereiteten Nachricht geöffnet.",
-    contactEnquiryStatus: "",
-    footerTagline: "Ihr Wachstum ist unser Ziel.",
-    allRightsReserved: "© 2026 Taskfree. Alle Rechte vorbehalten."
-  },
+    serviceBusinessProcess: [
+      "Business Process Automation",
+      "व्यावसायिक प्रक्रिया ऑटोमेशन",
+      "व्यवसाय प्रक्रिया ऑटोमेशन"
+    ],
+    serviceBusinessProcessDesc: [
+      "Reduce repetitive work and make everyday business processes more efficient.",
+      "बार-बार किए जाने वाले काम कम करें और रोज़मर्रा की व्यावसायिक प्रक्रियाओं को बेहतर बनाएँ।",
+      "वारंवार करावे लागणारे काम कमी करा आणि दैनंदिन व्यावसायिक प्रक्रिया अधिक कार्यक्षम बनवा."
+    ],
+    serviceAIAutomation: [
+      "AI Automation",
+      "AI ऑटोमेशन",
+      "AI ऑटोमेशन"
+    ],
+    serviceAIAutomationDesc: [
+      "Connect intelligent tools with your workflows to simplify complex tasks.",
+      "जटिल काम आसान बनाने के लिए स्मार्ट टूल्स को अपने वर्कफ़्लो से जोड़ें।",
+      "कठीण कामे सोपी करण्यासाठी स्मार्ट टूल्स तुमच्या कामाच्या प्रक्रियेशी जोडा."
+    ],
+    serviceAIAgents: [
+      "AI Agents",
+      "AI एजेंट",
+      "AI एजंट"
+    ],
+    serviceAIAgentsDesc: [
+      "Build smart assistants that can understand tasks and support business operations.",
+      "ऐसे स्मार्ट सहायक बनाएँ जो काम समझकर व्यावसायिक गतिविधियों में मदद कर सकें।",
+      "काम समजून व्यवसायाच्या कामकाजात मदत करणारे स्मार्ट सहाय्यक तयार करा."
+    ],
+    serviceAIChatbots: [
+      "AI Chatbots",
+      "AI चैटबॉट",
+      "AI चॅटबॉट"
+    ],
+    serviceAIChatbotsDesc: [
+      "Help customers get useful answers and information through automated conversations.",
+      "ऑटोमेटेड बातचीत के ज़रिए ग्राहकों को उपयोगी जवाब और जानकारी दें।",
+      "ऑटोमेटेड संभाषणाद्वारे ग्राहकांना उपयुक्त उत्तरे आणि माहिती द्या."
+    ],
+    serviceAIVoiceAgents: [
+      "AI Voice Agents",
+      "AI वॉइस एजेंट",
+      "AI व्हॉइस एजंट"
+    ],
+    serviceAIVoiceAgentsDesc: [
+      "Support customer communication with intelligent voice-based experiences.",
+      "स्मार्ट वॉइस तकनीक से ग्राहकों के साथ बातचीत में मदद करें।",
+      "स्मार्ट व्हॉइस तंत्रज्ञानाद्वारे ग्राहकांशी संवाद साधण्यास मदत करा."
+    ],
+    serviceWhatsApp: [
+      "WhatsApp Automation",
+      "WhatsApp ऑटोमेशन",
+      "WhatsApp ऑटोमेशन"
+    ],
+    serviceWhatsAppDesc: [
+      "Make customer communication, enquiries and updates easier through WhatsApp.",
+      "WhatsApp के ज़रिए ग्राहक संवाद, पूछताछ और अपडेट आसान बनाएँ।",
+      "WhatsApp द्वारे ग्राहकांशी संवाद, चौकशी आणि अपडेट्स सोपे करा."
+    ],
+    serviceWebsite: [
+      "Website Development",
+      "वेबसाइट डेवलपमेंट",
+      "वेबसाइट डेव्हलपमेंट"
+    ],
+    serviceWebsiteDesc: [
+      "Create modern, responsive websites that present your business professionally.",
+      "आधुनिक और सभी डिवाइस पर काम करने वाली वेबसाइट बनाएँ जो आपके व्यवसाय को पेशेवर रूप से दिखाए।",
+      "तुमचा व्यवसाय व्यावसायिक पद्धतीने सादर करणाऱ्या आधुनिक आणि सर्व उपकरणांवर चालणाऱ्या वेबसाइट तयार करा."
+    ],
+    serviceCustomSoftware: [
+      "Custom Software",
+      "कस्टम सॉफ्टवेयर",
+      "कस्टम सॉफ्टवेअर"
+    ],
+    serviceCustomSoftwareDesc: [
+      "Develop digital solutions designed around your business needs.",
+      "आपके व्यवसाय की ज़रूरतों के अनुसार डिजिटल समाधान विकसित करें।",
+      "तुमच्या व्यवसायाच्या गरजांनुसार डिजिटल उपाय विकसित करा."
+    ],
 
-  zh: {
-    languageHeading: "选择您的语言",
-    languageDescription: "请选择您喜欢的语言以继续。",
-    selectLanguage: "🌐 选择语言",
-    navHome: "首页",
-    navAbout: "关于我们",
-    navServices: "服务",
-    navFounder: "创始人",
-    navContact: "联系我们",
-    navAboutShort: "关于我们",
-    navFounderShort: "创始人",
-    navContactShort: "联系",
-    toggleNavigation: "切换导航",
-    exploreServices: "探索服务",
-    discussProject: "讨论您的项目",
-    meetFounder: "认识创始人",
-    getInTouch: "联系我们",
-    contactHeroLabel: "联系 Taskfree",
-    contactHeroFirst: "让我们一起",
-    contactHeroSecond: "创造。",
-    contactHeroDescription: "您有业务挑战或自动化想法吗？请告诉我们您的项目。",
-    contactGetInTouch: "联系我们",
-    contactBusinessEnquiries: "商务咨询",
-    contactBusinessDescription: "如需服务咨询和项目讨论，请联系我们的团队。",
-    contactBusinessEmail: "商务邮箱",
-    contactLocation: "地点",
-    contactAddress: "印度马哈拉施特拉邦纳西克",
-    contactPhilosophy: "我们的理念",
-    contactPhilosophyDescription: "我们不会自动化所有事情，只自动化真正重要的事情。",
-    contactProjectEnquiry: "项目咨询",
-    contactTellUs: "告诉我们您的业务",
-    contactFullName: "姓名",
-    contactNamePlaceholder: "请输入您的姓名",
-    contactBusinessName: "企业名称",
-    contactBusinessPlaceholder: "请输入企业名称",
-    contactEmail: "商务邮箱",
-    contactEmailPlaceholder: "请输入您的邮箱",
-    contactServiceRequired: "所需服务",
-    contactSelectService: "选择服务",
-    contactServiceBusiness: "业务流程自动化",
-    contactServiceAI: "AI 自动化",
-    contactServiceAgents: "AI 智能代理",
-    contactServiceChatbots: "AI 聊天机器人",
-    contactServiceVoice: "AI 语音代理",
-    contactServiceWhatsApp: "WhatsApp 自动化",
-    contactServiceWebsite: "网站开发",
-    contactServiceSoftware: "定制软件和商业解决方案",
-    contactServiceOther: "其他 / 不确定",
-    contactRequirements: "项目需求",
-    contactMessagePlaceholder: "请描述您的业务问题和目标。",
-    contactPrepareEmail: "准备咨询邮件",
-    contactEmailNote: "您的邮件应用将打开并显示准备好的邮件。",
-    contactEnquiryStatus: "",
-    footerTagline: "您的成长就是我们的目标。",
-    allRightsReserved: "© 2026 Taskfree. 版权所有。"
-  },
+    ourApproach: [
+      "OUR APPROACH",
+      "हमारा तरीका",
+      "आमचा दृष्टिकोन"
+    ],
+    businessFirstHeading: [
+      "Business First. Technology Second.",
+      "पहले व्यवसाय। फिर तकनीक।",
+      "आधी व्यवसाय. नंतर तंत्रज्ञान."
+    ],
+    approachDescription: [
+      "Technology should solve real problems, not create unnecessary complexity.",
+      "तकनीक का काम असली समस्याएँ हल करना है, अनावश्यक जटिलता बढ़ाना नहीं।",
+      "तंत्रज्ञानाने खऱ्या समस्या सोडवल्या पाहिजेत; अनावश्यक गुंतागुंत निर्माण करू नये."
+    ],
+    approachQuote: [
+      "We don't automate everything. We automate what actually matters.",
+      "हम हर चीज़ को ऑटोमेट नहीं करते। हम उसी काम को ऑटोमेट करते हैं जो वास्तव में ज़रूरी है।",
+      "आम्ही प्रत्येक गोष्ट ऑटोमेट करत नाही. जे खरोखर महत्त्वाचे आहे तेच ऑटोमेट करतो."
+    ],
+    approachUnderstand: ["Understand", "समझें", "समजून घ्या"],
+    approachUnderstandDesc: [
+      "We first understand your business, challenges and the work that needs improvement.",
+      "हम पहले आपके व्यवसाय, चुनौतियों और सुधार की ज़रूरत वाले काम को समझते हैं।",
+      "आम्ही सर्वप्रथम तुमचा व्यवसाय, अडचणी आणि सुधारणा आवश्यक असलेली कामे समजून घेतो."
+    ],
+    approachDesign: ["Design", "योजना बनाएँ", "रचना करा"],
+    approachDesignDesc: [
+      "We plan a practical solution that fits your workflow and business requirements.",
+      "हम आपकी कार्यप्रणाली और व्यावसायिक ज़रूरतों के अनुसार उपयोगी समाधान की योजना बनाते हैं।",
+      "तुमच्या कामाच्या पद्धती आणि व्यावसायिक गरजांनुसार आम्ही उपयुक्त उपायाची योजना तयार करतो."
+    ],
+    approachBuild: ["Build", "बनाएँ", "तयार करा"],
+    approachBuildDesc: [
+      "We develop and improve the solution with a focus on usefulness and reliability.",
+      "हम उपयोगिता और भरोसे को ध्यान में रखकर समाधान बनाते और बेहतर करते हैं।",
+      "उपयुक्तता आणि विश्वासार्हता लक्षात घेऊन आम्ही उपाय तयार करतो आणि सुधारतो."
+    ],
+    readyToGrow: [
+      "READY TO GROW?",
+      "क्या आप आगे बढ़ने के लिए तैयार हैं?",
+      "प्रगतीसाठी तयार आहात?"
+    ],
+    ctaHeading: [
+      "Let's Build Your Next Solution.",
+      "आइए, आपका अगला समाधान बनाएँ।",
+      "चला, तुमचा पुढचा उपाय तयार करूया."
+    ],
+    ctaDescription: [
+      "Have a business challenge? Let's discuss how the right technology can help.",
+      "क्या आपके व्यवसाय में कोई चुनौती है? आइए चर्चा करें कि सही तकनीक कैसे मदद कर सकती है।",
+      "व्यवसायात काही अडचण आहे का? योग्य तंत्रज्ञान कशी मदत करू शकते याबद्दल चर्चा करूया."
+    ],
 
-  bn: {
-    languageHeading: "আপনার ভাষা নির্বাচন করুন",
-    languageDescription: "চালিয়ে যেতে আপনার পছন্দের ভাষা নির্বাচন করুন।",
-    selectLanguage: "🌐 ভাষা নির্বাচন করুন",
-    navHome: "হোম",
-    navAbout: "আমাদের সম্পর্কে",
-    navServices: "পরিষেবা",
-    navFounder: "প্রতিষ্ঠাতা",
-    navContact: "যোগাযোগ",
-    navAboutShort: "আমাদের সম্পর্কে",
-    navFounderShort: "প্রতিষ্ঠাতা",
-    navContactShort: "যোগাযোগ",
-    toggleNavigation: "নেভিগেশন চালু বা বন্ধ করুন",
-    exploreServices: "পরিষেবাগুলি দেখুন",
-    discussProject: "আপনার প্রকল্প নিয়ে আলোচনা করুন",
-    meetFounder: "প্রতিষ্ঠাতার সঙ্গে পরিচিত হন",
-    getInTouch: "যোগাযোগ করুন",
-    contactHeroLabel: "Taskfree-এর সঙ্গে যোগাযোগ করুন",
-    contactHeroFirst: "আসুন একসঙ্গে",
-    contactHeroSecond: "তৈরি করি।",
-    contactHeroDescription: "আপনার ব্যবসায় কোনো সমস্যা বা অটোমেশনের ধারণা আছে? আপনার প্রকল্প সম্পর্কে আমাদের জানান।",
-    contactGetInTouch: "যোগাযোগ করুন",
-    contactBusinessEnquiries: "ব্যবসায়িক অনুসন্ধান",
-    contactBusinessDescription: "পরিষেবা ও প্রকল্প সম্পর্কে আমাদের দলের সঙ্গে যোগাযোগ করুন।",
-    contactBusinessEmail: "ব্যবসায়িক ইমেল",
-    contactLocation: "অবস্থান",
-    contactAddress: "নাসিক, মহারাষ্ট্র, ভারত",
-    contactPhilosophy: "আমাদের দর্শন",
-    contactPhilosophyDescription: "আমরা সবকিছু অটোমেট করি না। আমরা কেবল গুরুত্বপূর্ণ কাজগুলো অটোমেট করি।",
-    contactProjectEnquiry: "প্রকল্পের অনুসন্ধান",
-    contactTellUs: "আপনার ব্যবসা সম্পর্কে জানান",
-    contactFullName: "পুরো নাম",
-    contactNamePlaceholder: "আপনার নাম লিখুন",
-    contactBusinessName: "ব্যবসার নাম",
-    contactBusinessPlaceholder: "আপনার ব্যবসার নাম লিখুন",
-    contactEmail: "ব্যবসায়িক ইমেল",
-    contactEmailPlaceholder: "আপনার ইমেল লিখুন",
-    contactServiceRequired: "প্রয়োজনীয় পরিষেবা",
-    contactSelectService: "একটি পরিষেবা নির্বাচন করুন",
-    contactServiceBusiness: "ব্যবসায়িক প্রক্রিয়া অটোমেশন",
-    contactServiceAI: "AI অটোমেশন",
-    contactServiceAgents: "AI এজেন্ট",
-    contactServiceChatbots: "AI চ্যাটবট",
-    contactServiceVoice: "AI ভয়েস এজেন্ট",
-    contactServiceWhatsApp: "WhatsApp অটোমেশন",
-    contactServiceWebsite: "ওয়েবসাইট তৈরি",
-    contactServiceSoftware: "কাস্টম সফটওয়্যার ও ব্যবসায়িক সমাধান",
-    contactServiceOther: "অন্যান্য / নিশ্চিত নই",
-    contactRequirements: "প্রকল্পের প্রয়োজনীয়তা",
-    contactMessagePlaceholder: "আপনার ব্যবসার সমস্যা এবং লক্ষ্য বর্ণনা করুন।",
-    contactPrepareEmail: "অনুসন্ধানের ইমেল তৈরি করুন",
-    contactEmailNote: "আপনার ইমেল অ্যাপ প্রস্তুত বার্তাসহ খুলবে।",
-    contactEnquiryStatus: "",
-    footerTagline: "আপনার উন্নতিই আমাদের লক্ষ্য।",
-    allRightsReserved: "© 2026 Taskfree. সর্বস্বত্ব সংরক্ষিত।"
-  },
+    footerDescription: [
+      "Your Growth Is Our Purpose. Practical automation, AI and technology solutions for businesses.",
+      "आपकी प्रगति हमारा उद्देश्य है। व्यवसायों के लिए उपयोगी ऑटोमेशन, AI और तकनीकी समाधान।",
+      "तुमची प्रगती हेच आमचे ध्येय आहे. व्यवसायांसाठी उपयुक्त ऑटोमेशन, AI आणि तंत्रज्ञान उपाय."
+    ],
+    footerLocation: [
+      "Nashik, Maharashtra, India",
+      "नाशिक, महाराष्ट्र, भारत",
+      "नाशिक, महाराष्ट्र, भारत"
+    ],
+    footerCompany: ["Company", "कंपनी", "कंपनी"],
+    footerQuickLinks: ["Quick Links", "त्वरित लिंक", "महत्त्वाच्या लिंक"],
+    footerTagline: [
+      "Your Growth Is Our Purpose.",
+      "आपकी प्रगति हमारा उद्देश्य है।",
+      "तुमची प्रगती हेच आमचे ध्येय आहे."
+    ],
 
-  ta: {
-    languageHeading: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
-    languageDescription: "தொடர உங்கள் விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்.",
-    selectLanguage: "🌐 மொழியைத் தேர்ந்தெடுக்கவும்",
-    navHome: "முகப்பு",
-    navAbout: "எங்களைப் பற்றி",
-    navServices: "சேவைகள்",
-    navFounder: "நிறுவனர்",
-    navContact: "தொடர்பு",
-    navAboutShort: "எங்களைப் பற்றி",
-    navFounderShort: "நிறுவனர்",
-    navContactShort: "தொடர்பு",
-    toggleNavigation: "வழிசெலுத்தலை மாற்றவும்",
-    exploreServices: "சேவைகளைப் பார்க்கவும்",
-    discussProject: "உங்கள் திட்டத்தைப் பற்றி பேசுங்கள்",
-    meetFounder: "நிறுவனரைச் சந்திக்கவும்",
-    getInTouch: "தொடர்பு கொள்ளவும்",
-    contactHeroLabel: "Taskfree-ஐ தொடர்பு கொள்ளவும்",
-    contactHeroFirst: "ஒன்றாக",
-    contactHeroSecond: "உருவாக்குவோம்.",
-    contactHeroDescription: "உங்கள் வணிகத்தில் சவால் அல்லது தானியக்க யோசனை உள்ளதா? உங்கள் திட்டத்தைப் பற்றி எங்களிடம் கூறுங்கள்.",
-    contactGetInTouch: "தொடர்பு கொள்ளவும்",
-    contactBusinessEnquiries: "வணிக விசாரணைகள்",
-    contactBusinessDescription: "சேவைகள் மற்றும் திட்டங்கள் குறித்து எங்கள் குழுவைத் தொடர்பு கொள்ளுங்கள்.",
-    contactBusinessEmail: "வணிக மின்னஞ்சல்",
-    contactLocation: "இடம்",
-    contactAddress: "நாசிக், மகாராஷ்டிரா, இந்தியா",
-    contactPhilosophy: "எங்கள் கொள்கை",
-    contactPhilosophyDescription: "எல்லாவற்றையும் தானியக்கமாக்குவதில்லை. உண்மையில் முக்கியமானவற்றை மட்டுமே தானியக்கமாக்குகிறோம்.",
-    contactProjectEnquiry: "திட்ட விசாரணை",
-    contactTellUs: "உங்கள் வணிகத்தைப் பற்றி கூறுங்கள்",
-    contactFullName: "முழுப் பெயர்",
-    contactNamePlaceholder: "உங்கள் பெயரை உள்ளிடவும்",
-    contactBusinessName: "வணிகப் பெயர்",
-    contactBusinessPlaceholder: "உங்கள் வணிகப் பெயரை உள்ளிடவும்",
-    contactEmail: "வணிக மின்னஞ்சல்",
-    contactEmailPlaceholder: "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
-    contactServiceRequired: "தேவையான சேவை",
-    contactSelectService: "சேவையைத் தேர்ந்தெடுக்கவும்",
-    contactServiceBusiness: "வணிக செயல்முறை தானியக்கம்",
-    contactServiceAI: "AI தானியக்கம்",
-    contactServiceAgents: "AI முகவர்கள்",
-    contactServiceChatbots: "AI உரையாடல் கருவிகள்",
-    contactServiceVoice: "AI குரல் முகவர்கள்",
-    contactServiceWhatsApp: "WhatsApp தானியக்கம்",
-    contactServiceWebsite: "இணையதள உருவாக்கம்",
-    contactServiceSoftware: "தனிப்பயன் மென்பொருள் மற்றும் வணிகத் தீர்வுகள்",
-    contactServiceOther: "மற்றவை / உறுதியாகத் தெரியவில்லை",
-    contactRequirements: "திட்டத் தேவைகள்",
-    contactMessagePlaceholder: "உங்கள் வணிகச் சிக்கல் மற்றும் இலக்குகளை விவரிக்கவும்.",
-    contactPrepareEmail: "விசாரணை மின்னஞ்சலைத் தயாரிக்கவும்",
-    contactEmailNote: "தயாரிக்கப்பட்ட செய்தியுடன் உங்கள் மின்னஞ்சல் செயலி திறக்கும்.",
-    contactEnquiryStatus: "",
-    footerTagline: "உங்கள் வளர்ச்சியே எங்கள் நோக்கம்.",
-    allRightsReserved: "© 2026 Taskfree. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
-  },
+    /* ABOUT PAGE */
 
-  te: {
-    languageHeading: "మీ భాషను ఎంచుకోండి",
-    languageDescription: "కొనసాగడానికి మీకు నచ్చిన భాషను ఎంచుకోండి.",
-    selectLanguage: "🌐 భాషను ఎంచుకోండి",
-    navHome: "హోమ్",
-    navAbout: "మా గురించి",
-    navServices: "సేవలు",
-    navFounder: "వ్యవస్థాపకుడు",
-    navContact: "సంప్రదించండి",
-    navAboutShort: "మా గురించి",
-    navFounderShort: "వ్యవస్థాపకుడు",
-    navContactShort: "సంప్రదించండి",
-    toggleNavigation: "నావిగేషన్‌ను మార్చండి",
-    exploreServices: "సేవలను చూడండి",
-    discussProject: "మీ ప్రాజెక్ట్ గురించి చర్చించండి",
-    meetFounder: "వ్యవస్థాపకుడిని కలవండి",
-    getInTouch: "సంప్రదించండి",
-    contactHeroLabel: "Taskfreeను సంప్రదించండి",
-    contactHeroFirst: "కలిసి",
-    contactHeroSecond: "నిర్మిద్దాం.",
-    contactHeroDescription: "మీ వ్యాపారంలో సమస్య లేదా ఆటోమేషన్ ఆలోచన ఉందా? మీ ప్రాజెక్ట్ గురించి మాకు తెలియజేయండి.",
-    contactGetInTouch: "సంప్రదించండి",
-    contactBusinessEnquiries: "వ్యాపార విచారణలు",
-    contactBusinessDescription: "సేవలు మరియు ప్రాజెక్టుల కోసం మా బృందాన్ని సంప్రదించండి.",
-    contactBusinessEmail: "వ్యాపార ఇమెయిల్",
-    contactLocation: "ప్రాంతం",
-    contactAddress: "నాసిక్, మహారాష్ట్ర, భారతదేశం",
-    contactPhilosophy: "మా విధానం",
-    contactPhilosophyDescription: "మేము ప్రతిదీ ఆటోమేట్ చేయము. నిజంగా ముఖ్యమైన వాటినే ఆటోమేట్ చేస్తాము.",
-    contactProjectEnquiry: "ప్రాజెక్ట్ విచారణ",
-    contactTellUs: "మీ వ్యాపారం గురించి మాకు చెప్పండి",
-    contactFullName: "పూర్తి పేరు",
-    contactNamePlaceholder: "మీ పేరును నమోదు చేయండి",
-    contactBusinessName: "వ్యాపార పేరు",
-    contactBusinessPlaceholder: "మీ వ్యాపార పేరును నమోదు చేయండి",
-    contactEmail: "వ్యాపార ఇమెయిల్",
-    contactEmailPlaceholder: "మీ ఇమెయిల్ నమోదు చేయండి",
-    contactServiceRequired: "అవసరమైన సేవ",
-    contactSelectService: "సేవను ఎంచుకోండి",
-    contactServiceBusiness: "వ్యాపార ప్రక్రియ ఆటోమేషన్",
-    contactServiceAI: "AI ఆటోమేషన్",
-    contactServiceAgents: "AI ఏజెంట్లు",
-    contactServiceChatbots: "AI చాట్‌బాట్‌లు",
-    contactServiceVoice: "AI వాయిస్ ఏజెంట్లు",
-    contactServiceWhatsApp: "WhatsApp ఆటోమేషన్",
-    contactServiceWebsite: "వెబ్‌సైట్ అభివృద్ధి",
-    contactServiceSoftware: "కస్టమ్ సాఫ్ట్‌వేర్ మరియు వ్యాపార పరిష్కారాలు",
-    contactServiceOther: "ఇతర / తెలియదు",
-    contactRequirements: "ప్రాజెక్ట్ అవసరాలు",
-    contactMessagePlaceholder: "మీ వ్యాపార సమస్య మరియు లక్ష్యాలను వివరించండి.",
-    contactPrepareEmail: "విచారణ ఇమెయిల్‌ను సిద్ధం చేయండి",
-    contactEmailNote: "సిద్ధం చేసిన సందేశంతో మీ ఇమెయిల్ యాప్ తెరుచుకుంటుంది.",
-    contactEnquiryStatus: "",
-    footerTagline: "మీ అభివృద్ధే మా లక్ష్యం.",
-    allRightsReserved: "© 2026 Taskfree. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి."
+    aboutPageTitle: [
+      "About Us | Taskfree Automations & AI Studio",
+      "हमारे बारे में | Taskfree Automations & AI Studio",
+      "आमच्याबद्दल | Taskfree Automations & AI Studio"
+    ],
+    aboutPageDescription: [
+      "Discover Taskfree's mission, vision and business-first approach to intelligent automation.",
+      "Taskfree का उद्देश्य, दृष्टिकोण और व्यवसाय-केंद्रित ऑटोमेशन का तरीका जानें।",
+      "Taskfree चे ध्येय, दृष्टी आणि व्यवसाय-केंद्रित ऑटोमेशनचा दृष्टिकोन जाणून घ्या."
+    ],
+    aboutEyebrow: ["ABOUT TASKFREE", "TASKFREE के बारे में", "TASKFREE बद्दल"],
+    aboutHeroFirst: [
+      "Technology with",
+      "उद्देश्य के साथ",
+      "ध्येयासह"
+    ],
+    aboutHeroSecond: [
+      "a purpose.",
+      "तकनीक।",
+      "तंत्रज्ञान."
+    ],
+    aboutHeroDescription: [
+      "Taskfree Automations & AI Studio is a technology agency focused on helping businesses grow through intelligent automation, AI agents and practical digital solutions.",
+      "Taskfree Automations & AI Studio एक टेक्नोलॉजी एजेंसी है जो स्मार्ट ऑटोमेशन, AI एजेंट और उपयोगी डिजिटल समाधानों के ज़रिए व्यवसायों को आगे बढ़ने में मदद करती है।",
+      "Taskfree Automations & AI Studio ही एक तंत्रज्ञान संस्था आहे जी स्मार्ट ऑटोमेशन, AI एजंट आणि उपयुक्त डिजिटल उपायांद्वारे व्यवसायांना प्रगती करण्यास मदत करते."
+    ],
+    whoWeAre: ["WHO WE ARE", "हम कौन हैं", "आम्ही कोण आहोत"],
+    businessFirstHeading: [
+      "Business first. Technology second.",
+      "पहले व्यवसाय। फिर तकनीक।",
+      "आधी व्यवसाय. नंतर तंत्रज्ञान."
+    ],
+    whoWeAreParagraph1: [
+      "We believe technology should solve real business problems, reduce repetitive work and create meaningful opportunities for growth.",
+      "हमारा मानना है कि तकनीक को वास्तविक व्यावसायिक समस्याएँ हल करनी चाहिए, बार-बार होने वाले काम कम करने चाहिए और विकास के नए अवसर बनाने चाहिए।",
+      "तंत्रज्ञानाने खऱ्या व्यावसायिक समस्या सोडवाव्यात, वारंवार करावे लागणारे काम कमी करावे आणि प्रगतीच्या संधी निर्माण कराव्यात, असा आमचा विश्वास आहे."
+    ],
+    whoWeAreParagraph2: [
+      "At Taskfree, our approach starts with understanding the business, its challenges and its goals before choosing the right technology.",
+      "Taskfree में हमारा तरीका सही तकनीक चुनने से पहले व्यवसाय, उसकी चुनौतियों और उसके लक्ष्यों को समझने से शुरू होता है।",
+      "Taskfree मध्ये योग्य तंत्रज्ञान निवडण्यापूर्वी व्यवसाय, त्यातील अडचणी आणि उद्दिष्टे समजून घेण्यापासून आमचा दृष्टिकोन सुरू होतो."
+    ],
+    ourDirection: ["OUR DIRECTION", "हमारी दिशा", "आमची दिशा"],
+    missionVisionHeading: [
+      "Mission & Vision",
+      "मिशन और विज़न",
+      "ध्येय आणि दृष्टी"
+    ],
+    missionNumber: ["01 / MISSION", "01 / मिशन", "01 / ध्येय"],
+    ourMission: ["Our Mission", "हमारा मिशन", "आमचे ध्येय"],
+    missionDescription: [
+      "To make intelligent automation accessible and useful for businesses of every size, helping teams save time, improve operations and focus on growth.",
+      "हर आकार के व्यवसाय के लिए स्मार्ट ऑटोमेशन को उपयोगी और सुलभ बनाना, ताकि टीमें समय बचाएँ, कामकाज सुधारें और विकास पर ध्यान दें।",
+      "प्रत्येक आकाराच्या व्यवसायासाठी स्मार्ट ऑटोमेशन उपयुक्त आणि सहज उपलब्ध करणे, जेणेकरून टीमचा वेळ वाचेल, कामकाज सुधारेल आणि प्रगतीवर लक्ष केंद्रित करता येईल."
+    ],
+    visionNumber: ["02 / VISION", "02 / विज़न", "02 / दृष्टी"],
+    ourVision: ["Our Vision", "हमारा विज़न", "आमची दृष्टी"],
+    visionDescription: [
+      "To contribute to a future where businesses use technology thoughtfully to create better experiences and sustainable growth.",
+      "ऐसे भविष्य में योगदान देना जहाँ व्यवसाय बेहतर अनुभव और सतत विकास के लिए तकनीक का सही उपयोग करें।",
+      "अशा भविष्याच्या निर्मितीत योगदान देणे जिथे व्यवसाय उत्तम अनुभव आणि शाश्वत प्रगतीसाठी तंत्रज्ञानाचा योग्य वापर करतील."
+    ],
+    ourPhilosophy: ["OUR PHILOSOPHY", "हमारा सिद्धांत", "आमचे तत्त्वज्ञान"],
+    meaningfulAutomation: [
+      "Meaningful Automation",
+      "उपयोगी ऑटोमेशन",
+      "अर्थपूर्ण ऑटोमेशन"
+    ],
+    philosophyFirst: [
+      "Technology should have",
+      "तकनीक का होना चाहिए",
+      "तंत्रज्ञानाचा असावा"
+    ],
+    philosophySecond: [
+      "a clear purpose.",
+      "एक स्पष्ट उद्देश्य।",
+      "एक स्पष्ट उद्देश."
+    ],
+    philosophyDescription: [
+      "We focus on practical solutions that address real needs instead of adding technology without a reason.",
+      "हम बिना वजह तकनीक जोड़ने के बजाय वास्तविक ज़रूरतों को पूरा करने वाले उपयोगी समाधानों पर ध्यान देते हैं।",
+      "कारण नसताना तंत्रज्ञान जोडण्याऐवजी खऱ्या गरजा पूर्ण करणाऱ्या उपयुक्त उपायांवर आम्ही लक्ष केंद्रित करतो."
+    ],
+    ourApproach: ["OUR APPROACH", "हमारा तरीका", "आमचा दृष्टिकोन"],
+    howWeThink: ["How We Think", "हम कैसे सोचते हैं", "आमचा विचार"],
+    approachPlan: ["Plan", "योजना", "नियोजन"],
+    approachPlanDesc: [
+      "We identify the right approach for the business.",
+      "हम व्यवसाय के लिए सही तरीका तय करते हैं।",
+      "आम्ही व्यवसायासाठी योग्य मार्ग ठरवतो."
+    ],
+    approachBuild: ["Build", "बनाएँ", "तयार करा"],
+    approachBuildDesc: [
+      "We create a solution around the identified needs.",
+      "हम पहचानी गई ज़रूरतों के अनुसार समाधान बनाते हैं।",
+      "ओळखलेल्या गरजांनुसार आम्ही उपाय तयार करतो."
+    ],
+    approachImprove: ["Improve", "सुधारें", "सुधारणा करा"],
+    approachImproveDesc: [
+      "We review and improve the solution over time.",
+      "हम समय के साथ समाधान की समीक्षा और सुधार करते हैं।",
+      "आम्ही वेळोवेळी उपायाचे परीक्षण करून त्यात सुधारणा करतो."
+    ],
+    approachUnderstand: ["Understand", "समझें", "समजून घ्या"],
+    approachUnderstandDesc: [
+      "We take time to understand the business and its challenges.",
+      "हम व्यवसाय और उसकी चुनौतियों को समझने के लिए समय देते हैं।",
+      "व्यवसाय आणि त्यातील अडचणी समजून घेण्यासाठी आम्ही वेळ देतो."
+    ],
+    ourCommitment: ["OUR COMMITMENT", "हमारी प्रतिबद्धता", "आमची बांधिलकी"],
+    whatMatters: ["What Matters", "क्या महत्वपूर्ण है", "काय महत्त्वाचे आहे"],
+    businessValue: ["Business Value", "व्यावसायिक मूल्य", "व्यावसायिक मूल्य"],
+    businessValueDescription: [
+      "Solutions should deliver useful outcomes for the business.",
+      "समाधानों से व्यवसाय को वास्तविक लाभ मिलना चाहिए।",
+      "उपायांमुळे व्यवसायाला प्रत्यक्ष फायदा झाला पाहिजे."
+    ],
+    transparency: ["Transparency", "पारदर्शिता", "पारदर्शकता"],
+    transparencyDescription: [
+      "Clear communication and honest expectations matter.",
+      "स्पष्ट बातचीत और सही अपेक्षाएँ महत्वपूर्ण हैं।",
+      "स्पष्ट संवाद आणि योग्य अपेक्षा महत्त्वाच्या आहेत."
+    ],
+    practicalInnovation: [
+      "Practical Innovation",
+      "व्यावहारिक नवाचार",
+      "व्यावहारिक नावीन्य"
+    ],
+    practicalInnovationDescription: [
+      "We focus on innovation that can be useful in everyday work.",
+      "हम ऐसे नवाचार पर ध्यान देते हैं जो रोज़मर्रा के काम में उपयोगी हो।",
+      "दैनंदिन कामात उपयोगी ठरणाऱ्या नावीन्यावर आम्ही लक्ष केंद्रित करतो."
+    ],
+    continuousGrowth: [
+      "Continuous Growth",
+      "निरंतर विकास",
+      "सतत प्रगती"
+    ],
+    continuousGrowthDescription: [
+      "We believe in learning, reviewing and improving continuously.",
+      "हम लगातार सीखने, समीक्षा करने और सुधार करने में विश्वास रखते हैं।",
+      "सतत शिकणे, परीक्षण करणे आणि सुधारणा करणे यावर आमचा विश्वास आहे."
+    ],
+    ourAmbition: ["OUR AMBITION", "हमारी महत्वाकांक्षा", "आमची महत्त्वाकांक्षा"],
+    globalImpactHeading: [
+      "A Wider Impact",
+      "व्यापक प्रभाव",
+      "व्यापक प्रभाव"
+    ],
+    globalImpactParagraph1: [
+      "We aim to build solutions that can support businesses across industries and locations.",
+      "हम ऐसे समाधान बनाना चाहते हैं जो अलग-अलग उद्योगों और स्थानों के व्यवसायों की मदद कर सकें।",
+      "विविध उद्योगांतील आणि ठिकाणांवरील व्यवसायांना मदत करणारे उपाय तयार करण्याचे आमचे उद्दिष्ट आहे."
+    ],
+    globalImpactParagraph2: [
+      "Our ambition is to keep learning, improving and contributing to a more thoughtful use of technology.",
+      "हमारा उद्देश्य लगातार सीखना, सुधार करना और तकनीक के बेहतर उपयोग में योगदान देना है।",
+      "सतत शिकणे, सुधारणा करणे आणि तंत्रज्ञानाच्या अधिक योग्य वापरात योगदान देणे हे आमचे उद्दिष्ट आहे."
+    ],
+    taskfreeStudio: ["TASKFREE STUDIO", "TASKFREE स्टूडियो", "TASKFREE स्टुडिओ"],
+    brandSlogan: [
+      "Your Growth Is Our Purpose.",
+      "आपकी प्रगति हमारा उद्देश्य है।",
+      "तुमची प्रगती हेच आमचे ध्येय आहे."
+    ],
+    ctaAboutDescription: [
+      "Discover how practical technology can support your business.",
+      "जानें कि उपयोगी तकनीक आपके व्यवसाय की कैसे मदद कर सकती है।",
+      "उपयुक्त तंत्रज्ञान तुमच्या व्यवसायाला कशी मदत करू शकते ते जाणून घ्या."
+    ],
+    founderStory: ["Meet the Founder", "संस्थापक से मिलें", "संस्थापकांना भेटा"],
+
+    /* FOUNDER PAGE */
+
+    founderPageTitle: [
+      "Founder & CEO | Taskfree Automations & AI Studio",
+      "संस्थापक और CEO | Taskfree Automations & AI Studio",
+      "संस्थापक आणि CEO | Taskfree Automations & AI Studio"
+    ],
+    founderPageDescription: [
+      "Meet the founder of Taskfree Automations & AI Studio and discover the vision behind the company.",
+      "Taskfree Automations & AI Studio के संस्थापक और कंपनी के पीछे की सोच को जानें।",
+      "Taskfree Automations & AI Studio चे संस्थापक आणि कंपनीमागील दृष्टी जाणून घ्या."
+    ],
+    founderEyebrow: [
+      "THE FOUNDER",
+      "संस्थापक",
+      "संस्थापक"
+    ],
+    founderHeroFirst: [
+      "Building with",
+      "निर्माण की शुरुआत",
+      "निर्मितीची सुरुवात"
+    ],
+    founderHeroSecond: [
+      "Purpose & Vision.",
+      "उद्देश्य और दृष्टि के साथ।",
+      "ध्येय आणि दृष्टीसह."
+    ],
+    founderHeroDescription: [
+      "The journey behind Taskfree is driven by curiosity, practical thinking and a belief in using technology to solve real problems.",
+      "Taskfree की यात्रा जिज्ञासा, व्यावहारिक सोच और वास्तविक समस्याओं को हल करने के लिए तकनीक के उपयोग में विश्वास से प्रेरित है।",
+      "Taskfree चा प्रवास जिज्ञासा, व्यावहारिक विचार आणि खऱ्या समस्या सोडवण्यासाठी तंत्रज्ञान वापरण्याच्या विश्वासातून प्रेरित आहे."
+    ],
+    founderRole: [
+      "Founder & CEO",
+      "संस्थापक और CEO",
+      "संस्थापक आणि CEO"
+    ],
+    founderBeginning: [
+      "THE BEGINNING",
+      "शुरुआत",
+      "सुरुवात"
+    ],
+    founderJourneyHeading: [
+      "The Journey",
+      "सफ़र",
+      "प्रवास"
+    ],
+    founderJourney1: [
+      "An early interest in business and technology created the curiosity to look for better ways of working.",
+      "व्यवसाय और तकनीक में शुरुआती रुचि ने काम करने के बेहतर तरीकों को खोजने की जिज्ञासा पैदा की।",
+      "व्यवसाय आणि तंत्रज्ञानातील सुरुवातीच्या आवडीमुळे काम करण्याचे अधिक चांगले मार्ग शोधण्याची जिज्ञासा निर्माण झाली."
+    ],
+    founderJourney2: [
+      "Seeing repetitive tasks in everyday business operations highlighted opportunities for improvement.",
+      "रोज़मर्रा के व्यावसायिक कामों में बार-बार होने वाले कार्यों को देखकर सुधार के अवसर समझ आए।",
+      "दैनंदिन व्यावसायिक कामांमधील वारंवार होणारी कामे पाहून सुधारणेच्या संधी लक्षात आल्या."
+    ],
+    founderJourney3: [
+      "Learning about automation and AI opened new possibilities for solving practical problems.",
+      "ऑटोमेशन और AI के बारे में सीखने से व्यावहारिक समस्याएँ हल करने की नई संभावनाएँ सामने आईं।",
+      "ऑटोमेशन आणि AI बद्दल शिकल्यामुळे व्यावहारिक समस्या सोडवण्याच्या नवीन शक्यता समोर आल्या."
+    ],
+    founderJourney4: [
+      "Taskfree was shaped around the idea of building useful technology solutions for businesses.",
+      "Taskfree को व्यवसायों के लिए उपयोगी तकनीकी समाधान बनाने के विचार के साथ विकसित किया गया।",
+      "व्यवसायांसाठी उपयुक्त तंत्रज्ञान उपाय तयार करण्याच्या विचारातून Taskfree ची निर्मिती झाली."
+    ],
+    founderJourney5: [
+      "The journey continues through learning, building and improving one solution at a time.",
+      "यह सफ़र लगातार सीखने, बनाने और हर समाधान को बेहतर करने के साथ आगे बढ़ रहा है।",
+      "शिकत, तयार करत आणि प्रत्येक उपाय सुधारत हा प्रवास पुढे सुरू आहे."
+    ],
+    founderVisionLabel: ["THE VISION", "दृष्टि", "दृष्टी"],
+    founderVisionHeading: [
+      "A Vision for the Future",
+      "भविष्य के लिए एक दृष्टि",
+      "भविष्यासाठी एक दृष्टी"
+    ],
+    founderVision1: [
+      "Build practical technology that makes everyday business work simpler.",
+      "ऐसी उपयोगी तकनीक बनाना जो रोज़मर्रा के व्यावसायिक काम को आसान बनाए।",
+      "दैनंदिन व्यावसायिक काम सोपे करणारे उपयुक्त तंत्रज्ञान तयार करणे."
+    ],
+    founderVision2: [
+      "Create solutions that grow through learning, reliability and meaningful innovation.",
+      "ऐसे समाधान बनाना जो सीखने, भरोसे और उपयोगी नवाचार के साथ आगे बढ़ें।",
+      "शिकणे, विश्वासार्हता आणि अर्थपूर्ण नावीन्य यांच्या मदतीने विकसित होणारे उपाय तयार करणे."
+    ],
+    leadershipLabel: ["LEADERSHIP PRINCIPLES", "नेतृत्व के सिद्धांत", "नेतृत्वाची तत्त्वे"],
+    leadershipHeading: [
+      "Principles That Guide Us",
+      "हमारे मार्गदर्शक सिद्धांत",
+      "आम्हाला मार्गदर्शन करणारी तत्त्वे"
+    ],
+    leadershipBusinessFirst: [
+      "Business First",
+      "पहले व्यवसाय",
+      "आधी व्यवसाय"
+    ],
+    leadershipBusinessFirstDesc: [
+      "Understand the problem before choosing the technology.",
+      "तकनीक चुनने से पहले समस्या को समझें।",
+      "तंत्रज्ञान निवडण्यापूर्वी समस्या समजून घ्या."
+    ],
+    leadershipInnovation: ["Innovation", "नवाचार", "नावीन्य"],
+    leadershipInnovationDesc: [
+      "Explore better ways to solve practical challenges.",
+      "व्यावहारिक चुनौतियों को हल करने के बेहतर तरीके खोजें।",
+      "व्यावहारिक अडचणी सोडवण्याचे अधिक चांगले मार्ग शोधा."
+    ],
+    leadershipTrust: ["Trust", "विश्वास", "विश्वास"],
+    leadershipTrustDesc: [
+      "Build clear communication and dependable solutions.",
+      "स्पष्ट बातचीत और भरोसेमंद समाधान बनाएँ।",
+      "स्पष्ट संवाद आणि विश्वासार्ह उपाय तयार करा."
+    ],
+    leadershipLearning: ["Continuous Learning", "लगातार सीखना", "सतत शिकणे"],
+    leadershipLearningDesc: [
+      "Keep learning, testing and improving.",
+      "सीखते रहें, परीक्षण करें और सुधार करें।",
+      "शिकत राहा, चाचणी करा आणि सुधारणा करा."
+    ],
+    founderBeliefLabel: ["CORE BELIEF", "मुख्य विश्वास", "मुख्य विश्वास"],
+    founderBeliefHeading: [
+      "What We Believe",
+      "हमारा विश्वास",
+      "आमचा विश्वास"
+    ],
+    founderBeliefFirst: [
+      "Technology should serve people and businesses.",
+      "तकनीक को लोगों और व्यवसायों के काम आना चाहिए।",
+      "तंत्रज्ञानाने लोकांना आणि व्यवसायांना मदत केली पाहिजे."
+    ],
+    founderBeliefSecond: [
+      "A good solution begins with understanding the real problem.",
+      "एक अच्छा समाधान वास्तविक समस्या को समझने से शुरू होता है।",
+      "चांगल्या उपायाची सुरुवात खरी समस्या समजून घेण्यापासून होते."
+    ],
+    founderBeliefDescription: [
+      "At Taskfree, we want every solution to have a clear purpose and practical value.",
+      "Taskfree में हम चाहते हैं कि हर समाधान का एक स्पष्ट उद्देश्य और व्यावहारिक मूल्य हो।",
+      "Taskfree मध्ये प्रत्येक उपायामागे स्पष्ट उद्देश आणि व्यावहारिक मूल्य असावे, असे आम्हाला वाटते."
+    ],
+    founderRoadAhead: ["THE ROAD AHEAD", "आगे का रास्ता", "पुढील वाटचाल"],
+    founderRoadHeading: [
+      "Looking Ahead",
+      "आगे की ओर",
+      "पुढील वाटचाल"
+    ],
+    founderRoad1: [
+      "Keep building useful solutions and learning from real-world challenges.",
+      "उपयोगी समाधान बनाते रहना और वास्तविक चुनौतियों से सीखना।",
+      "उपयुक्त उपाय तयार करत राहणे आणि प्रत्यक्ष अडचणींमधून शिकणे."
+    ],
+    founderRoad2: [
+      "Grow Taskfree through thoughtful work, strong values and continuous improvement.",
+      "सोच-समझकर किए गए काम, मजबूत मूल्यों और निरंतर सुधार के साथ Taskfree को आगे बढ़ाना।",
+      "विचारपूर्वक काम, मजबूत मूल्ये आणि सतत सुधारणांद्वारे Taskfree ची प्रगती करणे."
+    ],
+    founderCtaLabel: ["CONNECT WITH TASKFREE", "TASKFREE से जुड़ें", "TASKFREE शी जोडा"],
+    founderCtaHeading: [
+      "Let's Build Something Meaningful.",
+      "आइए, कुछ उपयोगी बनाएँ।",
+      "चला, काहीतरी अर्थपूर्ण तयार करूया."
+    ],
+    founderCtaDescription: [
+      "Explore our services and discover how we approach business challenges.",
+      "हमारी सेवाएँ देखें और जानें कि हम व्यावसायिक चुनौतियों को कैसे हल करते हैं।",
+      "आमच्या सेवा पाहा आणि आम्ही व्यावसायिक अडचणी कशा सोडवतो ते जाणून घ्या."
+    ],
+    founderRoadAhead: ["THE ROAD AHEAD", "आगे का रास्ता", "पुढील वाटचाल"],
+
+    /* SERVICES PAGE */
+
+    servicesPageTitle: [
+      "Our Services | Taskfree Automations & AI Studio",
+      "हमारी सेवाएँ | Taskfree Automations & AI Studio",
+      "आमच्या सेवा | Taskfree Automations & AI Studio"
+    ],
+    servicesPageDescription: [
+      "Explore Taskfree's business technology, automation and AI services.",
+      "Taskfree की व्यावसायिक तकनीक, ऑटोमेशन और AI सेवाएँ देखें।",
+      "Taskfree च्या व्यावसायिक तंत्रज्ञान, ऑटोमेशन आणि AI सेवा जाणून घ्या."
+    ],
+    breadcrumbServices: ["OUR SERVICES", "हमारी सेवाएँ", "आमच्या सेवा"],
+    servicesEyebrow: ["WHAT WE OFFER", "हम क्या प्रदान करते हैं", "आम्ही काय देतो"],
+    servicesHeroFirst: [
+      "Technology That",
+      "ऐसी तकनीक जो",
+      "असे तंत्रज्ञान जे"
+    ],
+    servicesHeroSecond: [
+      "Works For You.",
+      "आपके लिए काम करे।",
+      "तुमच्यासाठी काम करते."
+    ],
+    servicesHeroDescription: [
+      "Explore practical technology solutions designed around your business needs.",
+      "आपके व्यवसाय की ज़रूरतों के अनुसार बनाए गए उपयोगी तकनीकी समाधान देखें।",
+      "तुमच्या व्यवसायाच्या गरजांनुसार तयार केलेले उपयुक्त तंत्रज्ञान उपाय जाणून घ्या."
+    ],
+    serviceNavBusiness: ["Business Automation", "बिज़नेस ऑटोमेशन", "व्यवसाय ऑटोमेशन"],
+    serviceNavAI: ["AI Automation", "AI ऑटोमेशन", "AI ऑटोमेशन"],
+    serviceNavAgents: ["AI Agents", "AI एजेंट", "AI एजंट"],
+    serviceNavChatbots: ["AI Chatbots", "AI चैटबॉट", "AI चॅटबॉट"],
+    serviceNavVoice: ["Voice Agents", "वॉइस एजेंट", "व्हॉइस एजंट"],
+    serviceNavWhatsApp: ["WhatsApp Automation", "WhatsApp ऑटोमेशन", "WhatsApp ऑटोमेशन"],
+    serviceNavWebsites: ["Website Development", "वेबसाइट डेवलपमेंट", "वेबसाइट डेव्हलपमेंट"],
+    serviceNavSoftware: ["Custom Software", "कस्टम सॉफ्टवेयर", "कस्टम सॉफ्टवेअर"],
+    serviceNumber01: ["01 / BUSINESS AUTOMATION", "01 / बिज़नेस ऑटोमेशन", "01 / व्यवसाय ऑटोमेशन"],
+    serviceNumber02: ["02 / AI AUTOMATION", "02 / AI ऑटोमेशन", "02 / AI ऑटोमेशन"],
+    serviceNumber03: ["03 / AI AGENTS", "03 / AI एजेंट", "03 / AI एजंट"],
+    serviceNumber04: ["04 / AI CHATBOTS", "04 / AI चैटबॉट", "04 / AI चॅटबॉट"],
+    serviceNumber05: ["05 / VOICE AGENTS", "05 / वॉइस एजेंट", "05 / व्हॉइस एजंट"],
+    serviceNumber06: ["06 / WHATSAPP AUTOMATION", "06 / WhatsApp ऑटोमेशन", "06 / WhatsApp ऑटोमेशन"],
+    serviceNumber07: ["07 / WEBSITE DEVELOPMENT", "07 / वेबसाइट डेवलपमेंट", "07 / वेबसाइट डेव्हलपमेंट"],
+    serviceNumber08: ["08 / CUSTOM SOFTWARE", "08 / कस्टम सॉफ्टवेयर", "08 / कस्टम सॉफ्टवेअर"],
+    businessAutomationTitle: ["Business Process Automation", "व्यावसायिक प्रक्रिया ऑटोमेशन", "व्यवसाय प्रक्रिया ऑटोमेशन"],
+    businessAutomationDescription: [
+      "Reduce repetitive work and connect everyday business processes.",
+      "बार-बार होने वाले काम कम करें और रोज़मर्रा की व्यावसायिक प्रक्रियाओं को जोड़ें।",
+      "वारंवार होणारे काम कमी करा आणि दैनंदिन व्यावसायिक प्रक्रिया एकत्र जोडा."
+    ],
+    keyCapabilities: ["KEY CAPABILITIES", "मुख्य क्षमताएँ", "मुख्य क्षमता"],
+    businessAutomationItem1: ["Workflow automation", "वर्कफ़्लो ऑटोमेशन", "वर्कफ्लो ऑटोमेशन"],
+    businessAutomationItem2: ["Data handling and organisation", "डेटा प्रबंधन और व्यवस्था", "डेटा व्यवस्थापन आणि मांडणी"],
+    businessAutomationItem3: ["Task and process coordination", "काम और प्रक्रिया समन्वय", "काम आणि प्रक्रिया समन्वय"],
+    businessAutomationItem4: ["Operational efficiency", "कामकाज में सुधार", "कामकाजातील कार्यक्षमता"],
+    businessBenefit: ["BUSINESS BENEFIT", "व्यावसायिक लाभ", "व्यावसायिक फायदा"],
+    businessAutomationBenefit: [
+      "Save time and make routine operations more efficient.",
+      "समय बचाएँ और नियमित कामकाज को अधिक कुशल बनाएँ।",
+      "वेळ वाचवा आणि नियमित कामकाज अधिक कार्यक्षम बनवा."
+    ],
+    discussProject: ["Discuss Your Project", "अपने प्रोजेक्ट पर चर्चा करें", "तुमच्या प्रोजेक्टबद्दल चर्चा करा"],
+    aiAutomationTitle: ["AI Automation", "AI ऑटोमेशन", "AI ऑटोमेशन"],
+    aiAutomationDescription: [
+      "Connect AI tools with business workflows to support intelligent task handling.",
+      "बुद्धिमान तरीके से काम करने के लिए AI टूल्स को व्यावसायिक वर्कफ़्लो से जोड़ें।",
+      "स्मार्ट पद्धतीने काम करण्यासाठी AI टूल्स व्यवसायाच्या वर्कफ्लोशी जोडा."
+    ],
+    aiAutomationItem1: ["AI-powered workflows", "AI आधारित वर्कफ़्लो", "AI आधारित वर्कफ्लो"],
+    aiAutomationItem2: ["Information processing", "जानकारी का प्रसंस्करण", "माहिती प्रक्रिया"],
+    aiAutomationItem3: ["Automated task support", "ऑटोमेटेड कार्य सहायता", "स्वयंचलित कामासाठी मदत"],
+    aiAutomationItem4: ["Connected digital tools", "जुड़े हुए डिजिटल टूल्स", "एकमेकांशी जोडलेली डिजिटल साधने"],
+    aiAutomationBenefit: [
+      "Make complex workflows easier to manage.",
+      "जटिल वर्कफ़्लो को संभालना आसान बनाएँ।",
+      "कठीण वर्कफ्लो हाताळणे सोपे करा."
+    ],
+    aiAgentsTitle: ["AI Agents", "AI एजेंट", "AI एजंट"],
+    aiAgentsDescription: [
+      "Create task-focused digital assistants to support defined business activities.",
+      "विशिष्ट व्यावसायिक कामों में मदद करने वाले डिजिटल सहायक बनाएँ।",
+      "ठरावीक व्यावसायिक कामांमध्ये मदत करणारे डिजिटल सहाय्यक तयार करा."
+    ],
+    aiAgentsItem1: ["Task understanding", "काम को समझना", "काम समजून घेणे"],
+    aiAgentsItem2: ["Multi-step task support", "कई चरणों वाले काम में सहायता", "अनेक टप्प्यांच्या कामात मदत"],
+    aiAgentsItem3: ["Business workflow integration", "व्यावसायिक वर्कफ़्लो से जुड़ाव", "व्यावसायिक वर्कफ्लोशी जोडणी"],
+    aiAgentsItem4: ["Controlled task execution", "नियंत्रित कार्य निष्पादन", "नियंत्रित कामाची अंमलबजावणी"],
+    aiAgentsBenefit: [
+      "Support teams with digital assistance for defined tasks.",
+      "टीम को तय कामों के लिए डिजिटल सहायता दें।",
+      "ठरावीक कामांसाठी टीमला डिजिटल सहाय्य द्या."
+    ],
+    aiChatbotsTitle: ["AI Chatbots", "AI चैटबॉट", "AI चॅटबॉट"],
+    aiChatbotsDescription: [
+      "Help customers find information and get answers through automated conversations.",
+      "ऑटोमेटेड बातचीत के ज़रिए ग्राहकों को जानकारी और जवाब पाने में मदद करें।",
+      "स्वयंचलित संभाषणाद्वारे ग्राहकांना माहिती आणि उत्तरे मिळवण्यास मदत करा."
+    ],
+    aiChatbotsItem1: ["Customer enquiry handling", "ग्राहक पूछताछ प्रबंधन", "ग्राहकांच्या चौकशीचे व्यवस्थापन"],
+    aiChatbotsItem2: ["Frequently asked questions", "अक्सर पूछे जाने वाले सवाल", "वारंवार विचारले जाणारे प्रश्न"],
+    aiChatbotsItem3: ["Information assistance", "जानकारी सहायता", "माहिती सहाय्य"],
+    aiChatbotsItem4: ["Conversation workflows", "बातचीत की प्रक्रियाएँ", "संभाषण प्रक्रिया"],
+    aiChatbotsBenefit: [
+      "Help customers access useful information more easily.",
+      "ग्राहकों को उपयोगी जानकारी आसानी से पाने में मदद करें।",
+      "ग्राहकांना उपयुक्त माहिती सहज मिळवण्यास मदत करा."
+    ],
+    voiceAgentsTitle: ["AI Voice Agents", "AI वॉइस एजेंट", "AI व्हॉइस एजंट"],
+    voiceAgentsDescription: [
+      "Support calls and customer communication through intelligent voice experiences.",
+      "स्मार्ट वॉइस तकनीक के ज़रिए कॉल और ग्राहक संवाद में सहायता करें।",
+      "स्मार्ट व्हॉइस तंत्रज्ञानाद्वारे कॉल आणि ग्राहक संवादाला मदत करा."
+    ],
+    voiceAgentsItem1: ["Voice-based assistance", "वॉइस आधारित सहायता", "व्हॉइस आधारित सहाय्य"],
+    voiceAgentsItem2: ["Call enquiry support", "कॉल पूछताछ सहायता", "कॉल चौकशी सहाय्य"],
+    voiceAgentsItem3: ["Information responses", "जानकारी के जवाब", "माहितीची उत्तरे"],
+    voiceAgentsItem4: ["Call workflow integration", "कॉल वर्कफ़्लो एकीकरण", "कॉल वर्कफ्लो एकत्रीकरण"],
+    voiceAgentsBenefit: [
+      "Support customer communication through voice.",
+      "वॉइस के ज़रिए ग्राहक संवाद में मदद करें।",
+      "व्हॉइसद्वारे ग्राहक संवादाला मदत करा."
+    ],
+    whatsappAutomationTitle: ["WhatsApp Automation", "WhatsApp ऑटोमेशन", "WhatsApp ऑटोमेशन"],
+    whatsappAutomationDescription: [
+      "Simplify customer communication, enquiries, updates and routine interactions.",
+      "ग्राहक संवाद, पूछताछ, अपडेट और नियमित बातचीत को आसान बनाएँ।",
+      "ग्राहक संवाद, चौकशी, अपडेट्स आणि नियमित संभाषण सोपे करा."
+    ],
+    whatsappItem1: ["Automated replies", "ऑटोमेटेड जवाब", "स्वयंचलित उत्तरे"],
+    whatsappItem2: ["Customer enquiry workflows", "ग्राहक पूछताछ वर्कफ़्लो", "ग्राहक चौकशी वर्कफ्लो"],
+    whatsappItem3: ["Booking and update messages", "बुकिंग और अपडेट संदेश", "बुकिंग आणि अपडेट संदेश"],
+    whatsappItem4: ["Connected business tools", "जुड़े हुए व्यावसायिक टूल्स", "जोडलेली व्यावसायिक साधने"],
+    whatsappBenefit: [
+      "Make customer communication more organised and convenient.",
+      "ग्राहक संवाद को अधिक व्यवस्थित और सुविधाजनक बनाएँ।",
+      "ग्राहक संवाद अधिक व्यवस्थित आणि सोयीस्कर करा."
+    ],
+    websiteDevelopmentTitle: ["Website Development", "वेबसाइट डेवलपमेंट", "वेबसाइट डेव्हलपमेंट"],
+    websiteDevelopmentDescription: [
+      "Build modern websites that communicate your business clearly across devices.",
+      "ऐसी आधुनिक वेबसाइट बनाएँ जो सभी डिवाइस पर आपके व्यवसाय को स्पष्ट रूप से दिखाए।",
+      "सर्व उपकरणांवर तुमचा व्यवसाय स्पष्टपणे सादर करणाऱ्या आधुनिक वेबसाइट तयार करा."
+    ],
+    websiteItem1: ["Responsive layouts", "रिस्पॉन्सिव लेआउट", "रिस्पॉन्सिव लेआउट"],
+    websiteItem2: ["Business-focused pages", "व्यवसाय-केंद्रित पेज", "व्यवसाय-केंद्रित पृष्ठे"],
+    websiteItem3: ["Clear navigation", "आसान नेविगेशन", "सोपे नेव्हिगेशन"],
+    websiteItem4: ["Modern visual design", "आधुनिक दृश्य डिज़ाइन", "आधुनिक दृश्य रचना"],
+    websiteBenefit: [
+      "Present your business professionally online.",
+      "अपने व्यवसाय को ऑनलाइन पेशेवर रूप से प्रस्तुत करें।",
+      "तुमचा व्यवसाय ऑनलाइन व्यावसायिक पद्धतीने सादर करा."
+    ],
+    customSoftwareTitle: ["Custom Software", "कस्टम सॉफ्टवेयर", "कस्टम सॉफ्टवेअर"],
+    customSoftwareDescription: [
+      "Develop digital tools and systems around specific business requirements.",
+      "विशिष्ट व्यावसायिक ज़रूरतों के अनुसार डिजिटल टूल्स और सिस्टम विकसित करें।",
+      "विशिष्ट व्यावसायिक गरजांनुसार डिजिटल साधने आणि प्रणाली विकसित करा."
+    ],
+    softwareItem1: ["Business-specific systems", "व्यवसाय के अनुसार सिस्टम", "व्यवसायानुसार प्रणाली"],
+    softwareItem2: ["Custom functionality", "कस्टम सुविधाएँ", "सानुकूल सुविधा"],
+    softwareItem3: ["Workflow-focused tools", "वर्कफ़्लो आधारित टूल्स", "वर्कफ्लो आधारित साधने"],
+    softwareItem4: ["Practical digital solutions", "उपयोगी डिजिटल समाधान", "उपयुक्त डिजिटल उपाय"],
+    softwareBenefit: [
+      "Use digital systems designed around your needs.",
+      "अपनी ज़रूरतों के अनुसार बनाए गए डिजिटल सिस्टम का उपयोग करें।",
+      "तुमच्या गरजांनुसार तयार केलेल्या डिजिटल प्रणाली वापरा."
+    ],
+    servicesPhilosophyEyebrow: ["OUR PHILOSOPHY", "हमारा सिद्धांत", "आमचे तत्त्वज्ञान"],
+    servicesPurposeFirst: ["Technology should", "तकनीक को", "तंत्रज्ञानाने"],
+    servicesPurposeSecond: ["serve a purpose.", "उद्देश्य पूरा करना चाहिए।", "एक उद्देश साध्य केला पाहिजे."],
+    servicesPhilosophyQuote: [
+      "The right solution starts with the right understanding.",
+      "सही समाधान की शुरुआत सही समझ से होती है।",
+      "योग्य उपायाची सुरुवात योग्य समजुतीने होते."
+    ],
+    servicesPhilosophyDescription: [
+      "We focus on understanding business needs and choosing technology that delivers practical value.",
+      "हम व्यावसायिक ज़रूरतों को समझने और वास्तविक लाभ देने वाली तकनीक चुनने पर ध्यान देते हैं।",
+      "व्यावसायिक गरजा समजून घेणे आणि प्रत्यक्ष फायदा देणारे तंत्रज्ञान निवडणे यावर आम्ही लक्ष केंद्रित करतो."
+    ],
+    servicesContactEyebrow: ["LET'S CONNECT", "आइए जुड़ें", "चला जोडले जाऊया"],
+    servicesContactHeading: [
+      "Have a Project in Mind?",
+      "क्या आपके पास कोई प्रोजेक्ट है?",
+      "तुमच्या मनात एखादा प्रोजेक्ट आहे का?"
+    ],
+    servicesContactDescription: [
+      "Tell us about your business needs and let's explore a practical solution.",
+      "हमें अपनी व्यावसायिक ज़रूरतें बताएँ और एक उपयोगी समाधान पर चर्चा करें।",
+      "तुमच्या व्यावसायिक गरजा सांगा आणि उपयुक्त उपाय शोधूया."
+    ],
+    footerStudio: ["AUTOMATIONS & AI STUDIO", "ऑटोमेशन और AI स्टूडियो", "ऑटोमेशन आणि AI स्टुडिओ"],
+    footerTagline: [
+      "Your Growth Is Our Purpose.",
+      "आपकी प्रगति हमारा उद्देश्य है।",
+      "तुमची प्रगती हेच आमचे ध्येय आहे."
+    ],
+    footerLocation: [
+      "Nashik, Maharashtra, India",
+      "नाशिक, महाराष्ट्र, भारत",
+      "नाशिक, महाराष्ट्र, भारत"
+    ],
+
+    /* CONTACT PAGE */
+
+    contactPageTitle: [
+      "Contact Us | Taskfree Automations & AI Studio",
+      "संपर्क करें | Taskfree Automations & AI Studio",
+      "संपर्क साधा | Taskfree Automations & AI Studio"
+    ],
+    contactPageDescription: [
+      "Contact Taskfree Automations & AI Studio to discuss your business and technology requirements.",
+      "अपने व्यावसायिक और तकनीकी आवश्यकताओं पर चर्चा करने के लिए Taskfree से संपर्क करें।",
+      "तुमच्या व्यावसायिक आणि तांत्रिक गरजांबद्दल चर्चा करण्यासाठी Taskfree शी संपर्क साधा."
+    ],
+    contactHeroLabel: ["GET IN TOUCH", "संपर्क करें", "संपर्क साधा"],
+    contactHeroFirst: ["Let's Start", "आइए शुरू करें", "चला सुरुवात करूया"],
+    contactHeroSecond: ["a Conversation.", "बातचीत।", "संवाद."],
+    contactHeroDescription: [
+      "Tell us about your business needs, ideas or project. We would be glad to understand what you are looking to build.",
+      "हमें अपनी व्यावसायिक ज़रूरतों, विचारों या प्रोजेक्ट के बारे में बताएँ। हम आपकी योजना को समझना चाहेंगे।",
+      "तुमच्या व्यावसायिक गरजा, कल्पना किंवा प्रोजेक्टबद्दल आम्हाला सांगा. तुम्हाला काय तयार करायचे आहे हे समजून घेण्यास आम्हाला आनंद होईल."
+    ],
+    contactGetInTouch: ["Get in Touch", "संपर्क करें", "संपर्क साधा"],
+    contactBusinessEnquiries: ["Business Enquiries", "व्यावसायिक पूछताछ", "व्यावसायिक चौकशी"],
+    contactBusinessDescription: [
+      "For projects, collaborations and business-related questions, contact us by email.",
+      "प्रोजेक्ट, सहयोग और व्यावसायिक सवालों के लिए हमें ईमेल करें।",
+      "प्रोजेक्ट, सहकार्य आणि व्यावसायिक प्रश्नांसाठी आम्हाला ईमेल करा."
+    ],
+    contactBusinessEmail: ["Business Email", "व्यावसायिक ईमेल", "व्यावसायिक ईमेल"],
+    contactLocation: ["Location", "स्थान", "ठिकाण"],
+    contactAddress: ["Nashik, Maharashtra, India", "नाशिक, महाराष्ट्र, भारत", "नाशिक, महाराष्ट्र, भारत"],
+    contactPhilosophy: ["Our Philosophy", "हमारा सिद्धांत", "आमचे तत्त्वज्ञान"],
+    contactPhilosophyDescription: [
+      "We believe every good solution begins with understanding the real need.",
+      "हम मानते हैं कि हर अच्छे समाधान की शुरुआत वास्तविक ज़रूरत को समझने से होती है।",
+      "प्रत्येक चांगल्या उपायाची सुरुवात खरी गरज समजून घेण्यापासून होते, असा आमचा विश्वास आहे."
+    ],
+    contactProjectEnquiry: ["PROJECT ENQUIRY", "प्रोजेक्ट पूछताछ", "प्रोजेक्ट चौकशी"],
+    contactTellUs: ["Tell Us About Your Project", "अपने प्रोजेक्ट के बारे में बताएँ", "तुमच्या प्रोजेक्टबद्दल सांगा"],
+    contactFullName: ["Full Name", "पूरा नाम", "पूर्ण नाव"],
+    contactNamePlaceholder: ["Enter your full name", "अपना पूरा नाम लिखें", "तुमचे पूर्ण नाव लिहा"],
+    contactBusinessName: ["Business Name", "व्यवसाय का नाम", "व्यवसायाचे नाव"],
+    contactBusinessPlaceholder: ["Enter your business name", "अपने व्यवसाय का नाम लिखें", "तुमच्या व्यवसायाचे नाव लिहा"],
+    contactEmail: ["Email Address", "ईमेल पता", "ईमेल पत्ता"],
+    contactEmailPlaceholder: ["Enter your email address", "अपना ईमेल पता लिखें", "तुमचा ईमेल पत्ता लिहा"],
+    contactServiceRequired: ["Service Required", "आवश्यक सेवा", "आवश्यक सेवा"],
+    contactSelectService: ["Select a service", "सेवा चुनें", "सेवा निवडा"],
+    contactServiceBusiness: ["Business Process Automation", "व्यावसायिक प्रक्रिया ऑटोमेशन", "व्यवसाय प्रक्रिया ऑटोमेशन"],
+    contactServiceAI: ["AI Automation", "AI ऑटोमेशन", "AI ऑटोमेशन"],
+    contactServiceAgents: ["AI Agents", "AI एजेंट", "AI एजंट"],
+    contactServiceChatbots: ["AI Chatbots", "AI चैटबॉट", "AI चॅटबॉट"],
+    contactServiceVoice: ["AI Voice Agents", "AI वॉइस एजेंट", "AI व्हॉइस एजंट"],
+    contactServiceWhatsApp: ["WhatsApp Automation", "WhatsApp ऑटोमेशन", "WhatsApp ऑटोमेशन"],
+    contactServiceWebsite: ["Website Development", "वेबसाइट डेवलपमेंट", "वेबसाइट डेव्हलपमेंट"],
+    contactServiceSoftware: ["Custom Software", "कस्टम सॉफ्टवेयर", "कस्टम सॉफ्टवेअर"],
+    contactServiceOther: ["Other", "अन्य", "इतर"],
+    contactRequirements: ["Project Requirements", "प्रोजेक्ट की ज़रूरतें", "प्रोजेक्टच्या गरजा"],
+    contactMessagePlaceholder: [
+      "Tell us about your requirements...",
+      "अपनी ज़रूरतों के बारे में बताएँ...",
+      "तुमच्या गरजांबद्दल सांगा..."
+    ],
+    contactPrepareEmail: ["Prepare Email", "ईमेल तैयार करें", "ईमेल तयार करा"],
+    contactEmailNote: [
+      "Your email app will open so you can review and send your enquiry.",
+      "आपका ईमेल ऐप खुलेगा, जहाँ आप अपनी पूछताछ जाँचकर भेज सकते हैं।",
+      "तुमचे ईमेल अॅप उघडेल. तिथे तुम्ही चौकशी तपासून पाठवू शकता."
+    ],
+    contactEnquiryStatus: [
+      "Your enquiry is ready.",
+      "आपकी पूछताछ तैयार है।",
+      "तुमची चौकशी तयार आहे."
+    ],
+    contactEmailOpenStatus: [
+      "Open your email app to review and send the enquiry.",
+      "पूछताछ जाँचने और भेजने के लिए अपना ईमेल ऐप खोलें।",
+      "चौकशी तपासून पाठवण्यासाठी तुमचे ईमेल अॅप उघडा."
+    ]
+  };
+
+  const translations = {
+    en: {},
+    hi: {},
+    mr: {}
+  };
+
+  Object.keys(words).forEach(function (key) {
+    translations.en[key] = words[key][0];
+    translations.hi[key] = words[key][1];
+    translations.mr[key] = words[key][2];
+  });
+
+  let currentLanguage = "en";
+
+  function translate(key, language) {
+    const selected = language || currentLanguage;
+    const dictionary = translations[selected];
+
+    if (!dictionary || !Object.prototype.hasOwnProperty.call(dictionary, key)) {
+      console.warn("Taskfree translation missing:", key, selected);
+      return null;
+    }
+
+    return dictionary[key];
   }
-};
 
-/* =========================================
-   LANGUAGE STORAGE
-========================================= */
-
-function taskfreeGetSavedLanguage() {
-  try {
-    return sessionStorage.getItem(TASKFREE_LANGUAGE_KEY);
-  } catch (error) {
-    return null;
-  }
-}
-
-function taskfreeSaveLanguage(code) {
-  try {
-    sessionStorage.setItem(TASKFREE_LANGUAGE_KEY, code);
-  } catch (error) {
-    console.warn("Taskfree: Could not save language.");
-  }
-}
-
-/* =========================================
-   ORIGINAL TEXT BACKUP
-========================================= */
-
-function taskfreeRememberOriginalText() {
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    if (!element.hasAttribute("data-original-i18n")) {
-      element.setAttribute(
-        "data-original-i18n",
-        element.textContent
-      );
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-    if (!element.hasAttribute("data-original-placeholder")) {
-      element.setAttribute(
-        "data-original-placeholder",
-        element.getAttribute("placeholder") || ""
-      );
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
-    if (!element.hasAttribute("data-original-aria-label")) {
-      element.setAttribute(
-        "data-original-aria-label",
-        element.getAttribute("aria-label") || ""
-      );
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-title]").forEach(element => {
-    if (!element.hasAttribute("data-original-title")) {
-      element.setAttribute(
-        "data-original-title",
-        element.textContent
-      );
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-content]").forEach(element => {
-    if (!element.hasAttribute("data-original-content")) {
-      element.setAttribute(
-        "data-original-content",
-        element.getAttribute("content") || ""
-      );
-    }
-  });
-}
-
-/* =========================================
-   TRANSLATION HELPER
-========================================= */
-
-function taskfreeTranslate(key, code) {
-  const languageCode = code || taskfreeGetSavedLanguage() || "en";
-  const dictionary = TASKFREE_TRANSLATIONS[languageCode] || {};
-  const english = TASKFREE_TRANSLATIONS.en || {};
-
-  return dictionary[key] ?? english[key] ?? "";
-}
-
-window.taskfreeTranslate = taskfreeTranslate;
-
-/* =========================================
-   TRANSLATE CURRENT PAGE
-========================================= */
-
-function taskfreeTranslatePage(code) {
-  const dictionary = TASKFREE_TRANSLATIONS[code] || TASKFREE_TRANSLATIONS.en;
-  const english = TASKFREE_TRANSLATIONS.en;
-
-  taskfreeRememberOriginalText();
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.getAttribute("data-i18n");
-
-    if (dictionary[key] !== undefined) {
-      element.textContent = dictionary[key];
-    } else if (english[key] !== undefined) {
-      element.textContent = english[key];
-    } else {
-      element.textContent = element.getAttribute("data-original-i18n");
-      console.warn("Taskfree missing translation:", key, code);
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-    const key = element.getAttribute("data-i18n-placeholder");
-
-    if (dictionary[key] !== undefined) {
-      element.setAttribute("placeholder", dictionary[key]);
-    } else if (english[key] !== undefined) {
-      element.setAttribute("placeholder", english[key]);
-    } else {
-      element.setAttribute(
-        "placeholder",
-        element.getAttribute("data-original-placeholder")
-      );
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
-    const key = element.getAttribute("data-i18n-aria-label");
-
-    if (dictionary[key] !== undefined) {
-      element.setAttribute("aria-label", dictionary[key]);
-    } else if (english[key] !== undefined) {
-      element.setAttribute("aria-label", english[key]);
-    } else {
-      element.setAttribute(
-        "aria-label",
-        element.getAttribute("data-original-aria-label")
-      );
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-title]").forEach(element => {
-    const key = element.getAttribute("data-i18n-title");
-
-    if (dictionary[key] !== undefined) {
-      element.textContent = dictionary[key];
-    } else if (english[key] !== undefined) {
-      element.textContent = english[key];
-    } else {
-      element.textContent = element.getAttribute("data-original-title");
+  function applyTranslations(language) {
+    if (!languages[language]) {
+      console.warn("Unsupported Taskfree language:", language);
+      return;
     }
 
-    document.title = element.textContent;
-  });
+    currentLanguage = language;
 
-  document.querySelectorAll("[data-i18n-content]").forEach(element => {
-    const key = element.getAttribute("data-i18n-content");
+    document.documentElement.lang = language;
 
-    if (dictionary[key] !== undefined) {
-      element.setAttribute("content", dictionary[key]);
-    } else if (english[key] !== undefined) {
-      element.setAttribute("content", english[key]);
-    } else {
-      element.setAttribute(
-        "content",
-        element.getAttribute("data-original-content")
-      );
-    }
-  });
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+      const key = element.getAttribute("data-i18n");
+      const value = translate(key, language);
 
-  document.querySelectorAll("option[data-i18n]").forEach(option => {
-    const key = option.getAttribute("data-i18n");
-
-    if (dictionary[key] !== undefined) {
-      option.textContent = dictionary[key];
-    } else if (english[key] !== undefined) {
-      option.textContent = english[key];
-    }
-  });
-}
-
-/* =========================================
-   APPLY LANGUAGE
-========================================= */
-
-function taskfreeApplyLanguage(code) {
-  const language = TASKFREE_LANGUAGES.find(item => item.code === code);
-
-  if (!language) return;
-
-  taskfreeSaveLanguage(language.code);
-
-  document.documentElement.lang = language.code;
-  document.documentElement.dir = language.direction;
-
-  document.body.classList.toggle(
-    "language-rtl",
-    language.direction === "rtl"
-  );
-
-  taskfreeTranslatePage(language.code);
-
-  const overlay = document.getElementById("languageOverlay");
-
-  if (overlay) {
-    overlay.classList.add("hidden");
-  }
-
-  document.dispatchEvent(
-    new CustomEvent("taskfreeLanguageChanged", {
-      detail: {
-        language: language.code,
-        direction: language.direction
+      if (value !== null) {
+        element.textContent = value;
       }
-    })
-  );
-}
-
-/* =========================================
-   CREATE LANGUAGE SELECTOR
-========================================= */
-
-function taskfreeCreateLanguageSelector() {
-  let overlay = document.getElementById("languageOverlay");
-
-  if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.id = "languageOverlay";
-    overlay.className = "language-overlay hidden";
-
-    overlay.innerHTML = `
-      <div class="language-panel">
-        <h2 data-i18n="languageHeading">Select Your Language</h2>
-        <p data-i18n="languageDescription">
-          Choose your preferred language to continue.
-        </p>
-        <div class="language-grid" id="languageGrid"></div>
-      </div>
-    `;
-
-    document.body.appendChild(overlay);
-  }
-
-  let grid = document.getElementById("languageGrid");
-
-  if (!grid) {
-    grid = document.createElement("div");
-    grid.id = "languageGrid";
-    grid.className = "language-grid";
-    overlay.querySelector(".language-panel").appendChild(grid);
-  }
-
-  grid.innerHTML = "";
-
-  TASKFREE_LANGUAGES.forEach(language => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "language-option";
-    button.textContent = language.native;
-    button.setAttribute("lang", language.code);
-    button.setAttribute("dir", language.direction);
-    button.setAttribute("aria-label", language.native);
-
-    button.addEventListener("click", () => {
-      taskfreeApplyLanguage(language.code);
     });
 
-    grid.appendChild(button);
-  });
-}
+    document.querySelectorAll("[data-i18n-title]").forEach(function (element) {
+      const key = element.getAttribute("data-i18n-title");
+      const value = translate(key, language);
 
-/* =========================================
-   OPEN LANGUAGE SELECTOR
-========================================= */
+      if (value !== null) {
+        element.textContent = value;
+      }
+    });
 
-function taskfreeOpenLanguageSelector() {
-  const overlay = document.getElementById("languageOverlay");
+    document.querySelectorAll("[data-i18n-content]").forEach(function (element) {
+      const key = element.getAttribute("data-i18n-content");
+      const value = translate(key, language);
 
-  if (overlay) {
+      if (value !== null) {
+        element.setAttribute("content", value);
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
+      const key = element.getAttribute("data-i18n-placeholder");
+      const value = translate(key, language);
+
+      if (value !== null) {
+        element.setAttribute("placeholder", value);
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
+      const key = element.getAttribute("data-i18n-aria-label");
+      const value = translate(key, language);
+
+      if (value !== null) {
+        element.setAttribute("aria-label", value);
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-value]").forEach(function (element) {
+      const key = element.getAttribute("data-i18n-value");
+      const value = translate(key, language);
+
+      if (value !== null) {
+        element.textContent = value;
+      }
+    });
+
+    updateLanguageButtons();
+  }
+
+  function updateLanguageButtons() {
+    document.querySelectorAll(".language-option").forEach(function (button) {
+      const isActive = button.dataset.language === currentLanguage;
+
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  function buildLanguageSelector() {
+    const grid = document.getElementById("languageGrid");
+
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+    Object.keys(languages).forEach(function (code) {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "language-option";
+      button.dataset.language = code;
+
+      const strong = document.createElement("strong");
+      strong.textContent = languages[code].native;
+
+      const small = document.createElement("span");
+      small.textContent = languages[code].name;
+
+      button.appendChild(strong);
+      button.appendChild(small);
+
+      button.addEventListener("click", function () {
+        selectLanguage(code);
+      });
+
+      grid.appendChild(button);
+    });
+
+    updateLanguageButtons();
+  }
+
+  function openLanguageSelector() {
+    const overlay = document.getElementById("languageOverlay");
+
+    if (!overlay) return;
+
     overlay.classList.remove("hidden");
-  }
-}
+    document.body.style.overflow = "hidden";
 
-window.taskfreeOpenLanguageSelector = taskfreeOpenLanguageSelector;
+    const firstButton = overlay.querySelector(".language-option");
 
-/* =========================================
-   INITIALIZE
-========================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-  taskfreeCreateLanguageSelector();
-
-  const savedLanguage = taskfreeGetSavedLanguage();
-
-  const validLanguage = TASKFREE_LANGUAGES.some(
-    language => language.code === savedLanguage
-  );
-
-  if (validLanguage) {
-    taskfreeApplyLanguage(savedLanguage);
-  } else {
-    taskfreeOpenLanguageSelector();
-  }
-
-  document.addEventListener("click", event => {
-    const trigger = event.target.closest(".language-trigger");
-
-    if (trigger) {
-      event.preventDefault();
-      taskfreeOpenLanguageSelector();
+    if (firstButton) {
+      firstButton.focus();
     }
-  });
-});
+  }
+
+  function closeLanguageSelector() {
+    const overlay = document.getElementById("languageOverlay");
+
+    if (!overlay) return;
+
+    overlay.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function selectLanguage(language) {
+    if (!languages[language]) return;
+
+    applyTranslations(language);
+
+    try {
+      sessionStorage.setItem(STORAGE_KEY, language);
+    } catch (error) {
+      console.warn("Taskfree could not save language preference.", error);
+    }
+
+    closeLanguageSelector();
+  }
+
+  /* Public helper for dynamic messages */
+
+  window.taskfreeTranslate = function (key) {
+    return translate(key, currentLanguage);
+  };
+
+  window.taskfreeSetLanguage = selectLanguage;
+
+  window.taskfreeOpenLanguageSelector = openLanguageSelector;
+
+  window.taskfreeGetLanguage = function () {
+    return currentLanguage;
+  };
+
+  /* Initialise */
+
+  function initialiseLanguageSystem() {
+    buildLanguageSelector();
+
+    let savedLanguage = null;
+
+    try {
+      savedLanguage = sessionStorage.getItem(STORAGE_KEY);
+    } catch (error) {
+      console.warn("Taskfree could not read saved language.", error);
+    }
+
+    if (savedLanguage && languages[savedLanguage]) {
+      applyTranslations(savedLanguage);
+      closeLanguageSelector();
+    } else {
+      applyTranslations("en");
+      openLanguageSelector();
+    }
+
+    document.querySelectorAll(".language-trigger").forEach(function (trigger) {
+      trigger.addEventListener("click", function (event) {
+        event.preventDefault();
+        openLanguageSelector();
+      });
+    });
+
+    const overlay = document.getElementById("languageOverlay");
+
+    if (overlay) {
+      overlay.addEventListener("click", function (event) {
+        if (event.target === overlay && sessionStorage.getItem(STORAGE_KEY)) {
+          closeLanguageSelector();
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialiseLanguageSystem);
+  } else {
+    initialiseLanguageSystem();
+  }
+
+})();
