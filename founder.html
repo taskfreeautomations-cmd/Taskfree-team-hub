@@ -5,8 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050711">
-<title>Founder | Taskfree Automations & AI Studio</title>
-<meta name="description" content="Discover the founder, journey and vision behind Taskfree Automations & AI Studio.">
+
+<title data-i18n-title="founderPageTitle">Founder | Taskfree Automations & AI Studio</title>
+<meta name="description" data-i18n-content="founderPageDescription" content="Discover the founder, journey and vision behind Taskfree Automations & AI Studio.">
+
+<link rel="stylesheet" href="language.css">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -178,14 +181,17 @@ footer p{font-size:14px;margin:5px 0}
 
     <button class="menu" id="menuBtn"
       aria-label="Open navigation"
-      aria-expanded="false">☰</button>
+      data-i18n-aria-label="openNavigation"
+      aria-expanded="false"
+      aria-controls="navLinks">☰</button>
 
     <div class="links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a class="active" href="founder.html">Founder</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="about.html" data-i18n="navAboutShort">About</a>
+      <a href="services.html" data-i18n="navServices">Services</a>
+      <a class="active" href="founder.html" data-i18n="navFounderShort">Founder</a>
+      <a href="contact.html" data-i18n="navContactShort">Contact</a>
+      <a href="#" class="language-trigger" data-i18n="selectLanguage">🌐 Select Language</a>
     </div>
   </nav>
 </header>
@@ -196,30 +202,31 @@ footer p{font-size:14px;margin:5px 0}
   <div class="container hero-grid">
 
     <div>
-      <div class="eyebrow">Founder & Vision</div>
+      <div class="eyebrow" data-i18n="founderEyebrow">Founder & Vision</div>
 
-      <h1>The vision behind <span class="gradient">Taskfree.</span></h1>
+      <h1>
+        <span data-i18n="founderHeroFirst">The vision behind</span>
+        <span class="gradient" data-i18n="founderHeroSecond">Taskfree.</span>
+      </h1>
 
-      <p>
+      <p data-i18n="founderHeroDescription">
         Meet the founder of Taskfree Automations & AI Studio,
         built around a simple belief: technology should solve
         real problems and help businesses grow.
       </p>
 
       <div class="actions">
-        <a class="btn" href="#journey">Read the Journey</a>
-        <a class="btn outline" href="about.html">About Taskfree</a>
+        <a class="btn" href="#journey" data-i18n="readJourney">Read the Journey</a>
+        <a class="btn outline" href="about.html" data-i18n="aboutTaskfree">About Taskfree</a>
       </div>
     </div>
 
     <div class="profile">
       <div class="monogram">SS</div>
       <h2>Mr. Sharven Shinde</h2>
-      <div class="role">Founder & CEO</div>
-      <p style="margin-top:14px">
-        Taskfree Automations & AI Studio
-      </p>
-      <p>Nashik, Maharashtra, India</p>
+      <div class="role" data-i18n="founderRole">Founder & CEO</div>
+      <p style="margin-top:14px">Taskfree Automations & AI Studio</p>
+      <p data-i18n="footerLocation">Nashik, Maharashtra, India</p>
     </div>
 
   </div>
@@ -228,34 +235,34 @@ footer p{font-size:14px;margin:5px 0}
 <section id="journey">
   <div class="container">
 
-    <div class="section-label">The Beginning</div>
+    <div class="section-label" data-i18n="founderBeginning">The Beginning</div>
 
-    <h2>Where the idea began.</h2>
+    <h2 data-i18n="founderJourneyHeading">Where the idea began.</h2>
 
-    <p>
+    <p data-i18n="founderJourney1">
       The idea behind Taskfree began when Sharven was
       studying in the seventh standard.
     </p>
 
-    <p>
+    <p data-i18n="founderJourney2">
       During a visit to a busy restaurant, he noticed an
       employee repeatedly writing down customer names and
       calling them when tables became available.
     </p>
 
-    <p>
+    <p data-i18n="founderJourney3">
       Watching the same repetitive work happen again and
       again made him think about a better way to manage
       customer waiting lists and restaurant operations.
     </p>
 
-    <p>
+    <p data-i18n="founderJourney4">
       That observation became the starting point of his
       interest in business automation and intelligent
       technology.
     </p>
 
-    <p>
+    <p data-i18n="founderJourney5">
       Today, that idea is developing into Taskfree
       Automations & AI Studio, with the ambition of
       helping businesses work smarter.
@@ -267,22 +274,22 @@ footer p{font-size:14px;margin:5px 0}
 <section class="alt">
   <div class="container">
 
-    <div class="section-label">Founder’s Vision</div>
+    <div class="section-label" data-i18n="founderVisionLabel">Founder’s Vision</div>
 
-    <h2>Building for the future.</h2>
+    <h2 data-i18n="founderVisionHeading">Building for the future.</h2>
 
-    <div class="quote">
+    <div class="quote" data-i18n="footerTagline">
       Your Growth Is Our Purpose.
     </div>
 
-    <p style="margin-top:22px">
+    <p style="margin-top:22px" data-i18n="founderVision1">
       The vision of Taskfree is to become a globally
       recognised technology agency that businesses
       can trust for practical automation, intelligent
       systems and digital solutions.
     </p>
 
-    <p>
+    <p data-i18n="founderVision2">
       The goal is not simply to introduce more technology.
       It is to create solutions that make a meaningful
       difference in everyday business operations.
@@ -294,45 +301,41 @@ footer p{font-size:14px;margin:5px 0}
 <section>
   <div class="container">
 
-    <div class="section-label">Leadership Philosophy</div>
+    <div class="section-label" data-i18n="leadershipLabel">Leadership Philosophy</div>
 
-    <h2>Principles behind Taskfree.</h2>
+    <h2 data-i18n="leadershipHeading">Principles behind Taskfree.</h2>
 
     <div class="grid">
 
       <div class="card">
         <div class="number">01</div>
-        <h3>Business First</h3>
-        <p>
-          Understand the business before choosing
-          the technology.
+        <h3 data-i18n="leadershipBusinessFirst">Business First</h3>
+        <p data-i18n="leadershipBusinessFirstDesc">
+          Understand the business before choosing the technology.
         </p>
       </div>
 
       <div class="card">
         <div class="number">02</div>
-        <h3>Purposeful Innovation</h3>
-        <p>
-          Build solutions that solve real problems
-          instead of following technology trends.
+        <h3 data-i18n="leadershipInnovation">Purposeful Innovation</h3>
+        <p data-i18n="leadershipInnovationDesc">
+          Build solutions that solve real problems instead of following technology trends.
         </p>
       </div>
 
       <div class="card">
         <div class="number">03</div>
-        <h3>Customer Trust</h3>
-        <p>
-          Aim to build long-term relationships through
-          honesty, clear communication and reliable work.
+        <h3 data-i18n="leadershipTrust">Customer Trust</h3>
+        <p data-i18n="leadershipTrustDesc">
+          Aim to build long-term relationships through honesty, clear communication and reliable work.
         </p>
       </div>
 
       <div class="card">
         <div class="number">04</div>
-        <h3>Continuous Learning</h3>
-        <p>
-          Keep learning, improving and developing
-          better business solutions.
+        <h3 data-i18n="leadershipLearning">Continuous Learning</h3>
+        <p data-i18n="leadershipLearningDesc">
+          Keep learning, improving and developing better business solutions.
         </p>
       </div>
 
@@ -344,18 +347,18 @@ footer p{font-size:14px;margin:5px 0}
 <section class="alt">
   <div class="container">
 
-    <div class="section-label">Core Belief</div>
+    <div class="section-label" data-i18n="founderBeliefLabel">Core Belief</div>
 
-    <h2>Technology with purpose.</h2>
+    <h2 data-i18n="founderBeliefHeading">Technology with purpose.</h2>
 
     <div class="quote">
-      We don't automate everything.
-      <span class="gradient">
+      <span data-i18n="founderBeliefFirst">We don't automate everything.</span>
+      <span class="gradient" data-i18n="founderBeliefSecond">
         We automate what actually matters.
       </span>
     </div>
 
-    <p style="margin-top:22px">
+    <p style="margin-top:22px" data-i18n="founderBeliefDescription">
       Taskfree believes that not every problem needs AI.
       Sometimes a simpler process is the better solution.
       Technology should be selected according to the
@@ -368,17 +371,17 @@ footer p{font-size:14px;margin:5px 0}
 <section>
   <div class="container">
 
-    <div class="section-label">The Road Ahead</div>
+    <div class="section-label" data-i18n="founderRoadAhead">The Road Ahead</div>
 
-    <h2>From Nashik to the world.</h2>
+    <h2 data-i18n="founderRoadHeading">From Nashik to the world.</h2>
 
-    <p>
+    <p data-i18n="founderRoad1">
       Starting from Nashik, Maharashtra, the ambition
       is to build an internationally recognised agency
       that supports businesses across industries.
     </p>
 
-    <p>
+    <p data-i18n="founderRoad2">
       The long-term vision includes developing a strong
       team, building innovative business solutions and
       becoming a trusted name in the automation industry.
@@ -392,18 +395,20 @@ footer p{font-size:14px;margin:5px 0}
 
     <div class="cta">
 
-      <div class="section-label">Taskfree Automations & AI Studio</div>
+      <div class="section-label" data-i18n="founderCtaLabel">
+        Taskfree Automations & AI Studio
+      </div>
 
-      <h2>Explore the vision.</h2>
+      <h2 data-i18n="founderCtaHeading">Explore the vision.</h2>
 
-      <p>
+      <p data-i18n="founderCtaDescription">
         Discover the services and solutions behind
         Taskfree's business-first approach.
       </p>
 
       <div class="actions">
-        <a class="btn" href="services.html">Explore Services</a>
-        <a class="btn outline" href="contact.html">Contact Us</a>
+        <a class="btn" href="services.html" data-i18n="exploreServices">Explore Services</a>
+        <a class="btn outline" href="contact.html" data-i18n="navContact">Contact Us</a>
       </div>
 
     </div>
@@ -415,8 +420,8 @@ footer p{font-size:14px;margin:5px 0}
 
 <footer>
   <p><strong>Taskfree Automations & AI Studio</strong></p>
-  <p>Your Growth Is Our Purpose.</p>
-  <p>© 2026 Taskfree. All rights reserved.</p>
+  <p data-i18n="footerTagline">Your Growth Is Our Purpose.</p>
+  <p>© <span id="year">2026</span> Taskfree. <span data-i18n="allRightsReserved">All rights reserved.</span></p>
 </footer>
 
 <script>
@@ -428,7 +433,12 @@ menuBtn.addEventListener("click", function(){
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.textContent = open ? "✕" : "☰";
 });
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
+
+<script src="language.js" defer></script>
 
 </body>
 </html>
