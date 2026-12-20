@@ -1,3 +1,4 @@
+
 const TASKFREE_LANGUAGES = [
   { code: "en", native: "English", direction: "ltr" },
   { code: "mr", native: "मराठी", direction: "ltr" },
@@ -13,11 +14,28 @@ const TASKFREE_LANGUAGES = [
   { code: "te", native: "తెలుగు", direction: "ltr" }
 ];
 
-const TASKFREE_DEFAULT_LANGUAGE = "en";
 const TASKFREE_LANGUAGE_KEY = "taskfree_language";
 
+function taskfreeGetSavedLanguage() {
+  try {
+    return localStorage.getItem(TASKFREE_LANGUAGE_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+function taskfreeSaveLanguage(code) {
+  try {
+    localStorage.setItem(TASKFREE_LANGUAGE_KEY, code);
+  } catch (error) {
+    console.warn("Could not save language preference.");
+  }
+}
+
 function taskfreeApplyLanguage(code) {
-  const language = TASKFREE_LANGUAGES.find(item => item.code === code);
+  const language = TASKFREE_LANGUAGES.find(
+    item => item.code === code
+  );
 
   if (!language) return;
 
@@ -29,7 +47,13 @@ function taskfreeApplyLanguage(code) {
     language.direction === "rtl"
   );
 
-  localStorage.setItem(TASKFREE_LANGUAGE_KEY, language.code);
+  taskfreeSaveLanguage(language.code);
+
+  document.dispatchEvent(
+    new CustomEvent("taskfreeLanguageChanged", {
+      detail: { language: language.code }
+    })
+  );
 
   const overlay = document.getElementById("languageOverlay");
 
@@ -38,19 +62,36 @@ function taskfreeApplyLanguage(code) {
   }
 }
 
-function taskfreeShowLanguageSelector() {
-  const grid = document.getElementById("languageGrid");
-  const overlay = document.getElementById("languageOverlay");
+function taskfreeCreateLanguageSelector() {
+  let overlay = document.getElementById("languageOverlay");
 
-  if (!grid || !overlay) return;
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "languageOverlay";
+    overlay.className = "language-overlay hidden";
+
+    overlay.innerHTML = `
+      <div class="language-panel">
+        <h2>Select Your Language</h2>
+        <p>Choose your preferred language to continue.</p>
+        <div class="language-grid" id="languageGrid"></div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+  }
+
+  const grid = document.getElementById("languageGrid");
+
+  if (!grid) return;
 
   grid.innerHTML = "";
 
   TASKFREE_LANGUAGES.forEach(language => {
     const button = document.createElement("button");
 
-    button.className = "language-option";
     button.type = "button";
+    button.className = "language-option";
     button.textContent = language.native;
 
     button.addEventListener("click", () => {
@@ -59,16 +100,37 @@ function taskfreeShowLanguageSelector() {
 
     grid.appendChild(button);
   });
+}
 
-  overlay.classList.remove("hidden");
+function taskfreeOpenLanguageSelector() {
+  const overlay = document.getElementById("languageOverlay");
+
+  if (overlay) {
+    overlay.classList.remove("hidden");
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const savedLanguage = localStorage.getItem(TASKFREE_LANGUAGE_KEY);
 
-  if (savedLanguage) {
+  taskfreeCreateLanguageSelector();
+
+  const savedLanguage = taskfreeGetSavedLanguage();
+
+  const validLanguage = TASKFREE_LANGUAGES.some(
+    item => item.code === savedLanguage
+  );
+
+  if (validLanguage) {
     taskfreeApplyLanguage(savedLanguage);
   } else {
-    taskfreeShowLanguageSelector();
+    taskfreeOpenLanguageSelector();
   }
+
+  document.querySelectorAll(".language-trigger").forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      taskfreeOpenLanguageSelector();
+    });
+  });
+
 });
