@@ -5,17 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050711">
-<title>Our Services | Taskfree Automations & AI Studio</title>
-<meta name="description" content="Explore Taskfree's business automation, AI agents, chatbots, websites and custom software solutions.">
+
+<title data-i18n-title="servicesPageTitle">Our Services | Taskfree Automations & AI Studio</title>
+<meta name="description" data-i18n-content="servicesPageDescription" content="Explore Taskfree's business automation, AI agents, chatbots, websites and custom software solutions.">
 
 <link rel="stylesheet" href="language.css">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 :root{
   --bg:#050711;
@@ -27,10 +24,7 @@
   --border:rgba(255,255,255,.1);
 }
 
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:100px;
-}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 
 body{
   font-family:Arial,Helvetica,sans-serif;
@@ -39,16 +33,9 @@ body{
   line-height:1.65;
 }
 
-a{
-  color:inherit;
-  text-decoration:none;
-}
+a{color:inherit;text-decoration:none}
 
-.container{
-  width:90%;
-  max-width:1200px;
-  margin:auto;
-}
+.container{width:90%;max-width:1200px;margin:auto}
 
 header{
   position:sticky;
@@ -67,160 +54,71 @@ header{
   gap:15px;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.brand{display:flex;align-items:center;gap:12px}
 
 .logo{
-  width:45px;
-  height:45px;
-  display:grid;
-  place-items:center;
+  width:45px;height:45px;
+  display:grid;place-items:center;
   border-radius:13px;
   background:linear-gradient(135deg,var(--cyan),var(--purple));
-  color:#050711;
-  font-size:29px;
-  font-weight:900;
+  color:#050711;font-size:29px;font-weight:900;
 }
 
-.brand-name{
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:2px;
-}
+.brand-name{font-size:23px;font-weight:800;letter-spacing:2px}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1px}
 
-.brand-sub{
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:1px;
-}
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-
-nav a{
-  color:var(--muted);
-  font-size:14px;
-}
-
-nav a:hover,
-nav a.active{
-  color:var(--cyan);
-}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:var(--muted);font-size:14px}
+nav a:hover,nav a.active{color:var(--cyan)}
 
 .menu-btn{
-  display:none;
-  background:transparent;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:8px 14px;
-  font-size:22px;
-  cursor:pointer;
+  display:none;background:transparent;color:white;
+  border:1px solid var(--border);border-radius:8px;
+  padding:8px 14px;font-size:22px;cursor:pointer;
 }
 
 .btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:12px 22px;
-  border-radius:10px;
-  font-weight:700;
-  font-size:14px;
-  transition:transform .2s;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 22px;border-radius:10px;
+  font-weight:700;font-size:14px;transition:transform .2s;
 }
-
-.btn:hover{
-  transform:translateY(-3px);
-}
-
-.primary{
-  background:linear-gradient(110deg,var(--cyan),#7184ff);
-  color:#050711;
-}
-
-.secondary{
-  border:1px solid var(--border);
-  background:rgba(255,255,255,.03);
-}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:linear-gradient(110deg,var(--cyan),#7184ff);color:#050711}
+.secondary{border:1px solid var(--border);background:rgba(255,255,255,.03)}
 
 .hero{
   padding:85px 0 65px;
   background:
-  radial-gradient(ellipse at 85% 20%,
-  rgba(155,99,255,.18),transparent 45%),
-  radial-gradient(ellipse at 10% 50%,
-  rgba(50,216,255,.09),transparent 45%);
+  radial-gradient(ellipse at 85% 20%,rgba(155,99,255,.18),transparent 45%),
+  radial-gradient(ellipse at 10% 50%,rgba(50,216,255,.09),transparent 45%);
   border-bottom:1px solid var(--border);
 }
 
 .eyebrow{
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:15px;
+  color:var(--cyan);font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:15px;
 }
 
-h1{
-  font-size:clamp(44px,7vw,82px);
-  line-height:1.1;
-  letter-spacing:-2px;
-  margin-bottom:20px;
-}
+h1{font-size:clamp(44px,7vw,82px);line-height:1.1;letter-spacing:-2px;margin-bottom:20px}
 
 .gradient{
   background:linear-gradient(100deg,var(--cyan),#a583ff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
-.hero p{
-  color:var(--muted);
-  font-size:18px;
-  max-width:720px;
-}
+.hero p{color:var(--muted);font-size:18px;max-width:720px}
 
-.breadcrumb{
-  font-size:14px;
-  color:var(--muted);
-  margin-bottom:25px;
-}
+.breadcrumb{font-size:14px;color:var(--muted);margin-bottom:25px}
+.breadcrumb a{color:var(--cyan)}
 
-.breadcrumb a{
-  color:var(--cyan);
-}
+section{padding:65px 0}
 
-section{
-  padding:65px 0;
-}
-
-.service-nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:25px;
-}
-
+.service-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
 .service-nav a{
-  border:1px solid var(--border);
-  border-radius:30px;
-  padding:8px 15px;
-  color:var(--muted);
-  font-size:13px;
+  border:1px solid var(--border);border-radius:30px;
+  padding:8px 15px;color:var(--muted);font-size:13px;
 }
-
-.service-nav a:hover{
-  color:var(--cyan);
-  border-color:var(--cyan);
-}
+.service-nav a:hover{color:var(--cyan);border-color:var(--cyan)}
 
 .service-list{
   display:grid;
@@ -230,207 +128,74 @@ section{
 
 .service-card{
   background:linear-gradient(145deg,#111a2c,#0b1020);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:28px;
-  display:flex;
-  flex-direction:column;
+  border:1px solid var(--border);border-radius:18px;
+  padding:28px;display:flex;flex-direction:column;
   transition:border-color .2s,transform .2s;
 }
-
-.service-card:hover{
-  border-color:rgba(50,216,255,.4);
-  transform:translateY(-3px);
-}
+.service-card:hover{border-color:rgba(50,216,255,.4);transform:translateY(-3px)}
 
 .service-icon{
-  width:50px;
-  height:50px;
-  display:grid;
-  place-items:center;
-  border-radius:13px;
-  background:rgba(50,216,255,.09);
-  color:var(--cyan);
-  font-size:24px;
-  font-weight:700;
-  margin-bottom:20px;
+  width:50px;height:50px;display:grid;place-items:center;
+  border-radius:13px;background:rgba(50,216,255,.09);
+  color:var(--cyan);font-size:24px;font-weight:700;margin-bottom:20px;
 }
 
-.service-number{
-  color:var(--purple);
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:5px;
-}
-
-.service-card h2{
-  font-size:25px;
-  line-height:1.25;
-  margin-bottom:14px;
-}
-
-.service-card p{
-  color:var(--muted);
-  margin-bottom:15px;
-}
-
-.service-card h3{
-  font-size:16px;
-  margin:5px 0 8px;
-}
-
-.service-card ul{
-  padding-left:20px;
-  color:var(--muted);
-  margin-bottom:20px;
-}
-
-.service-card li{
-  margin-bottom:5px;
-}
+.service-number{color:var(--purple);font-size:12px;letter-spacing:2px;margin-bottom:5px}
+.service-card h2{font-size:25px;line-height:1.25;margin-bottom:14px}
+.service-card p{color:var(--muted);margin-bottom:15px}
+.service-card h3{font-size:16px;margin:5px 0 8px}
+.service-card ul{padding-left:20px;color:var(--muted);margin-bottom:20px}
+.service-card li{margin-bottom:5px}
 
 .benefit{
-  border-left:2px solid var(--cyan);
-  padding:8px 14px;
-  background:rgba(50,216,255,.04);
-  margin-bottom:20px;
+  border-left:2px solid var(--cyan);padding:8px 14px;
+  background:rgba(50,216,255,.04);margin-bottom:20px;
 }
+.benefit strong{color:var(--cyan)}
+.service-card .btn{align-self:flex-start;margin-top:auto}
 
-.benefit strong{
-  color:var(--cyan);
-}
-
-.service-card .btn{
-  align-self:flex-start;
-  margin-top:auto;
-}
-
-.approach{
-  background:#080c18;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-}
-
-.approach h2,
-.contact h2{
-  font-size:clamp(30px,4vw,46px);
-  line-height:1.2;
-  margin-bottom:15px;
-}
-
-.approach p,
-.contact p{
-  color:var(--muted);
-  max-width:720px;
-  margin-bottom:20px;
-}
+.approach{background:#080c18;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.approach h2,.contact h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin-bottom:15px}
+.approach p,.contact p{color:var(--muted);max-width:720px;margin-bottom:20px}
 
 .contact-box{
-  padding:40px;
-  border-radius:20px;
+  padding:40px;border-radius:20px;
   border:1px solid rgba(155,99,255,.3);
   background:
-  radial-gradient(circle at top right,
-  rgba(155,99,255,.15),transparent 55%),
+  radial-gradient(circle at top right,rgba(155,99,255,.15),transparent 55%),
   var(--panel);
 }
 
-footer{
-  background:#070a13;
-  border-top:1px solid var(--border);
-  padding:35px 0 20px;
-}
-
-.footer-grid{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:25px;
-}
-
-footer h3{
-  margin-bottom:12px;
-}
-
-footer a,
-footer p{
-  color:var(--muted);
-  font-size:14px;
-}
-
-footer a{
-  display:block;
-  margin-bottom:7px;
-}
-
-footer a:hover{
-  color:var(--cyan);
-}
-
-.footer-bottom{
-  border-top:1px solid var(--border);
-  margin-top:25px;
-  padding-top:15px;
-  color:var(--muted);
-  font-size:12px;
-}
+footer{background:#070a13;border-top:1px solid var(--border);padding:35px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer h3{margin-bottom:12px}
+footer a,footer p{color:var(--muted);font-size:14px}
+footer a{display:block;margin-bottom:7px}
+footer a:hover{color:var(--cyan)}
+.footer-bottom{border-top:1px solid var(--border);margin-top:25px;padding-top:15px;color:var(--muted);font-size:12px}
 
 @media(max-width:1000px){
-  .menu-btn{
-    display:block;
-  }
-
+  .menu-btn{display:block}
   nav{
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:12px 5% 20px;
-    background:#080c18;
+    display:none;position:absolute;top:100%;left:0;width:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:12px 5% 20px;background:#080c18;
     border-bottom:1px solid var(--border);
   }
-
-  nav.open{
-    display:flex;
-  }
-
-  nav a{
-    padding:12px;
-  }
+  nav.open{display:flex}
+  nav a{padding:12px}
 }
 
 @media(max-width:700px){
-  .hero{
-    padding:50px 0 35px;
-  }
-
-  section{
-    padding:40px 0;
-  }
-
-  .service-list,
-  .footer-grid{
-    grid-template-columns:1fr;
-  }
-
-  .service-card,
-  .contact-box{
-    padding:22px;
-  }
-
-  .brand-name{
-    font-size:20px;
-  }
+  .hero{padding:50px 0 35px}
+  section{padding:40px 0}
+  .service-list,.footer-grid{grid-template-columns:1fr}
+  .service-card,.contact-box{padding:22px}
+  .brand-name{font-size:20px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *{
-    scroll-behavior:auto!important;
-    transition:none!important;
-  }
+  *{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
@@ -451,16 +216,17 @@ footer a:hover{
   <button class="menu-btn"
     id="menuBtn"
     aria-label="Toggle navigation"
+    data-i18n-aria-label="toggleNavigation"
     aria-expanded="false"
     aria-controls="mainNav">☰</button>
 
   <nav id="mainNav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="services.html" class="active">Services</a>
-    <a href="founder.html">Founder & CEO</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="#" class="language-trigger">🌐 Select Language</a>
+    <a href="index.html" data-i18n="navHome">Home</a>
+    <a href="about.html" data-i18n="navAbout">About Us</a>
+    <a href="services.html" class="active" data-i18n="navServices">Services</a>
+    <a href="founder.html" data-i18n="navFounder">Founder & CEO</a>
+    <a href="contact.html" data-i18n="navContact">Contact Us</a>
+    <a href="#" class="language-trigger" data-i18n="selectLanguage">🌐 Select Language</a>
   </nav>
 
 </div>
@@ -472,30 +238,32 @@ footer a:hover{
 <div class="container">
 
   <div class="breadcrumb">
-    <a href="index.html">Home</a> / Services
+    <a href="index.html" data-i18n="navHome">Home</a>
+    <span data-i18n="breadcrumbServices"> / Services</span>
   </div>
 
-  <div class="eyebrow">Taskfree Solutions</div>
+  <div class="eyebrow" data-i18n="servicesEyebrow">Taskfree Solutions</div>
 
-  <h1>Our <span class="gradient">Services</span></h1>
+  <h1>
+    <span data-i18n="servicesHeroFirst">Our</span>
+    <span class="gradient" data-i18n="servicesHeroSecond">Services</span>
+  </h1>
 
-  <p>
-    Practical technology solutions designed
-    around real business challenges.
-    From workflow automation to intelligent
-    digital systems, we focus on what
+  <p data-i18n="servicesHeroDescription">
+    Practical technology solutions designed around real business challenges.
+    From workflow automation to intelligent digital systems, we focus on what
     your business actually needs.
   </p>
 
   <div class="service-nav">
-    <a href="#business-automation">Business Automation</a>
-    <a href="#ai-automation">AI Automation</a>
-    <a href="#ai-agents">AI Agents</a>
-    <a href="#ai-chatbots">AI Chatbots</a>
-    <a href="#voice-agents">Voice Agents</a>
-    <a href="#whatsapp">WhatsApp</a>
-    <a href="#websites">Websites</a>
-    <a href="#custom-software">Software</a>
+    <a href="#business-automation" data-i18n="serviceNavBusiness">Business Automation</a>
+    <a href="#ai-automation" data-i18n="serviceNavAI">AI Automation</a>
+    <a href="#ai-agents" data-i18n="serviceNavAgents">AI Agents</a>
+    <a href="#ai-chatbots" data-i18n="serviceNavChatbots">AI Chatbots</a>
+    <a href="#voice-agents" data-i18n="serviceNavVoice">Voice Agents</a>
+    <a href="#whatsapp" data-i18n="serviceNavWhatsApp">WhatsApp</a>
+    <a href="#websites" data-i18n="serviceNavWebsites">Websites</a>
+    <a href="#custom-software" data-i18n="serviceNavSoftware">Software</a>
   </div>
 
 </div>
@@ -503,278 +271,158 @@ footer a:hover{
 
 <section>
 <div class="container">
-
 <div class="service-list">
 
 <article class="service-card" id="business-automation">
-
   <div class="service-icon">↻</div>
-  <div class="service-number">SERVICE 01</div>
-
-  <h2>Business Process Automation</h2>
-
-  <p>
-    Reduce repetitive manual work by
-    connecting business tools and
-    automating routine processes.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber01">SERVICE 01</div>
+  <h2 data-i18n="businessAutomationTitle">Business Process Automation</h2>
+  <p data-i18n="businessAutomationDescription">Reduce repetitive manual work by connecting business tools and automating routine processes.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Workflow automation</li>
-    <li>Automatic data entry</li>
-    <li>Application integrations</li>
-    <li>Notifications and reporting</li>
+    <li data-i18n="businessAutomationItem1">Workflow automation</li>
+    <li data-i18n="businessAutomationItem2">Automatic data entry</li>
+    <li data-i18n="businessAutomationItem3">Application integrations</li>
+    <li data-i18n="businessAutomationItem4">Notifications and reporting</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Save time and reduce repetitive work.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="businessAutomationBenefit">Save time and reduce repetitive work.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 <article class="service-card" id="ai-automation">
-
   <div class="service-icon">✦</div>
-  <div class="service-number">SERVICE 02</div>
-
-  <h2>AI Automation</h2>
-
-  <p>
-    Introduce AI into business workflows
-    where intelligent processing can
-    provide meaningful value.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber02">SERVICE 02</div>
+  <h2 data-i18n="aiAutomationTitle">AI Automation</h2>
+  <p data-i18n="aiAutomationDescription">Introduce AI into business workflows where intelligent processing can provide meaningful value.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Document processing</li>
-    <li>Email classification</li>
-    <li>Information extraction</li>
-    <li>AI-assisted workflows</li>
+    <li data-i18n="aiAutomationItem1">Document processing</li>
+    <li data-i18n="aiAutomationItem2">Email classification</li>
+    <li data-i18n="aiAutomationItem3">Information extraction</li>
+    <li data-i18n="aiAutomationItem4">AI-assisted workflows</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Reduce manual processing and
-    improve workflow efficiency.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="aiAutomationBenefit">Reduce manual processing and improve workflow efficiency.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 <article class="service-card" id="ai-agents">
-
   <div class="service-icon">◎</div>
-  <div class="service-number">SERVICE 03</div>
-
-  <h2>AI Agents</h2>
-
-  <p>
-    Business-specific digital agents
-    designed to assist with defined
-    tasks and multi-step workflows.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber03">SERVICE 03</div>
+  <h2 data-i18n="aiAgentsTitle">AI Agents</h2>
+  <p data-i18n="aiAgentsDescription">Business-specific digital agents designed to assist with defined tasks and multi-step workflows.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Business research assistance</li>
-    <li>Task management support</li>
-    <li>Information processing</li>
-    <li>Multi-step workflow assistance</li>
+    <li data-i18n="aiAgentsItem1">Business research assistance</li>
+    <li data-i18n="aiAgentsItem2">Task management support</li>
+    <li data-i18n="aiAgentsItem3">Information processing</li>
+    <li data-i18n="aiAgentsItem4">Multi-step workflow assistance</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Support teams with routine tasks
-    while keeping people in control.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="aiAgentsBenefit">Support teams with routine tasks while keeping people in control.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 <article class="service-card" id="ai-chatbots">
-
   <div class="service-icon">▤</div>
-  <div class="service-number">SERVICE 04</div>
-
-  <h2>AI Chatbots</h2>
-
-  <p>
-    Create digital customer assistance
-    systems that answer common questions
-    and collect business enquiries.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber04">SERVICE 04</div>
+  <h2 data-i18n="aiChatbotsTitle">AI Chatbots</h2>
+  <p data-i18n="aiChatbotsDescription">Create digital customer assistance systems that answer common questions and collect business enquiries.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Website chatbots</li>
-    <li>Customer enquiry assistance</li>
-    <li>Frequently asked questions</li>
-    <li>Lead collection</li>
+    <li data-i18n="aiChatbotsItem1">Website chatbots</li>
+    <li data-i18n="aiChatbotsItem2">Customer enquiry assistance</li>
+    <li data-i18n="aiChatbotsItem3">Frequently asked questions</li>
+    <li data-i18n="aiChatbotsItem4">Lead collection</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Improve customer communication
-    and reduce repetitive enquiries.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="aiChatbotsBenefit">Improve customer communication and reduce repetitive enquiries.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 <article class="service-card" id="voice-agents">
-
   <div class="service-icon">≋</div>
-  <div class="service-number">SERVICE 05</div>
-
-  <h2>AI Voice Agents</h2>
-
-  <p>
-    Voice-based assistance designed
-    to support business calls,
-    bookings and customer enquiries.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber05">SERVICE 05</div>
+  <h2 data-i18n="voiceAgentsTitle">AI Voice Agents</h2>
+  <p data-i18n="voiceAgentsDescription">Voice-based assistance designed to support business calls, bookings and customer enquiries.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Incoming-call assistance</li>
-    <li>Appointment enquiries</li>
-    <li>Booking information collection</li>
-    <li>Human handover workflows</li>
+    <li data-i18n="voiceAgentsItem1">Incoming-call assistance</li>
+    <li data-i18n="voiceAgentsItem2">Appointment enquiries</li>
+    <li data-i18n="voiceAgentsItem3">Booking information collection</li>
+    <li data-i18n="voiceAgentsItem4">Human handover workflows</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Help businesses manage incoming
-    calls more efficiently.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="voiceAgentsBenefit">Help businesses manage incoming calls more efficiently.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 <article class="service-card" id="whatsapp">
-
   <div class="service-icon">◉</div>
-  <div class="service-number">SERVICE 06</div>
-
-  <h2>WhatsApp Automation</h2>
-
-  <p>
-    Simplify customer communication
-    through business messaging,
-    booking assistance and reminders.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber06">SERVICE 06</div>
+  <h2 data-i18n="whatsappAutomationTitle">WhatsApp Automation</h2>
+  <p data-i18n="whatsappAutomationDescription">Simplify customer communication through business messaging, booking assistance and reminders.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Booking enquiries</li>
-    <li>Appointment reminders</li>
-    <li>Customer notifications</li>
-    <li>Business messaging workflows</li>
+    <li data-i18n="whatsappItem1">Booking enquiries</li>
+    <li data-i18n="whatsappItem2">Appointment reminders</li>
+    <li data-i18n="whatsappItem3">Customer notifications</li>
+    <li data-i18n="whatsappItem4">Business messaging workflows</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Organise customer communication
-    and reduce manual messaging.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="whatsappBenefit">Organise customer communication and reduce manual messaging.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 <article class="service-card" id="websites">
-
   <div class="service-icon">&lt;/&gt;</div>
-  <div class="service-number">SERVICE 07</div>
-
-  <h2>Website Development</h2>
-
-  <p>
-    Professional, mobile-friendly
-    websites designed to present
-    your business and its services.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber07">SERVICE 07</div>
+  <h2 data-i18n="websiteDevelopmentTitle">Website Development</h2>
+  <p data-i18n="websiteDevelopmentDescription">Professional, mobile-friendly websites designed to present your business and its services.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Business websites</li>
-    <li>Corporate websites</li>
-    <li>Landing pages</li>
-    <li>Website integrations</li>
+    <li data-i18n="websiteItem1">Business websites</li>
+    <li data-i18n="websiteItem2">Corporate websites</li>
+    <li data-i18n="websiteItem3">Landing pages</li>
+    <li data-i18n="websiteItem4">Website integrations</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Build a professional online
-    presence for your business.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="websiteBenefit">Build a professional online presence for your business.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 <article class="service-card" id="custom-software">
-
   <div class="service-icon">▦</div>
-  <div class="service-number">SERVICE 08</div>
-
-  <h2>Custom Software & Business Solutions</h2>
-
-  <p>
-    Business-specific digital systems
-    designed around your operational
-    requirements and workflows.
-  </p>
-
-  <h3>Key capabilities</h3>
-
+  <div class="service-number" data-i18n="serviceNumber08">SERVICE 08</div>
+  <h2 data-i18n="customSoftwareTitle">Custom Software & Business Solutions</h2>
+  <p data-i18n="customSoftwareDescription">Business-specific digital systems designed around your operational requirements and workflows.</p>
+  <h3 data-i18n="keyCapabilities">Key capabilities</h3>
   <ul>
-    <li>Custom business dashboards</li>
-    <li>Internal management systems</li>
-    <li>Business-specific software</li>
-    <li>System integrations</li>
+    <li data-i18n="softwareItem1">Custom business dashboards</li>
+    <li data-i18n="softwareItem2">Internal management systems</li>
+    <li data-i18n="softwareItem3">Business-specific software</li>
+    <li data-i18n="softwareItem4">System integrations</li>
   </ul>
-
   <div class="benefit">
-    <strong>Business benefit</strong><br>
-    Bring business operations
-    together in a more organised system.
+    <strong data-i18n="businessBenefit">Business benefit</strong><br>
+    <span data-i18n="softwareBenefit">Bring business operations together in a more organised system.</span>
   </div>
-
-  <a href="contact.html" class="btn secondary">
-    Discuss Your Project →
-  </a>
-
+  <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
 </div>
@@ -784,26 +432,19 @@ footer a:hover{
 <section class="approach">
 <div class="container">
 
-  <div class="eyebrow">Our Philosophy</div>
+  <div class="eyebrow" data-i18n="servicesPhilosophyEyebrow">Our Philosophy</div>
 
   <h2>
-    Technology with
-    <span class="gradient">Purpose.</span>
+    <span data-i18n="servicesPurposeFirst">Technology with</span>
+    <span class="gradient" data-i18n="servicesPurposeSecond">Purpose.</span>
   </h2>
 
-  <p>
-    We don't automate everything.
-    We automate what actually matters.
-  </p>
+  <p data-i18n="servicesPhilosophyQuote">We don't automate everything. We automate what actually matters.</p>
 
-  <p>
-    Taskfree starts by understanding
-    your business before recommending
-    a solution. Sometimes traditional
-    automation is enough. Sometimes AI
-    can provide additional value.
-    Our focus is practical technology,
-    not technology for its own sake.
+  <p data-i18n="servicesPhilosophyDescription">
+    Taskfree starts by understanding your business before recommending a solution.
+    Sometimes traditional automation is enough. Sometimes AI can provide additional value.
+    Our focus is practical technology, not technology for its own sake.
   </p>
 
 </div>
@@ -814,20 +455,16 @@ footer a:hover{
 
   <div class="contact-box">
 
-    <div class="eyebrow">Start a Conversation</div>
+    <div class="eyebrow" data-i18n="servicesContactEyebrow">Start a Conversation</div>
 
-    <h2>Have a Business Challenge?</h2>
+    <h2 data-i18n="servicesContactHeading">Have a Business Challenge?</h2>
 
-    <p>
-      Let's explore the right solution
-      for your business. Project scope
-      and capabilities depend on your
-      specific requirements.
+    <p data-i18n="servicesContactDescription">
+      Let's explore the right solution for your business. Project scope and
+      capabilities depend on your specific requirements.
     </p>
 
-    <a href="contact.html" class="btn primary">
-      Discuss Your Project →
-    </a>
+    <a href="contact.html" class="btn primary" data-i18n="discussProject">Discuss Your Project →</a>
 
   </div>
 
@@ -843,22 +480,22 @@ footer a:hover{
 
     <div>
       <h3>TASKFREE</h3>
-      <p>Automations & AI Studio</p>
-      <p>Your Growth Is Our Purpose.</p>
-      <p>Nashik, Maharashtra, India</p>
+      <p data-i18n="footerStudio">Automations & AI Studio</p>
+      <p data-i18n="footerTagline">Your Growth Is Our Purpose.</p>
+      <p data-i18n="footerLocation">Nashik, Maharashtra, India</p>
     </div>
 
     <div>
-      <h3>Company</h3>
-      <a href="about.html">About Us</a>
-      <a href="founder.html">Founder & CEO</a>
-      <a href="contact.html">Contact Us</a>
+      <h3 data-i18n="footerCompany">Company</h3>
+      <a href="about.html" data-i18n="navAbout">About Us</a>
+      <a href="founder.html" data-i18n="navFounder">Founder & CEO</a>
+      <a href="contact.html" data-i18n="navContact">Contact Us</a>
     </div>
 
     <div>
-      <h3>Quick Links</h3>
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
+      <h3 data-i18n="footerQuickLinks">Quick Links</h3>
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="services.html" data-i18n="navServices">Services</a>
     </div>
 
   </div>
@@ -866,7 +503,7 @@ footer a:hover{
   <div class="footer-bottom">
     © <span id="year"></span>
     Taskfree Automations & AI Studio.
-    All rights reserved.
+    <span data-i18n="allRightsReserved">All rights reserved.</span>
   </div>
 
 </div>
