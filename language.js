@@ -14,23 +14,29 @@ const TASKFREE_LANGUAGES = [
   { code: "te", native: "తెలుగు", direction: "ltr" }
 ];
 
-const TASKFREE_LANGUAGE_KEY = "taskfree_language";
+const TASKFREE_LANGUAGE_KEY = "taskfree_language_session";
+
+/* GET LANGUAGE FOR CURRENT BROWSING SESSION */
 
 function taskfreeGetSavedLanguage() {
   try {
-    return localStorage.getItem(TASKFREE_LANGUAGE_KEY);
+    return sessionStorage.getItem(TASKFREE_LANGUAGE_KEY);
   } catch (error) {
     return null;
   }
 }
 
+/* SAVE LANGUAGE FOR CURRENT BROWSING SESSION */
+
 function taskfreeSaveLanguage(code) {
   try {
-    localStorage.setItem(TASKFREE_LANGUAGE_KEY, code);
+    sessionStorage.setItem(TASKFREE_LANGUAGE_KEY, code);
   } catch (error) {
-    console.warn("Could not save language preference.");
+    console.warn("Could not save session language.");
   }
 }
+
+/* APPLY LANGUAGE */
 
 function taskfreeApplyLanguage(code) {
   const language = TASKFREE_LANGUAGES.find(
@@ -51,7 +57,10 @@ function taskfreeApplyLanguage(code) {
 
   document.dispatchEvent(
     new CustomEvent("taskfreeLanguageChanged", {
-      detail: { language: language.code }
+      detail: {
+        language: language.code,
+        direction: language.direction
+      }
     })
   );
 
@@ -61,6 +70,8 @@ function taskfreeApplyLanguage(code) {
     overlay.classList.add("hidden");
   }
 }
+
+/* CREATE LANGUAGE SELECTOR */
 
 function taskfreeCreateLanguageSelector() {
   let overlay = document.getElementById("languageOverlay");
@@ -93,6 +104,8 @@ function taskfreeCreateLanguageSelector() {
     button.type = "button";
     button.className = "language-option";
     button.textContent = language.native;
+    button.setAttribute("lang", language.code);
+    button.setAttribute("dir", language.direction);
 
     button.addEventListener("click", () => {
       taskfreeApplyLanguage(language.code);
@@ -102,6 +115,8 @@ function taskfreeCreateLanguageSelector() {
   });
 }
 
+/* OPEN LANGUAGE SELECTOR */
+
 function taskfreeOpenLanguageSelector() {
   const overlay = document.getElementById("languageOverlay");
 
@@ -109,6 +124,8 @@ function taskfreeOpenLanguageSelector() {
     overlay.classList.remove("hidden");
   }
 }
+
+/* INITIALIZE WEBSITE LANGUAGE */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -126,11 +143,15 @@ document.addEventListener("DOMContentLoaded", () => {
     taskfreeOpenLanguageSelector();
   }
 
+  /* LANGUAGE BUTTON IN NAVIGATION */
+
   document.querySelectorAll(".language-trigger").forEach(button => {
+
     button.addEventListener("click", event => {
       event.preventDefault();
       taskfreeOpenLanguageSelector();
     });
+
   });
 
 });
