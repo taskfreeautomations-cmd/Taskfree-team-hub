@@ -1,4 +1,41 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>Contact Us | Taskfree Automations & AI Studio</title>
+<meta name="description" content="Contact Taskfree for business automation, AI agents and digital solutions.">
+
+<link rel="stylesheet" href="language.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#050711;color:#f1f5ff;
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:100;
+  background:#050711;border-bottom:1px solid #26324b;
+}
+.nav{
+  max-width:1200px;margin:auto;padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#36d9ff}
+.links{display:flex;gap:22px;align-items:center}
+.links a{font-size:14px;color:#b7c3d9}
+.links a:hover,.links .active{color:#38d9ff}
+.menu{
+  display:none;background:#111a30;color:white;
+  border:1px solid #35405a;border-radius:8px;
+  padding:8px 14px;font-size:20px;cursor:pointer;
+}
+.container{max-width:1120px;margin:auto}
 .hero{
   padding:85px 24px 65px;
   background:
@@ -90,6 +127,7 @@ footer p{font-size:14px;margin:5px 0}
       <a href="services.html">Services</a>
       <a href="founder.html">Founder</a>
       <a class="active" href="contact.html">Contact</a>
+      <a href="#" class="language-trigger">🌐 Select Language</a>
     </div>
   </nav>
 </header>
@@ -218,6 +256,8 @@ document.getElementById("enquiryForm").addEventListener("submit", function(e){
   window.location.href = mailLink;
 });
 </script>
+
+<script src="language.js" defer></script>
 
 </body>
 </html>
