@@ -7,7 +7,9 @@
 <meta name="theme-color" content="#050711">
 
 <title data-i18n-title="servicesPageTitle">Our Services | Taskfree Automations & AI Studio</title>
-<meta name="description" data-i18n-content="servicesPageDescription" content="Explore Taskfree's business automation, AI agents, chatbots, websites and custom software solutions.">
+<meta name="description"
+data-i18n-content="servicesPageDescription"
+content="Explore Taskfree's business automation, AI agents, chatbots, websites and custom software solutions.">
 
 <link rel="stylesheet" href="language.css">
 
@@ -24,7 +26,10 @@
   --border:rgba(255,255,255,.1);
 }
 
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
 
 body{
   font-family:Arial,Helvetica,sans-serif;
@@ -35,7 +40,11 @@ body{
 
 a{color:inherit;text-decoration:none}
 
-.container{width:90%;max-width:1200px;margin:auto}
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
 
 header{
   position:sticky;
@@ -54,71 +63,152 @@ header{
   gap:15px;
 }
 
-.brand{display:flex;align-items:center;gap:12px}
-
-.logo{
-  width:45px;height:45px;
-  display:grid;place-items:center;
-  border-radius:13px;
-  background:linear-gradient(135deg,var(--cyan),var(--purple));
-  color:#050711;font-size:29px;font-weight:900;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.brand-name{font-size:23px;font-weight:800;letter-spacing:2px}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1px}
+.logo{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#050711;
+  font-size:29px;
+  font-weight:900;
+}
 
-nav{display:flex;align-items:center;gap:22px}
-nav a{color:var(--muted);font-size:14px}
-nav a:hover,nav a.active{color:var(--cyan)}
+.brand-name{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.brand-sub{
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+nav a{
+  color:var(--muted);
+  font-size:14px;
+}
+
+nav a:hover,
+nav a.active{
+  color:var(--cyan);
+}
 
 .menu-btn{
-  display:none;background:transparent;color:white;
-  border:1px solid var(--border);border-radius:8px;
-  padding:8px 14px;font-size:22px;cursor:pointer;
+  display:none;
+  background:transparent;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 14px;
+  font-size:22px;
+  cursor:pointer;
 }
 
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:12px 22px;border-radius:10px;
-  font-weight:700;font-size:14px;transition:transform .2s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:14px;
+  transition:transform .2s;
 }
+
 .btn:hover{transform:translateY(-3px)}
-.primary{background:linear-gradient(110deg,var(--cyan),#7184ff);color:#050711}
-.secondary{border:1px solid var(--border);background:rgba(255,255,255,.03)}
+
+.primary{
+  background:linear-gradient(110deg,var(--cyan),#7184ff);
+  color:#050711;
+}
+
+.secondary{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+}
 
 .hero{
   padding:85px 0 65px;
   background:
-  radial-gradient(ellipse at 85% 20%,rgba(155,99,255,.18),transparent 45%),
-  radial-gradient(ellipse at 10% 50%,rgba(50,216,255,.09),transparent 45%);
+    radial-gradient(ellipse at 85% 20%,rgba(155,99,255,.18),transparent 45%),
+    radial-gradient(ellipse at 10% 50%,rgba(50,216,255,.09),transparent 45%);
   border-bottom:1px solid var(--border);
 }
 
 .eyebrow{
-  color:var(--cyan);font-size:12px;font-weight:700;
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:15px;
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:15px;
 }
 
-h1{font-size:clamp(44px,7vw,82px);line-height:1.1;letter-spacing:-2px;margin-bottom:20px}
+h1{
+  font-size:clamp(44px,7vw,82px);
+  line-height:1.1;
+  letter-spacing:-2px;
+  margin-bottom:20px;
+}
 
 .gradient{
   background:linear-gradient(100deg,var(--cyan),#a583ff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 
-.hero p{color:var(--muted);font-size:18px;max-width:720px}
+.hero p{
+  color:var(--muted);
+  font-size:18px;
+  max-width:720px;
+}
 
-.breadcrumb{font-size:14px;color:var(--muted);margin-bottom:25px}
+.breadcrumb{
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
 .breadcrumb a{color:var(--cyan)}
 
 section{padding:65px 0}
 
-.service-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
-.service-nav a{
-  border:1px solid var(--border);border-radius:30px;
-  padding:8px 15px;color:var(--muted);font-size:13px;
+.service-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
 }
-.service-nav a:hover{color:var(--cyan);border-color:var(--cyan)}
+
+.service-nav a{
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:8px 15px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.service-nav a:hover{
+  color:var(--cyan);
+  border-color:var(--cyan);
+}
 
 .service-list{
   display:grid;
@@ -128,60 +218,158 @@ section{padding:65px 0}
 
 .service-card{
   background:linear-gradient(145deg,#111a2c,#0b1020);
-  border:1px solid var(--border);border-radius:18px;
-  padding:28px;display:flex;flex-direction:column;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
   transition:border-color .2s,transform .2s;
 }
-.service-card:hover{border-color:rgba(50,216,255,.4);transform:translateY(-3px)}
 
-.service-icon{
-  width:50px;height:50px;display:grid;place-items:center;
-  border-radius:13px;background:rgba(50,216,255,.09);
-  color:var(--cyan);font-size:24px;font-weight:700;margin-bottom:20px;
+.service-card:hover{
+  border-color:rgba(50,216,255,.4);
+  transform:translateY(-3px);
 }
 
-.service-number{color:var(--purple);font-size:12px;letter-spacing:2px;margin-bottom:5px}
-.service-card h2{font-size:25px;line-height:1.25;margin-bottom:14px}
-.service-card p{color:var(--muted);margin-bottom:15px}
-.service-card h3{font-size:16px;margin:5px 0 8px}
-.service-card ul{padding-left:20px;color:var(--muted);margin-bottom:20px}
+.service-icon{
+  width:50px;
+  height:50px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:rgba(50,216,255,.09);
+  color:var(--cyan);
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.service-number{
+  color:var(--purple);
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.service-card h2{
+  font-size:25px;
+  line-height:1.25;
+  margin-bottom:14px;
+}
+
+.service-card p{
+  color:var(--muted);
+  margin-bottom:15px;
+}
+
+.service-card h3{
+  font-size:16px;
+  margin:5px 0 8px;
+}
+
+.service-card ul{
+  padding-left:20px;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
 .service-card li{margin-bottom:5px}
 
 .benefit{
-  border-left:2px solid var(--cyan);padding:8px 14px;
-  background:rgba(50,216,255,.04);margin-bottom:20px;
+  border-left:2px solid var(--cyan);
+  padding:8px 14px;
+  background:rgba(50,216,255,.04);
+  margin-bottom:20px;
 }
-.benefit strong{color:var(--cyan)}
-.service-card .btn{align-self:flex-start;margin-top:auto}
 
-.approach{background:#080c18;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.approach h2,.contact h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin-bottom:15px}
-.approach p,.contact p{color:var(--muted);max-width:720px;margin-bottom:20px}
+.benefit strong{color:var(--cyan)}
+
+.service-card .btn{
+  align-self:flex-start;
+  margin-top:auto;
+}
+
+.approach{
+  background:#080c18;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.approach h2,
+.contact h2{
+  font-size:clamp(30px,4vw,46px);
+  line-height:1.2;
+  margin-bottom:15px;
+}
+
+.approach p,
+.contact p{
+  color:var(--muted);
+  max-width:720px;
+  margin-bottom:20px;
+}
 
 .contact-box{
-  padding:40px;border-radius:20px;
+  padding:40px;
+  border-radius:20px;
   border:1px solid rgba(155,99,255,.3);
   background:
-  radial-gradient(circle at top right,rgba(155,99,255,.15),transparent 55%),
-  var(--panel);
+    radial-gradient(circle at top right,rgba(155,99,255,.15),transparent 55%),
+    var(--panel);
 }
 
-footer{background:#070a13;border-top:1px solid var(--border);padding:35px 0 20px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer{
+  background:#070a13;
+  border-top:1px solid var(--border);
+  padding:35px 0 20px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:25px;
+}
+
 footer h3{margin-bottom:12px}
-footer a,footer p{color:var(--muted);font-size:14px}
-footer a{display:block;margin-bottom:7px}
+
+footer a,
+footer p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+footer a{
+  display:block;
+  margin-bottom:7px;
+}
+
 footer a:hover{color:var(--cyan)}
-.footer-bottom{border-top:1px solid var(--border);margin-top:25px;padding-top:15px;color:var(--muted);font-size:12px}
+
+.footer-bottom{
+  border-top:1px solid var(--border);
+  margin-top:25px;
+  padding-top:15px;
+  color:var(--muted);
+  font-size:12px;
+}
 
 @media(max-width:1000px){
   .menu-btn{display:block}
+
   nav{
-    display:none;position:absolute;top:100%;left:0;width:100%;
-    flex-direction:column;align-items:stretch;gap:0;
-    padding:12px 5% 20px;background:#080c18;
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:12px 5% 20px;
+    background:#080c18;
     border-bottom:1px solid var(--border);
   }
+
   nav.open{display:flex}
   nav a{padding:12px}
 }
@@ -189,13 +377,25 @@ footer a:hover{color:var(--cyan)}
 @media(max-width:700px){
   .hero{padding:50px 0 35px}
   section{padding:40px 0}
-  .service-list,.footer-grid{grid-template-columns:1fr}
-  .service-card,.contact-box{padding:22px}
+
+  .service-list,
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+
+  .service-card,
+  .contact-box{
+    padding:22px;
+  }
+
   .brand-name{font-size:20px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important;transition:none!important}
+  *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -209,7 +409,7 @@ footer a:hover{color:var(--cyan)}
     <div class="logo">T</div>
     <div>
       <div class="brand-name">TASKFREE</div>
-      <div class="brand-sub">AUTOMATIONS & AI STUDIO</div>
+      <div class="brand-sub" data-i18n="brandSub">AUTOMATIONS & AI STUDIO</div>
     </div>
   </a>
 
@@ -273,6 +473,7 @@ footer a:hover{color:var(--cyan)}
 <div class="container">
 <div class="service-list">
 
+<!-- SERVICE 01 -->
 <article class="service-card" id="business-automation">
   <div class="service-icon">↻</div>
   <div class="service-number" data-i18n="serviceNumber01">SERVICE 01</div>
@@ -292,6 +493,7 @@ footer a:hover{color:var(--cyan)}
   <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
+<!-- SERVICE 02 -->
 <article class="service-card" id="ai-automation">
   <div class="service-icon">✦</div>
   <div class="service-number" data-i18n="serviceNumber02">SERVICE 02</div>
@@ -311,6 +513,7 @@ footer a:hover{color:var(--cyan)}
   <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
+<!-- SERVICE 03 -->
 <article class="service-card" id="ai-agents">
   <div class="service-icon">◎</div>
   <div class="service-number" data-i18n="serviceNumber03">SERVICE 03</div>
@@ -330,6 +533,7 @@ footer a:hover{color:var(--cyan)}
   <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
+<!-- SERVICE 04 -->
 <article class="service-card" id="ai-chatbots">
   <div class="service-icon">▤</div>
   <div class="service-number" data-i18n="serviceNumber04">SERVICE 04</div>
@@ -349,6 +553,7 @@ footer a:hover{color:var(--cyan)}
   <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
+<!-- SERVICE 05 -->
 <article class="service-card" id="voice-agents">
   <div class="service-icon">≋</div>
   <div class="service-number" data-i18n="serviceNumber05">SERVICE 05</div>
@@ -368,6 +573,7 @@ footer a:hover{color:var(--cyan)}
   <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
+<!-- SERVICE 06 -->
 <article class="service-card" id="whatsapp">
   <div class="service-icon">◉</div>
   <div class="service-number" data-i18n="serviceNumber06">SERVICE 06</div>
@@ -387,6 +593,7 @@ footer a:hover{color:var(--cyan)}
   <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
+<!-- SERVICE 07 -->
 <article class="service-card" id="websites">
   <div class="service-icon">&lt;/&gt;</div>
   <div class="service-number" data-i18n="serviceNumber07">SERVICE 07</div>
@@ -406,6 +613,7 @@ footer a:hover{color:var(--cyan)}
   <a href="contact.html" class="btn secondary" data-i18n="discussProject">Discuss Your Project →</a>
 </article>
 
+<!-- SERVICE 08 -->
 <article class="service-card" id="custom-software">
   <div class="service-icon">▦</div>
   <div class="service-number" data-i18n="serviceNumber08">SERVICE 08</div>
@@ -515,6 +723,7 @@ const mainNav = document.getElementById("mainNav");
 
 menuBtn.addEventListener("click",function(){
   const open = mainNav.classList.toggle("open");
+
   menuBtn.setAttribute("aria-expanded",String(open));
   menuBtn.textContent = open ? "✕" : "☰";
 });
