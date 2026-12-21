@@ -92,16 +92,22 @@ section{padding:65px 24px}
   border-radius:24px;
   text-align:center;
 }
-.monogram{
-  width:110px;height:110px;
-  margin:0 auto 22px;
-  display:flex;align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:linear-gradient(135deg,#1e4261,#40306a);
-  border:2px solid #4bd8ff;
-  font-size:40px;font-weight:800;
+
+/* FOUNDER PHOTO */
+.founder-photo{
+  display:block;
+  width:100%;
+  max-width:320px;
+  aspect-ratio:1 / 1;
+  height:auto;
+  margin:0 auto 24px;
+  object-fit:cover;
+  object-position:center 30%;
+  border-radius:16px;
+  border:1px solid #354568;
+  box-shadow:0 12px 35px rgba(0,0,0,.3);
 }
+
 .role{
   color:#42d8ff;
   font-size:13px;font-weight:700;
@@ -154,6 +160,7 @@ footer{
   padding:30px 24px;text-align:center;
 }
 footer p{font-size:14px;margin:5px 0}
+
 @media(max-width:760px){
   .menu{display:block}
   .links{
@@ -169,6 +176,12 @@ footer p{font-size:14px;margin:5px 0}
   section{padding:45px 20px}
   h1{letter-spacing:-2px}
   .card,.cta,.profile{padding:22px}
+  .founder-photo{
+    width:100%;
+    max-width:320px;
+    aspect-ratio:1 / 1;
+    height:auto;
+  }
 }
 </style>
 </head>
@@ -224,7 +237,14 @@ footer p{font-size:14px;margin:5px 0}
     </div>
 
     <div class="profile">
-      <div class="monogram">SS</div>
+
+      <img
+        class="founder-photo"
+        src="file_00000000b9e081f4aaf03be8b64baac0.png"
+        alt="Mr. Sharven Shinde, Founder and CEO of Taskfree Automations & AI Studio"
+        loading="eager"
+      >
+
       <h2>Mr. Sharven Shinde</h2>
       <div class="role" data-i18n="founderRole">Founder & CEO</div>
       <p style="margin-top:14px">Taskfree Automations & AI Studio</p>
