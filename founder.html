@@ -7,313 +7,422 @@
 <meta name="theme-color" content="#050711">
 
 <title>Founder | Sharven Shinde | Taskfree Automations & AI Studio</title>
-<meta name="description" content="Discover the journey of Sharven Shinde, founder of Taskfree Automations & AI Studio. Founded in 2025, Taskfree was built with a mission to solve real business problems through technology and automation.">
+<meta name="description" content="Discover the journey and vision behind Taskfree Automations & AI Studio.">
 
 <link rel="stylesheet" href="language.css">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-
-body{
-  background:#050711;
-  color:#f1f5ff;
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-a{text-decoration:none;color:inherit}
-
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(5,7,17,.96);
-  border-bottom:1px solid #222b40;
-  backdrop-filter:blur(16px);
+html {
+  scroll-behavior: smooth;
 }
 
-.nav{
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:16px 24px;
+body {
+  background: #050711;
+  color: #f5f6ff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
 }
 
-.logo{
-  font-size:25px;
-  font-weight:800;
-  letter-spacing:-1px;
-  color:#fff;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.logo span{color:#36d9ff}
-
-.links{
-  display:flex;
-  gap:22px;
-  align-items:center;
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
 }
 
-.links a{
-  font-size:14px;
-  color:#b7c3d9;
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(5,7,17,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nav-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  color: white;
+}
+
+.logo span {
+  color: #9989ff;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.links a,
+.language-trigger {
+  color: #c4c6d6;
+  font-size: 13px;
+  transition: .2s;
 }
 
 .links a:hover,
-.links .active{color:#38d9ff}
-
-.menu{
-  display:none;
-  background:#111a30;
-  color:white;
-  border:1px solid #35405a;
-  border-radius:8px;
-  padding:8px 14px;
-  font-size:20px;
-  cursor:pointer;
+.links a.active {
+  color: #a99cff;
 }
 
-.container{
-  max-width:1120px;
-  margin:auto;
+.language-trigger {
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 9px;
+  background: #111526;
+  cursor: pointer;
 }
 
-.hero{
-  padding:90px 24px 75px;
+.menu {
+  display: none;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #111526;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.hero {
+  padding: 100px 0 70px;
   background:
-    radial-gradient(ellipse at 15% 10%,#102d48 0%,transparent 45%),
-    radial-gradient(ellipse at 90% 35%,#251747 0%,transparent 40%);
-  border-bottom:1px solid #20283b;
+    radial-gradient(ellipse at 75% 15%, rgba(107,83,255,.18), transparent 42%),
+    radial-gradient(ellipse at 10% 80%, rgba(31,107,255,.10), transparent 40%);
 }
 
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:40px;
-  align-items:center;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 55px;
 }
 
-.eyebrow,
-.section-label{
-  color:#40d9ff;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:16px;
+.eyebrow {
+  display: inline-block;
+  color: #a99aff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
 }
 
-h1{
-  font-size:clamp(44px,6vw,76px);
-  line-height:1.1;
-  letter-spacing:-3px;
-  margin-bottom:22px;
+.hero h1 {
+  max-width: 720px;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
 }
 
-.gradient{
-  background:linear-gradient(90deg,#37d9ff,#9b83ff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+.hero p {
+  max-width: 680px;
+  color: #b8bbcc;
+  font-size: 16px;
 }
 
-h2{
-  font-size:clamp(30px,4vw,48px);
-  line-height:1.2;
-  letter-spacing:-1.5px;
-  margin-bottom:20px;
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
 }
 
-h3{
-  font-size:23px;
-  line-height:1.3;
-  margin-bottom:12px;
+.btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
 }
 
-p{
-  color:#b5c1d7;
-  font-size:17px;
-  margin-bottom:16px;
+.btn-primary {
+  background: #7865f5;
+  color: white;
 }
 
-.hero p{font-size:19px}
-
-section{padding:65px 24px}
-
-.alt{background:#090e1b}
-
-.profile{
-  padding:35px;
-  background:linear-gradient(145deg,#14243b,#14132b);
-  border:1px solid #354568;
-  border-radius:24px;
-  text-align:center;
+.btn-secondary {
+  border: 1px solid rgba(255,255,255,.18);
+  color: #e5e5f1;
 }
 
-/* SQUARE FOUNDER PHOTO */
-.founder-photo{
-  display:block;
-  width:100%;
-  max-width:320px;
-  aspect-ratio:1 / 1;
-  height:auto;
-  margin:0 auto 24px;
-  object-fit:cover;
-  object-position:center 30%;
-  border-radius:16px;
-  border:1px solid #354568;
-  box-shadow:0 12px 35px rgba(0,0,0,.3);
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-.role{
-  color:#42d8ff;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
+.profile {
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #151a2d, #0c1020);
+  text-align: center;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:22px;
-  margin-top:28px;
+.founder-photo {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 22px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.15);
 }
 
-.card{
-  background:linear-gradient(145deg,#10182a,#0a1020);
-  border:1px solid #26324b;
-  border-radius:18px;
-  padding:28px;
+.profile h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
 }
 
-.number{
-  color:#43d8ff;
-  font-size:14px;
-  font-weight:700;
-  letter-spacing:2px;
-  margin-bottom:14px;
+.profile .role {
+  color: #a99aff;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.quote{
-  border-left:3px solid #43d8ff;
-  background:linear-gradient(100deg,#10243a,#15152e);
-  border-radius:0 16px 16px 0;
-  padding:32px;
-  margin-top:24px;
-  font-size:clamp(25px,4vw,42px);
-  font-weight:700;
-  line-height:1.3;
+.profile .company,
+.profile .location {
+  color: #aeb2c5;
+  font-size: 12px;
+  margin-top: 7px;
 }
 
-.timeline{
-  display:grid;
-  gap:22px;
-  margin-top:30px;
+.section {
+  padding: 80px 0;
+  border-top: 1px solid rgba(255,255,255,.06);
 }
 
-.timeline-card{
-  position:relative;
-  background:linear-gradient(145deg,#10182a,#0a1020);
-  border:1px solid #26324b;
-  border-left:3px solid #43d8ff;
-  border-radius:16px;
-  padding:28px;
+.section-heading {
+  max-width: 760px;
+  margin-bottom: 30px;
 }
 
-.timeline-year{
-  color:#43d8ff;
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin-bottom:10px;
+.section-heading h2 {
+  font-size: clamp(29px, 4vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -1px;
 }
 
-.timeline-card h3{margin-bottom:12px}
-
-.timeline-card p:last-child{margin-bottom:0}
-
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px;
-  margin-top:24px;
+.section p {
+  max-width: 900px;
+  color: #b9bdcd;
+  margin: 0 0 17px;
+  font-size: 15px;
 }
 
-.btn{
-  display:inline-block;
-  padding:13px 23px;
-  border-radius:9px;
-  font-weight:700;
-  background:linear-gradient(100deg,#31d5ff,#7c8bff);
-  color:#06101f;
+.quote {
+  margin-top: 28px;
+  padding: 23px 25px;
+  border-left: 3px solid #8876ff;
+  border-radius: 0 12px 12px 0;
+  background: #111629;
+  color: #e5e1ff;
+  font-size: 19px;
+  font-weight: 700;
 }
 
-.outline{
-  background:transparent;
-  border:1px solid #53617c;
-  color:#eef4ff;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 25px;
 }
 
-.cta{
-  border:1px solid #334366;
-  border-radius:22px;
-  padding:36px;
-  background:linear-gradient(120deg,#10243b,#1d1736);
+.card {
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  background: #0e1323;
 }
 
-footer{
-  border-top:1px solid #26324b;
-  padding:30px 24px;
-  text-align:center;
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #e8e6ff;
 }
 
-footer p{
-  font-size:14px;
-  margin:5px 0;
+.card p {
+  font-size: 14px;
+  margin: 0;
 }
 
-@media(max-width:760px){
-  .menu{display:block}
+.timeline {
+  position: relative;
+  margin-top: 35px;
+  padding-left: 25px;
+  border-left: 2px solid rgba(137,119,255,.4);
+}
 
-  .links{
-    display:none;
-    position:absolute;
-    top:65px;
-    left:0;
-    right:0;
-    background:#0b1120;
-    padding:20px 24px;
-    flex-direction:column;
-    align-items:flex-start;
-    border-bottom:1px solid #29334a;
+.timeline-item {
+  position: relative;
+  padding: 0 0 38px 22px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #9584ff;
+  box-shadow: 0 0 15px rgba(149,132,255,.5);
+}
+
+.timeline-year {
+  color: #a99aff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.timeline-item h3 {
+  font-size: 21px;
+  margin: 5px 0;
+}
+
+.timeline-item h4 {
+  color: #d8d5f5;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.timeline-item p {
+  font-size: 14px;
+}
+
+.cta {
+  margin: 70px auto;
+  padding: 55px 30px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(120,101,245,.2), transparent 65%),
+    #0d1222;
+}
+
+.cta h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-bottom: 12px;
+}
+
+.cta p {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  color: #b9bdcd;
+  font-size: 14px;
+}
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #9398ad;
+  font-size: 12px;
+  text-align: center;
+}
+
+footer strong {
+  color: #e5e5f5;
+}
+
+@media (max-width: 850px) {
+  .links {
+    gap: 13px;
   }
 
-  .links.open{display:flex}
+  .links a {
+    font-size: 12px;
+  }
 
-  .hero-grid,
-  .grid{grid-template-columns:1fr}
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
 
-  .hero{padding:60px 20px 45px}
+  .profile {
+    max-width: 390px;
+  }
+}
 
-  section{padding:45px 20px}
+@media (max-width: 700px) {
+  .nav-inner {
+    min-height: 68px;
+  }
 
-  h1{letter-spacing:-2px}
+  .menu {
+    display: block;
+  }
 
-  .card,
-  .cta,
-  .profile,
-  .timeline-card{padding:22px}
+  .links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    padding: 22px 5%;
+    background: #0b1020;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-  .founder-photo{
-    width:100%;
-    max-width:320px;
-    aspect-ratio:1 / 1;
-    height:auto;
+  .links.open {
+    display: flex;
+  }
+
+  .links a,
+  .language-trigger {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .language-trigger {
+    padding: 11px 12px;
+  }
+
+  .hero {
+    padding: 70px 0 50px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile {
+    padding: 24px;
+  }
+
+  .cta {
+    margin: 45px auto;
   }
 }
 </style>
@@ -321,355 +430,215 @@ footer p{
 
 <body>
 
-<header>
-  <nav class="nav">
+<header class="nav">
+  <div class="container nav-inner">
 
-    <a class="logo" href="index.html">Task<span>free</span></a>
+    <a href="index.html" class="logo">
+      TASKFREE<span>.</span>
+    </a>
 
-    <div class="brand-sub" data-i18n="brandSub">
-      AUTOMATIONS & AI STUDIO
-    </div>
+    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
 
-    <button class="menu"
-      id="menuBtn"
-      aria-label="Open navigation"
-      data-i18n-aria-label="openNavigation"
-      aria-expanded="false"
-      aria-controls="navLinks">☰</button>
-
-    <div class="links" id="navLinks">
+    <nav class="links" id="navLinks">
       <a href="index.html" data-i18n="navHome">Home</a>
-      <a href="about.html" data-i18n="navAboutShort">About</a>
+      <a href="about.html" data-i18n="navAbout">About Us</a>
       <a href="services.html" data-i18n="navServices">Services</a>
-      <a class="active" href="founder.html" data-i18n="navFounderShort">Founder</a>
-      <a href="contact.html" data-i18n="navContactShort">Contact</a>
-      <a href="#" class="language-trigger" data-i18n="selectLanguage">🌐 Select Language</a>
-    </div>
+      <a href="founder.html" class="active" data-i18n="navFounder">Founder & CEO</a>
+      <a href="contact.html" data-i18n="navContact">Contact Us</a>
+      <button class="language-trigger" type="button" data-i18n="selectLanguage">
+        🌐 Select Language
+      </button>
+    </nav>
 
-  </nav>
+  </div>
 </header>
 
 <main>
 
-<!-- FOUNDER INTRODUCTION -->
-<div class="hero">
+<section class="hero">
   <div class="container hero-grid">
 
     <div>
-      <div class="eyebrow">Founder & CEO</div>
+      <span class="eyebrow" data-i18n="founderLabel">Founder & CEO</span>
 
-      <h1>
-        The vision behind
-        <span class="gradient">Taskfree.</span>
-      </h1>
+      <h1 data-i18n="heroTitle">The vision behind Taskfree.</h1>
 
-      <p>
-        Meet Sharven Shinde, the founder of Taskfree Automations
-        & AI Studio. His journey began in 2025, at the age of 13,
-        with an ambition to build a company at a young age and
-        solve real problems through technology.
+      <p data-i18n="heroDescription">
+        Meet Sharven Shinde, the founder of Taskfree Automations & AI Studio.
+        His journey began in 2025, at the age of 13, with an ambition to build
+        a company at a young age and solve real problems through technology.
       </p>
 
-      <div class="actions">
-        <a class="btn" href="#journey">Read the Journey</a>
-        <a class="btn outline" href="about.html">About Taskfree</a>
+      <div class="hero-buttons">
+        <a href="#beginning" class="btn btn-primary" data-i18n="readJourney">
+          Read the Journey
+        </a>
+
+        <a href="about.html" class="btn btn-secondary" data-i18n="aboutTaskfree">
+          About Taskfree
+        </a>
       </div>
     </div>
 
     <div class="profile">
-
       <img
-        class="founder-photo"
         src="file_00000000b9e081f4aaf03be8b64baac0.png"
-        alt="Mr. Sharven Shinde, Founder and CEO of Taskfree Automations & AI Studio"
-        loading="eager"
+        alt="Sharven Shinde"
+        class="founder-photo"
       >
 
-      <h2>Mr. Sharven Shinde</h2>
-
-      <div class="role">Founder & CEO</div>
-
-      <p style="margin-top:14px">
+      <h2 data-i18n="profileName">Mr. Sharven Shinde</h2>
+      <div class="role" data-i18n="profileRole">Founder & CEO</div>
+      <div class="company" data-i18n="profileCompany">
         Taskfree Automations & AI Studio
-      </p>
-
-      <p>Nashik, Maharashtra, India</p>
-
-    </div>
-
-  </div>
-</div>
-
-<!-- THE BEGINNING -->
-<section id="journey">
-  <div class="container">
-
-    <div class="section-label">The Beginning</div>
-
-    <h2>A company founded with a purpose.</h2>
-
-    <p>
-      Taskfree Automations & AI Studio was founded in 2025,
-      when Sharven Shinde was just 13 years old. He had an
-      ambition to build his own company at a young age.
-      But he also wanted that company to stand for something
-      meaningful: solving problems that people and businesses
-      should not have to face repeatedly.
-    </p>
-
-    <p>
-      His interest in automation was shaped by real-world
-      business problems. During a visit to a crowded restaurant,
-      he noticed an employee repeatedly writing down customer
-      names and calling them when tables became available.
-      The same manual task was being repeated again and again.
-    </p>
-
-    <p>
-      Another problem that caught his attention involved
-      large business email workloads. He considered how a person
-      responsible for hundreds or even thousands of emails
-      could be expected to complete that work within a single
-      day. It made him think about how repetitive tasks could
-      be handled more efficiently.
-    </p>
-
-    <p>
-      These experiences helped shape an important belief:
-      technology should not exist just to look advanced.
-      It should help people overcome real difficulties and
-      make everyday work easier.
-    </p>
-
-  </div>
-</section>
-
-<!-- LEARNING AND FIRST EXPERIMENTS -->
-<section class="alt">
-  <div class="container">
-
-    <div class="section-label">Learning & Experimentation</div>
-
-    <h2>Learning how to build solutions.</h2>
-
-    <p>
-      After starting Taskfree, Sharven began learning about
-      AI automation and the different tools used to create
-      automation systems. He explored how these tools worked
-      and how they could be connected to build useful solutions.
-    </p>
-
-    <p>
-      He moved from learning into practical experimentation.
-      He created several small working automations, explored
-      different tools, and also tried building more complex
-      automation systems.
-    </p>
-
-    <p>
-      He also learned from podcasts and conversations featuring
-      people who had already established themselves in the
-      automation industry. Their experiences helped him
-      understand the industry, its possibilities, and the
-      work involved in building an automation business.
-    </p>
-
-  </div>
-</section>
-
-<!-- THE PAUSE AND LEARNING PERIOD -->
-<section>
-  <div class="container">
-
-    <div class="section-label">A Decision to Improve</div>
-
-    <h2>Knowing when to learn more.</h2>
-
-    <p>
-      The first month brought challenges. Sharven was unable
-      to find customers, and he also recognised that he needed
-      deeper knowledge before taking on real customer
-      requirements.
-    </p>
-
-    <p>
-      He did not want a business owner to approach him with
-      a requirement that he could not properly deliver.
-      Instead of accepting work before feeling prepared,
-      he decided to pause and focus on learning.
-    </p>
-
-    <p>
-      Over the following year, he dedicated himself to
-      understanding automation systems more deeply: how
-      complete systems work, how different components connect,
-      and how practical solutions can be designed around
-      business requirements.
-    </p>
-
-    <div class="quote">
-      Learning more before promising more.
+      </div>
+      <div class="location" data-i18n="profileLocation">
+        Nashik, Maharashtra, India
+      </div>
     </div>
 
   </div>
 </section>
 
-<!-- TIMELINE -->
-<section class="alt">
+<section class="section" id="beginning">
   <div class="container">
 
-    <div class="section-label">The Journey So Far</div>
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="beginningLabel">The Beginning</span>
+      <h2 data-i18n="beginningTitle">A company founded with a purpose.</h2>
+    </div>
 
-    <h2>Started. Paused. Restarted.</h2>
+    <p data-i18n="beginningP1"></p>
+    <p data-i18n="beginningP2"></p>
+    <p data-i18n="beginningP3"></p>
+    <p data-i18n="beginningP4"></p>
 
-    <p>
-      Taskfree's journey has been about learning, improving,
-      and returning with a stronger understanding of the work.
-    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="learningLabel">Learning & Experimentation</span>
+      <h2 data-i18n="learningTitle">Learning how to build solutions.</h2>
+    </div>
+
+    <p data-i18n="learningP1"></p>
+    <p data-i18n="learningP2"></p>
+    <p data-i18n="learningP3"></p>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="decisionLabel">A Decision to Improve</span>
+      <h2 data-i18n="decisionTitle">Knowing when to learn more.</h2>
+    </div>
+
+    <p data-i18n="decisionP1"></p>
+    <p data-i18n="decisionP2"></p>
+    <p data-i18n="decisionP3"></p>
+
+    <div class="quote" data-i18n="learningQuote"></div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="timelineLabel">The Journey So Far</span>
+      <h2 data-i18n="timelineTitle">Started. Paused. Restarted.</h2>
+      <p data-i18n="timelineIntro"></p>
+    </div>
 
     <div class="timeline">
 
-      <div class="timeline-card">
-        <div class="timeline-year">2025 — The Beginning</div>
-
-        <h3>Taskfree was founded.</h3>
-
-        <p>
-          At 13 years old, Sharven started Taskfree with the
-          ambition of building his own company and solving
-          real problems through automation.
-        </p>
+      <div class="timeline-item">
+        <div class="timeline-year" data-i18n="year2025">2025</div>
+        <h3 data-i18n="timelineBeginningTitle">The Beginning</h3>
+        <h4 data-i18n="timelineBeginningSubtitle">Taskfree was founded.</h4>
+        <p data-i18n="timelineBeginningText"></p>
       </div>
 
-      <div class="timeline-card">
-        <div class="timeline-year">2025 — The First Experiments</div>
-
-        <h3>Learning by building.</h3>
-
-        <p>
-          He explored automation tools, created small working
-          automations, and experimented with more complex
-          systems.
-        </p>
+      <div class="timeline-item">
+        <div class="timeline-year" data-i18n="year2025">2025</div>
+        <h3 data-i18n="timelineExperimentsTitle">The First Experiments</h3>
+        <h4 data-i18n="timelineExperimentsSubtitle">Learning by building.</h4>
+        <p data-i18n="timelineExperimentsText"></p>
       </div>
 
-      <div class="timeline-card">
-        <div class="timeline-year">2025–2026 — The Learning Period</div>
-
-        <h3>A decision to become better prepared.</h3>
-
-        <p>
-          After struggling to find customers and recognising
-          the need for more knowledge, Sharven paused his
-          business activities and focused on learning how
-          complete automation systems work.
-        </p>
+      <div class="timeline-item">
+        <div class="timeline-year" data-i18n="yearLearning">2025–2026</div>
+        <h3 data-i18n="timelineLearningTitle">The Learning Period</h3>
+        <h4 data-i18n="timelineLearningSubtitle">A decision to become better prepared.</h4>
+        <p data-i18n="timelineLearningText"></p>
       </div>
 
-      <div class="timeline-card">
-        <div class="timeline-year">November 2026 — The Comeback</div>
-
-        <h3>A stronger and clearer direction.</h3>
-
-        <p>
-          Sharven restarted Taskfree with greater confidence.
-          He began practising with more professional
-          automations, defining the company's direction,
-          preparing its marketing, and building a professional
-          online presence.
-        </p>
+      <div class="timeline-item">
+        <div class="timeline-year" data-i18n="yearComeback">November 2026</div>
+        <h3 data-i18n="timelineComebackTitle">The Comeback</h3>
+        <h4 data-i18n="timelineComebackSubtitle">A stronger and clearer direction.</h4>
+        <p data-i18n="timelineComebackText"></p>
       </div>
 
     </div>
 
-    <div class="quote">
-      Founded in 2025. Paused to learn. Restarted in November
-      2026. The journey continues.
-    </div>
+    <div class="quote" data-i18n="timelineQuote"></div>
 
   </div>
 </section>
 
-<!-- FOUNDER'S MISSION -->
-<section>
+<section class="section">
   <div class="container">
 
-    <div class="section-label">The Mission</div>
-
-    <h2>Business problems deserve better solutions.</h2>
-
-    <p>
-      Sharven believes that when a business owner faces
-      unnecessary difficulties, the entire business can
-      be put at risk. Repetitive work, inefficient processes,
-      and avoidable operational problems can take valuable
-      time and attention away from running a business.
-    </p>
-
-    <p>
-      His mission through Taskfree is to help reduce these
-      difficulties by creating practical technology solutions
-      that save time, improve productivity, and make business
-      operations easier to manage.
-    </p>
-
-    <p>
-      The goal is not to introduce technology just because
-      it is new. The goal is to understand the problem first
-      and build a solution that genuinely helps.
-    </p>
-
-    <div class="quote">
-      Your Growth Is Our Purpose.
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="missionLabel">The Mission</span>
+      <h2 data-i18n="missionTitle">Business problems deserve better solutions.</h2>
     </div>
+
+    <p data-i18n="missionP1"></p>
+    <p data-i18n="missionP2"></p>
+    <p data-i18n="missionP3"></p>
+
+    <div class="quote" data-i18n="missionQuote"></div>
 
   </div>
 </section>
 
-<!-- LEADERSHIP PHILOSOPHY -->
-<section class="alt">
+<section class="section">
   <div class="container">
 
-    <div class="section-label">Leadership Philosophy</div>
-
-    <h2>Principles behind Taskfree.</h2>
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="philosophyLabel">Leadership Philosophy</span>
+      <h2 data-i18n="philosophyTitle">Principles behind Taskfree.</h2>
+    </div>
 
     <div class="grid">
 
       <div class="card">
-        <div class="number">01</div>
-        <h3>Business First</h3>
-        <p>
-          Understand the business and its challenges before
-          choosing the technology.
-        </p>
+        <h3 data-i18n="businessFirstTitle">Business First</h3>
+        <p data-i18n="businessFirstText"></p>
       </div>
 
       <div class="card">
-        <div class="number">02</div>
-        <h3>Purposeful Innovation</h3>
-        <p>
-          Build solutions that solve real problems instead
-          of following technology trends without purpose.
-        </p>
+        <h3 data-i18n="innovationTitle">Purposeful Innovation</h3>
+        <p data-i18n="innovationText"></p>
       </div>
 
       <div class="card">
-        <div class="number">03</div>
-        <h3>Customer Trust</h3>
-        <p>
-          Build long-term relationships through honesty,
-          clear communication, and reliable work.
-        </p>
+        <h3 data-i18n="trustTitle">Customer Trust</h3>
+        <p data-i18n="trustText"></p>
       </div>
 
       <div class="card">
-        <div class="number">04</div>
-        <h3>Continuous Learning</h3>
-        <p>
-          Keep learning, improving, and developing better
-          solutions for changing business needs.
-        </p>
+        <h3 data-i18n="learningTitle">Continuous Learning</h3>
+        <p data-i18n="learningText"></p>
       </div>
 
     </div>
@@ -677,140 +646,108 @@ footer p{
   </div>
 </section>
 
-<!-- CORE BELIEF -->
-<section>
+<section class="section">
   <div class="container">
 
-    <div class="section-label">Core Belief</div>
-
-    <h2>Technology with purpose.</h2>
-
-    <div class="quote">
-      We don't automate everything.
-      <span class="gradient">
-        We automate what actually matters.
-      </span>
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="beliefLabel">Core Belief</span>
+      <h2 data-i18n="beliefTitle">Technology with purpose.</h2>
     </div>
 
-    <p style="margin-top:22px">
-      Sharven believes that not every problem needs AI.
-      Sometimes a simpler process is the better solution.
-      Technology should always be selected according to
-      the actual needs of a business.
-    </p>
+    <div class="quote" data-i18n="beliefQuote"></div>
+    <p style="margin-top:22px" data-i18n="beliefText"></p>
 
   </div>
 </section>
 
-<!-- PERSONAL AMBITION -->
-<section class="alt">
+<section class="section">
   <div class="container">
 
-    <div class="section-label">Beyond Entrepreneurship</div>
-
-    <h2>Another dream: gaming.</h2>
-
-    <p>
-      Alongside entrepreneurship and technology, Sharven
-      has another major personal ambition: to become one
-      of the best gamers in India and eventually earn
-      recognition worldwide.
-    </p>
-
-    <p>
-      Gaming represents another side of his interests:
-      creativity, entertainment, storytelling, and the
-      desire to keep improving. It is a personal dream
-      that he hopes to pursue alongside his journey
-      in entrepreneurship and technology.
-    </p>
-
-  </div>
-</section>
-
-<!-- THE ROAD AHEAD -->
-<section>
-  <div class="container">
-
-    <div class="section-label">The Road Ahead</div>
-
-    <h2>From Nashik to the world.</h2>
-
-    <p>
-      Starting from Nashik, Maharashtra, Sharven's ambition
-      is to build Taskfree into a globally recognised and
-      trusted technology company.
-    </p>
-
-    <p>
-      The long-term vision is to work with businesses across
-      different industries, build a strong professional team,
-      develop meaningful solutions, and contribute to the
-      future of automation.
-    </p>
-
-    <p>
-      For Sharven, the journey is still developing.
-      The focus remains on learning, building, improving,
-      and creating solutions that make a real difference.
-    </p>
-
-  </div>
-</section>
-
-<!-- CALL TO ACTION -->
-<section class="alt">
-  <div class="container">
-
-    <div class="cta">
-
-      <div class="section-label">
-        Taskfree Automations & AI Studio
-      </div>
-
-      <h2>Explore the vision.</h2>
-
-      <p>
-        Discover the company, its work, and the vision
-        behind Taskfree Automations & AI Studio.
-      </p>
-
-      <div class="actions">
-        <a class="btn" href="services.html">Explore Services</a>
-        <a class="btn outline" href="contact.html">Contact Us</a>
-      </div>
-
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="ambitionLabel">Beyond Entrepreneurship</span>
+      <h2 data-i18n="ambitionTitle">Another dream: gaming.</h2>
     </div>
 
+    <p data-i18n="ambitionP1"></p>
+    <p data-i18n="ambitionP2"></p>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow" data-i18n="roadLabel">The Road Ahead</span>
+      <h2 data-i18n="roadTitle">From Nashik to the world.</h2>
+    </div>
+
+    <p data-i18n="roadP1"></p>
+    <p data-i18n="roadP2"></p>
+    <p data-i18n="roadP3"></p>
+
+  </div>
+</section>
+
+<section class="container cta">
+  <span class="eyebrow" data-i18n="ctaLabel">
+    Taskfree Automations & AI Studio
+  </span>
+
+  <h2 data-i18n="ctaTitle">Explore the vision.</h2>
+
+  <p data-i18n="ctaDescription"></p>
+
+  <div class="hero-buttons" style="justify-content:center">
+    <a href="services.html" class="btn btn-primary" data-i18n="exploreServices">
+      Explore Services
+    </a>
+
+    <a href="contact.html" class="btn btn-secondary" data-i18n="contactUs">
+      Contact Us
+    </a>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <p><strong>Taskfree Automations & AI Studio</strong></p>
-  <p>Your Growth Is Our Purpose.</p>
-  <p>
-    © <span id="year">2026</span> Taskfree.
-    <span data-i18n="allRightsReserved">All rights reserved.</span>
-  </p>
+  <div class="container">
+    <strong>Taskfree Automations & AI Studio</strong>
+    <p>Your Growth Is Our Purpose.</p>
+    <p>© <span id="year"></span> Taskfree Automations & AI Studio.
+      <span data-i18n="footerRights">All rights reserved.</span>
+    </p>
+  </div>
 </footer>
 
-<script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", function(){
-  const open = navLinks.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.textContent = open ? "✕" : "☰";
-});
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
-
 <script src="language.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+      menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+  }
+
+  const yearElement = document.getElementById("year");
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+});
+</script>
 
 </body>
 </html>
